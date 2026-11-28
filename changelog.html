@@ -84,10 +84,10 @@ footer a:hover{color:white;}
             <li>Batch signing with a timestamp is faster: PDFSign now checks the timestamp server once per batch instead of before every file (about 1 second per file in our test, down from about 6)</li>
             <li>DigiCert is now the default timestamp server; Sectigo is still in the list</li>
             <li>If the timestamp server cannot be reached, PDFSign no longer waits on every file: after a short wait it signs without a timestamp, and the status line says so</li>
-            <li>Fixed: when PDFSign counter-signed a signed PDF, Adobe Acrobat could show the earlier signature as invalid</li>
-            <li>Fixed: GeM counted a PDF counter-signed on all pages as twice its pages</li>
+            <li>Fixed a case where, after PDFSign counter-signed a signed PDF, Adobe Acrobat showed the earlier signature as invalid</li>
+            <li>Fixed a case where GeM counted a PDF that PDFSign counter-signed on all pages as twice its pages (in our test GeM accepted a 69-page file of this kind; before, it refused such a file as over 100 pages)</li>
             <li>Signing a folder with your DSC no longer stops to ask about PDFs that are already signed</li>
-            <li>If signing fails or you close the PIN box, your original PDF and earlier signed copies are kept</li>
+            <li>PDFSign no longer deletes your original PDF or an earlier signed copy when you close the PIN box or signing stops with an error</li>
           </ul>
         </div>
 
