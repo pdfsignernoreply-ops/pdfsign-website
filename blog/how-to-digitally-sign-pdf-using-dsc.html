@@ -428,7 +428,7 @@ footer a{color:#93C5FD}
       <li><strong>High cost:</strong> Acrobat Standard or Pro costs ₹1,300–₹1,800/month just to access PDF signing features. PDFSign starts at ₹99/month.</li>
       <li><strong>Complex DSC setup:</strong> Acrobat requires you to manually configure a "Digital ID" — locating your token's PKCS#11 library file (.dll), pointing Acrobat to it, and setting it as the default. This breaks across Acrobat and Windows updates.</li>
       <li><strong>No batch signing in standard plans:</strong> Signing a folder of 50 PDFs in Acrobat requires Acrobat DC plus Action Wizard or scripting. PDFSign does this natively in 2 clicks.</li>
-      <li><strong>No built-in RFC 3161 timestamp:</strong> Acrobat's timestamp support requires manual TSA server configuration. PDFSign includes Sectigo/Comodo RFC 3161 timestamp by default, at no extra cost.</li>
+      <li><strong>No built-in RFC 3161 timestamp:</strong> Acrobat's timestamp support requires manual TSA server configuration. PDFSign includes an RFC 3161 timestamp from DigiCert by default, at no extra cost.</li>
     </ol>
 
     <h2>Why Not Use Browser-Based Signing?</h2>
@@ -506,7 +506,7 @@ footer a{color:#93C5FD}
 
       <details class="faq-item">
         <summary class="faq-q">What is RFC 3161 timestamp and do I need it?</summary>
-        <div class="faq-a">RFC 3161 embeds a cryptographic proof of the signing time from a trusted authority (Sectigo/Comodo). It keeps your digital signature legally valid even after your DSC certificate expires. PDFSign includes this by default at no extra cost. It is strongly recommended for tender documents, legal contracts, and compliance filings.</div>
+        <div class="faq-a">RFC 3161 embeds a cryptographic proof of the signing time from a trusted authority (DigiCert by default in PDFSign). It keeps your digital signature legally valid even after your DSC certificate expires. PDFSign includes this by default at no extra cost. It is strongly recommended for tender documents, legal contracts, and compliance filings.</div>
       </details>
     </div>
 

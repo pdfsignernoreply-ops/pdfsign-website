@@ -76,7 +76,31 @@ footer a:hover{color:white;}
 <div class="page-wrap">
 
         <h1>Changelog</h1>
-        <p class="meta">Release history for PDFSign — current version v3.8.2, released 3 September 2026</p>
+        <p class="meta">Release history for PDFSign — current version v3.9.1, released November 2026</p>
+
+        <div class="changelog-entry">
+          <div class="changelog-version">v3.9.1 <span class="changelog-date">November 2026</span></div>
+          <ul>
+            <li>Batch signing with a timestamp is faster: PDFSign now checks the timestamp server once per batch instead of before every file (about 1 second per file in our test, down from about 6)</li>
+            <li>DigiCert is now the default timestamp server; Sectigo is still in the list</li>
+            <li>If the timestamp server cannot be reached, PDFSign no longer waits on every file: after a short wait it signs without a timestamp, and the status line says so</li>
+            <li>Fixed: when PDFSign counter-signed a signed PDF, Adobe Acrobat could show the earlier signature as invalid</li>
+            <li>Fixed: GeM counted a PDF counter-signed on all pages as twice its pages</li>
+            <li>Signing a folder with your DSC no longer stops to ask about PDFs that are already signed</li>
+            <li>If signing fails or you close the PIN box, your original PDF and earlier signed copies are kept</li>
+          </ul>
+        </div>
+
+        <div class="changelog-entry">
+          <div class="changelog-version">v3.9.0 <span class="changelog-date">October 2026</span></div>
+          <ul>
+            <li>New tools: Compare PDFs, Search PDFs across many files, PDF Portfolio, Convert to PDF/A and Remove Watermark</li>
+            <li>More conversions: PDF to Excel and PowerPoint, PowerPoint to PDF, and Merge Files now joins Word, Excel, PowerPoint, pictures and PDFs into one PDF</li>
+            <li>Edit PDF now removes the old text instead of covering it, edits pictures and table cells, and keeps the spaces and fonts of Microsoft Print to PDF files</li>
+            <li>Redaction also removes hidden text under the box</li>
+            <li>Signing counter-signs GST and other government-signed certificates with the usual stamp</li>
+          </ul>
+        </div>
 
         <div class="changelog-entry">
           <div class="changelog-version">v3.8.2 <span class="changelog-date">September 2026</span></div>
