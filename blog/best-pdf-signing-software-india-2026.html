@@ -171,7 +171,7 @@ tr:nth-child(even) td{background:#f8fafc}
 </ul>
 
 <h3>Signature Standards</h3>
-<p>PDFSign produces PAdES (PDF Advanced Electronic Signatures) compliant signatures embedded directly in the PDF file. Every signature includes an RFC 3161 timestamp from a trusted Timestamp Authority (TSA) server, which keeps the signature legally valid even after your DSC expires. Long-Term Validation (LTV) information is also embedded, allowing the signature to be verified years later even if the CA's server goes offline.</p>
+<p>PDFSign produces PAdES (PDF Advanced Electronic Signatures) signatures embedded directly in the PDF file. With timestamping switched on (the default) and the timestamp server reachable, each signature also carries an RFC 3161 timestamp from a trusted Timestamp Authority (TSA), which records when the document was signed, so a verifier can see it was signed while your DSC was valid. If the timestamp server cannot be reached, the PDF is still signed, without a timestamp. PDFSign does not yet embed Long-Term Validation (LTV) data.</p>
 
 <h3>Pricing</h3>
 <ul>

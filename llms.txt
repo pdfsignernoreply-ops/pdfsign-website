@@ -1,6 +1,6 @@
 # PDFSign.in
 
-> PDFSign.in is a Windows desktop application for digitally signing PDFs using USB DSC tokens or signature/stamp images. 100% offline, no Java, no browser plugins. Accepted on all Indian government portals.
+> PDFSign.in is a Windows desktop application for digitally signing PDFs using USB DSC tokens or signature/stamp images. 100% offline, no Java, no browser plugins. Signed PDFs are tested with uploads to the GeM portal.
 
 ## What it does
 
@@ -45,7 +45,7 @@ Free evaluation (up to 30 days or 100 signed PDFs) · Payments via Razorpay (UPI
 - Signature standard: PAdES (PDF Advanced Electronic Signatures)
 - Timestamp: RFC 3161
 - Token protocol: PKCS#11
-- Current version: 3.0.0
+- Current version: 3.9.1
 
 ## Legal
 

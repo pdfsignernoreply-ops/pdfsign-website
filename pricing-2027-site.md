@@ -73,7 +73,9 @@ Not deployed (`*.md` is in `.assetsignore`). Written 2 December 2026. Source of 
 | /global (Vercel app, another repo) | "Team License (5 Users)" card | not in this repo; needs the same change there |
 | eula.html:72-73, privacy.html:83 | Team licence terms / seat management | still true for existing Team licences |
 
-Noticed, not price claims, not changed (owner to decide): bulk-pdf-signing.html:45 `aggregateRating` 4.8 from 120
+Fixed on 2 Dec (factual errors, by Claude): blog/best-pdf-signing-software-india-2026.html:174 now says the timestamp is added when the server can be reached and that PDFSign does not yet embed LTV data (it said every signature has a timestamp, "legally valid", and LTV embedded); index.html:2472 softwareVersion and llms.txt "Current version" now 3.9.1 (were 3.0.0; update at each release); llms.txt "Accepted on all Indian government portals" now "Signed PDFs are tested with uploads to the GeM portal".
+
+Noticed, not price claims, not changed (owner to decide; the LTV, version and portal items above are now fixed): bulk-pdf-signing.html:45 `aggregateRating` 4.8 from 120
 (source unknown — self-made rating markup); blog/best-pdf-signing-software-india-2026.html:174 says LTV data is
 embedded (PDFSign does not embed LTV); llms.txt "Accepted on all Indian government portals" and "Current version:
 3.0.0" (also `softwareVersion` 3.0.0 in index.html:2472); blog/batch-sign-audit-reports-dsc-ca-firms.html:59 and
