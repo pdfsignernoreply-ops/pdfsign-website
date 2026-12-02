@@ -22,6 +22,10 @@ Not deployed (`*.md` is in `.assetsignore`). Written 2 December 2026. Source of 
   modal for dollars, hover-prefetch for India) — unchanged apart from the plan ids now coming from the cards.
 - An open page asks the API again just after a scheduled change that is less than 7 days ahead (so a page left open
   over midnight on 31 December redraws itself). Nothing in the site changes at midnight.
+- When that answer changes a price or the on-sale state of any plan the page draws (`buyTermsChanged`), the page
+  drops the payment links it made on hover (India), so a click asks for a new link at the price the card now shows;
+  an open international modal re-labels its button with the new price, or closes if the plan is no longer on sale.
+  (A link made before midnight also expires at midnight on the server: create-link `changeExpiry`.)
 - The logic is in `js/pricing-plans.js` (pure, no DOM); `index.html` only draws it.
 
 ## Price claims changed
@@ -51,13 +55,15 @@ Not deployed (`*.md` is in `.assetsignore`). Written 2 December 2026. Source of 
 | blog/epass-2003-3003-token-pdf-signing-windows.html:327-332 | ₹99 / ₹999 / ₹4,999 table | Billing column + link to today's prices |
 | blog/how-to-digitally-sign-pdf-using-dsc.html:132, 314, 428, 489 | "starting at ₹99/month" (4×) | "costs far less" / "a fraction of that" (against Acrobat's ₹1,300-₹1,800 a month: true at ₹199-₹299) |
 | blog/msme-dsc-government-tender-india.html:301 | "PDFSign costs ₹999 per year — less than 0.01% …" | "A yearly PDFSign licence costs less than ₹5,000 — a small fraction …" (highest yearly price: Enterprise ₹4,499 from 1 January) |
+| reseller-portal.html:196-205, 336-375 (shown on each wholesale card) | written-in `PLAN_RETAIL` "Retail ₹99 / ₹999 / ₹4,999 / ₹3,499 / ₹13,999"; Team always offered | retail read from `GET /api/pricing?view=all` (`resellerRetail` in js/pricing-plans.js): December "Retail ₹999 · ₹2,499 from 1 January 2027", Team "Not sold to new buyers from 1 January 2027"; from 1 January the new retail prices and no Team card or Team choice in the order form (the server refuses a Team order then anyway). If the list cannot be reached: no retail figure, plans listed as before. The reseller's own wholesale prices are unchanged (from `/api/reseller/pricing`) |
+| reseller-portal.html:157-159, 200 (plan names) | "1 Month / 1 Year / Perpetual" | "Sign + Toolbox — 1 Month / 1 Year / Perpetual" (from 1 January a "1 Year" Sign only plan also exists) |
 
 ## Price claims left as they are
 
 | File:line | Claim | Why left |
 |---|---|---|
 | admin.html:778-783, 1857-1858 (also 305, 307, 443, 847-848) | staff issue form "Lifetime — ₹4,999", Team prices, `PLAN_RETAIL` | old staff page, not a customer page; the API's own staff page is the live one. Owner: retire or update |
-| reseller-portal.html:198 (shown at :351) | resellers see "Retail ₹99 / ₹999 / ₹4,999 / Team …" | partner tool; wrong from 1 January. Suggest reading `/api/pricing` there (separate change) |
+| reseller-portal.html:199 | the portal lists only the five old plan ids (Sign + Toolbox and Team) | not a price claim. Enterprise and Sign only plans cannot be ordered from the portal even if staff set a wholesale price for them. Owner: say if resellers should sell them (separate change) |
 | marketing/g2-listing.md:102-110, 155 | $1.99 / $11.99 / $59.99, Team, "under $2/month" | internal draft, not deployed (`marketing` is in `.assetsignore`); already out of date today |
 | index.html:3279-3281; blog/best-pdf-signing-software-india-2026.html:296, 360; blog/how-to-digitally-sign-pdf-using-dsc.html:266, 313, 428 | Acrobat / competitor prices | other companies' prices, not checked here |
 | blog/msme-dsc-government-tender-india.html:30, 213-216 | DSC certificate prices | Certifying Authorities' prices, not PDFSign's |
@@ -76,17 +82,29 @@ because of the trust cards (`.trust-grid`, before this change too — the pricin
 
 ## Tests
 
-`node C:\PDFSign-Testing\web\test-pricing-plans.js` (24 checks). Fixtures are made by the API's own
+`node C:\PDFSign-Testing\web\test-pricing-plans.js` (31 checks). Fixtures are made by the API's own
 `api/_catalogue.js` (`mergeCatalogue` + `publicRow`) for December, 1 ms before and at the change, and 1 January with
 the Sign only switch on and off; the December one equals the live `?view=all` answer of 2 December 2026. Checked:
 tabs and order, no Team, default tab, every card's price / coming price / Save % / button or status in rupees and
 dollars, the fallback against the API catalogue, dates in India time, structured-data offers, the refresh timer,
 an old four-field API answer, bad answers, and the honest-words rules (no Lifetime, no "most popular", 33 PDF tools).
+Fix round: `buyTermsChanged` (true across the change and for the owner's switch, false for the same list and for
+the December fallback against the live December list, Team rows ignored, a plan added or gone counts) and
+`resellerRetail` (December, 1 January switch on and off, at the change and 1 ms before, no list, old four-field
+answer), plus a source check that applyLivePricing compares before it replaces the rows and that the reseller portal
+has no written-in retail price.
 
 Browser (local `python -m http.server 8100`, live API, create-link blocked in the page): 1366×768 and 375px;
 tabs by keyboard and click; Sign only / Enterprise cards; dollars and the international modal; the India Buy click
 sends `{plan:'enterprise-yearly', customerCountry:'IN'}` (blocked before it left); January switch on / off drawn
 from the fallback rows; structured data replaced by the live offers.
+Fix round (same setup, create-link stubbed inside the page, nothing sent): a hover link for `yearly` survives a
+re-fetch of the same live list and is dropped when the January list is applied (card ₹2,499, "Save 30%"); the
+international modal's button goes from "$19.99" to "$49.99", and the modal closes when the plan goes off sale.
+Reseller portal with a fake session (every `/api/reseller/*` call answered inside the page, fictional "Asha Kumar,
+Acme Ltd"), live public list: December retail and coming prices, Team "Not sold to new buyers from 1 January
+2027"; January list: three cards, Team gone from the cards and the order form; list unreachable: no retail line,
+five cards. 1366×768 and 375px, no sideways scroll.
 
 ## Owner checks before / after deploy
 
@@ -98,4 +116,6 @@ from the fallback rows; structured data replaced by the live offers.
 3. On 1 January after midnight India time: reload; Sign + Toolbox ₹299 / ₹2,499 / ₹5,999 with "Save 30%",
    Enterprise both buyable; Sign only buyable only once the switch is on (else "Not on sale at the moment").
 4. Google Rich Results test on pdfsign.in (offers) after deploy.
-5. Reseller portal and the /global page still show Team / old retail prices (above).
+5. The /global page still shows a Team card (other repo). admin.html still has old prices (above).
+6. Reseller portal: log in as a reseller (or ask one) and check the retail lines in December and that Team is gone on
+   1 January. Not checked here against the real reseller API (a fake session was used).

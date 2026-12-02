@@ -4445,7 +4445,14 @@ var _pricingTimer = null;
 function applyLivePricing(prices) {
   var rows = window.PDFSignPricing ? PDFSignPricing.normaliseRows(prices) : null;
   if (!rows) return; // unreachable or unusable: keep the built-in list (as before)
+  var termsChanged = PDFSignPricing.buyTermsChanged(_priceRows, rows);
   setPriceRows(rows);
+  if (termsChanged) {
+    // A payment link made on hover holds the price it was made at: drop it, so a click after the
+    // midnight re-fetch asks for a new link at the price the card now shows.
+    _prefetchCache = {};
+    refreshIntlModal();
+  }
   renderPricing();
   updatePricingJsonLd(rows);
   // A page left open across a scheduled change (1 January 2027 00:00 India time) asks the
@@ -4729,6 +4736,17 @@ function openIntlModal(plan) {
 function closeIntlModal() {
   document.getElementById('intlCheckoutModal').classList.remove('open');
   _intlPlan = null;
+}
+
+// The price list changed while the modal was open (the midnight re-fetch): its button names the
+// new price, or the modal closes when the plan can no longer be bought.
+function refreshIntlModal() {
+  var modal = document.getElementById('intlCheckoutModal');
+  if (!_intlPlan || !modal || !modal.classList.contains('open')) return;
+  var row = _livePrices && _livePrices[_intlPlan];
+  if (!row || row.on_sale !== true) { closeIntlModal(); return; }
+  var btn = document.getElementById('intlPayBtn');
+  if (btn && !btn.disabled) btn.textContent = 'Continue to Payment — ' + (dispUsd(_intlPlan));
 }
 
 // ── International: go straight to Razorpay — no pre-payment modal ─────────

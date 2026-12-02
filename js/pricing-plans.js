@@ -1,6 +1,6 @@
 /**
  * pricing-plans.js — the pure logic of the pricing section on index.html (three plans from 1 January 2027:
- * Sign only, Sign + Toolbox, Enterprise).
+ * Sign only, Sign + Toolbox, Enterprise). reseller-portal.html uses it too, for its retail figures (resellerRetail).
  *
  * No DOM, no network and no clock of its own: every function takes the price rows (and `now` where a moment
  * matters), so a node script can test it against fixtures for December and for after 1 January.
@@ -330,12 +330,46 @@
     return out;
   }
 
+  // Whether a new price list changes what a Buy button would charge (a price, or whether the plan is on sale) for
+  // any plan the page draws. A payment link made on hover holds the price it was made at, so the page drops such
+  // links when this is true (the re-fetch just after midnight on 31 December).
+  function buyTermsChanged(oldRows, newRows) {
+    function terms(rows) {
+      var out = {};
+      (Array.isArray(rows) ? rows : []).forEach(function (r) {
+        if (r && TIER_ORDER.indexOf(r.tier) >= 0) out[r.plan] = [r.price_inr, r.price_usd, r.on_sale === true].join('|');
+      });
+      return out;
+    }
+    var a = terms(oldRows), b = terms(newRows), k;
+    for (k in a) if (has(a, k) && (!has(b, k) || a[k] !== b[k])) return true;
+    for (k in b) if (has(b, k) && !has(a, k)) return true;
+    return false;
+  }
+
+  // The reseller portal's retail line for one plan id, from the public list (normaliseRows of ?view=all; null when it
+  // did not answer). { show: false } = a new buyer cannot buy the plan now (Team from 1 January 2027): the portal
+  // hides it (the server refuses such an order anyway). retail / note are null when the list is unknown — the portal
+  // then shows no retail figure rather than a written-in one that may be out of date.
+  function resellerRetail(rows, plan) {
+    var row = null;
+    (Array.isArray(rows) ? rows : []).forEach(function (r) { if (r && r.plan === plan) row = r; });
+    if (!row) return { show: true, retail: null, note: null };
+    if (row.on_sale !== true) return { show: false, retail: null, note: null };
+    var notes = [];
+    if (row.next_price_inr && row.next_price_from && row.next_price_inr !== row.price_inr) {
+      notes.push(money(row.next_price_inr, 'INR') + ' from ' + indiaDate(row.next_price_from));
+    }
+    if (row.sale_until) notes.push('Not sold to new buyers from ' + indiaDate(row.sale_until));
+    return { show: true, retail: 'Retail ' + money(row.price_inr, 'INR'), note: notes.length ? notes.join(' · ') : null };
+  }
+
   return {
     PRICE_CHANGE_AT: PRICE_CHANGE_AT, TIER_ORDER: TIER_ORDER, TIER_LABEL: TIER_LABEL, TIER_NOTE: TIER_NOTE,
     TIER_FEATURES: TIER_FEATURES, DURATION_FEATURES: DURATION_FEATURES, FALLBACK: FALLBACK,
     fallbackRows: fallbackRows, normaliseRows: normaliseRows, groupTiers: groupTiers, defaultTier: defaultTier,
     amountText: amountText, money: money, indiaDate: indiaDate, whenText: whenText, indiaDayBefore: indiaDayBefore,
     savePercent: savePercent, cardView: cardView, startingMonthly: startingMonthly, nextChangeDelay: nextChangeDelay,
-    jsonLdOffers: jsonLdOffers,
+    jsonLdOffers: jsonLdOffers, buyTermsChanged: buyTermsChanged, resellerRetail: resellerRetail,
   };
 });

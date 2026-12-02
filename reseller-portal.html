@@ -39,7 +39,7 @@ h2{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-
 .plan-card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:16px;text-align:center}
 .plan-name{font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 .plan-price{font-size:24px;font-weight:800;color:#fff;line-height:1}
-.plan-retail{font-size:10px;color:#475569;margin-top:4px}
+.plan-retail{font-size:10px;color:#94a3b8;margin-top:4px}
 .plan-order{margin-top:12px;width:100%;background:#16a34a;color:#fff;border:none;padding:7px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
 .plan-order:hover{background:#15803d}
 .no-price{font-size:11px;color:#475569;margin-top:8px}
@@ -154,9 +154,9 @@ tr:hover td{background:#1e293b33}
     <div class="fg"><label>Plan *</label>
       <select id="oplan" onchange="updateOrderPrice()">
         <option value="">Select plan…</option>
-        <option value="monthly">1 Month</option>
-        <option value="yearly">1 Year</option>
-        <option value="lifetime">Perpetual</option>
+        <option value="monthly">Sign + Toolbox — 1 Month</option>
+        <option value="yearly">Sign + Toolbox — 1 Year</option>
+        <option value="lifetime">Sign + Toolbox — Perpetual</option>
         <option value="team-yearly">Team — 1 Year (5 seats)</option>
         <option value="team-lifetime">Team — Perpetual (5 seats)</option>
       </select>
@@ -193,11 +193,16 @@ tr:hover td{background:#1e293b33}
   </div>
 </div>
 
+<script src="/js/pricing-plans.js"></script>
 <script>
 var API = 'https://api.pdfsign.in/api/reseller';
-var PLAN_RETAIL = { monthly:99, yearly:999, lifetime:4999, 'team-yearly':3499, 'team-lifetime':13999 };
-var PLAN_LABEL  = { monthly:'1 Month', yearly:'1 Year', lifetime:'Perpetual', 'team-yearly':'Team 1 Year', 'team-lifetime':'Team Perpetual' };
-var S = null, PRICING = {};
+var PLAN_ORDER  = ['monthly','yearly','lifetime','team-yearly','team-lifetime'];
+var PLAN_LABEL  = { monthly:'Sign + Toolbox 1 Month', yearly:'Sign + Toolbox 1 Year', lifetime:'Sign + Toolbox Perpetual', 'team-yearly':'Team 1 Year', 'team-lifetime':'Team Perpetual' };
+// Retail figures come from the public price list (GET /api/pricing?view=all, read with js/pricing-plans.js),
+// never written in here: prices change on 1 January 2027 and Team is not sold to new buyers from then.
+// RETAIL_ROWS null = the list did not answer: no retail figure is shown, every plan stays listed (the server
+// refuses an order for a plan that is not on sale, with its own message).
+var S = null, PRICING = {}, RETAIL_ROWS = null;
 
 window.onload = function() {
   var saved = sessionStorage.getItem('pdfsign_res');
@@ -329,31 +334,49 @@ function logout() {
 
 async function loadPricing() {
   document.getElementById('plan-grid').innerHTML = '<div class="empty" style="grid-column:1/-1">Loading…</div>';
+  // The public price list is read alongside; if it does not answer, the wholesale prices still show.
+  var retailPromise = fetch('https://api.pdfsign.in/api/pricing?view=all', { cache: 'no-store' })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) { return window.PDFSignPricing ? PDFSignPricing.normaliseRows(d) : null; })
+    .catch(function() { return null; });
   try {
     var r = await rcall(API + '/pricing');
     var j = await r.json();
     PRICING = {};
     (j.pricing || []).forEach(function(p) { PRICING[p.plan] = p.price_rupees; });
+    RETAIL_ROWS = await retailPromise;
     renderPricing();
   } catch(e) {
     document.getElementById('plan-grid').innerHTML = '<div class="empty" style="grid-column:1/-1">Error loading prices</div>';
   }
 }
 
+function retailOf(plan) {
+  return window.PDFSignPricing ? PDFSignPricing.resellerRetail(RETAIL_ROWS, plan) : { show: true, retail: null, note: null };
+}
+
 function renderPricing() {
-  var plans = ['monthly','yearly','lifetime','team-yearly','team-lifetime'];
+  var plans = PLAN_ORDER.filter(function(plan) { return retailOf(plan).show; });
   document.getElementById('plan-grid').innerHTML = plans.map(function(plan) {
     var price = PRICING[plan];
+    var retail = retailOf(plan);
     return '<div class="plan-card">'
       + '<div class="plan-name">' + PLAN_LABEL[plan] + '</div>'
       + (price
         ? '<div class="plan-price">₹' + price + '</div>'
-          + '<div class="plan-retail">Retail ₹' + PLAN_RETAIL[plan] + '</div>'
+          + (retail.retail ? '<div class="plan-retail">' + esc(retail.retail) + '</div>' : '')
+          + (retail.note ? '<div class="plan-retail">' + esc(retail.note) + '</div>' : '')
           + '<button class="plan-order" onclick="openOrder(\'' + plan + '\')">Create Order</button>'
         : '<div class="plan-price" style="font-size:14px;color:#475569">—</div>'
           + '<div class="no-price">Not configured</div>')
       + '</div>';
   }).join('');
+  // The order form offers only the plans shown here.
+  document.querySelectorAll('#oplan option').forEach(function(o) {
+    if (!o.value) return;
+    var off = plans.indexOf(o.value) < 0;
+    o.hidden = off; o.disabled = off;
+  });
 }
 
 async function loadOrders() {
