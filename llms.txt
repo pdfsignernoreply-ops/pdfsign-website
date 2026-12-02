@@ -19,13 +19,15 @@ PDFSign.in lets Indian professionals sign any PDF document in under 60 seconds u
 
 ## Pricing (INR, inclusive of GST)
 
-| Plan | Solo | Team (5 seats) |
-|------|------|----------------|
-| Monthly | ₹99/month | — |
-| Annual | ₹999/year | ₹3,499/year |
-| Perpetual (1 year of upgrades) | ₹4,999 one-time | ₹13,999 one-time |
+Three plans; each licence is for 1 Windows PC:
 
-30-day free trial · Payments via Razorpay (UPI, Cards, Net Banking)
+- **Sign only** — digital signing only: sign one PDF or many (bulk sign), sign & stamp, bulk sign & stamp, signature verification. Needs PDFSign 3.10 or later. On sale from 1 January 2027.
+- **Sign + Toolbox** — everything in Sign only, plus the PDF Toolbox (33 PDF tools).
+- **Enterprise** — everything in Sign + Toolbox, plus AutoSign (watches a folder and signs each new PDF where it finds the words you choose; others wait unsigned for review). No monthly plan.
+
+Each plan is sold monthly, yearly or as a one-time Perpetual licence (free upgrades for 1 year). Today's prices: https://pdfsign.in/#pricing (prices change on 1 January 2027). Team licences (5 PCs) are no longer offered to new buyers.
+
+Free evaluation (up to 30 days or 100 signed PDFs) · Payments via Razorpay (UPI, Cards, Net Banking)
 
 ## Who uses it
 

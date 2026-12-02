@@ -2299,7 +2299,7 @@
   .trust-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: var(--white); border: 1px solid var(--gray-200); border-radius: 999px; font-size: 13px; color: var(--text); font-weight: 500; }
   .trust-pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 
-  /* ─── PLAN TOGGLE (team/solo) ─── */
+  /* ─── PLAN TABS (pill row) ─── */
   .plan-toggle-row { display: flex; justify-content: center; gap: 0; margin: 0 auto 40px; width: fit-content; border: 1px solid var(--gray-200); border-radius: 999px; overflow: hidden; background: var(--gray-50); position: relative; z-index: 50; }
   .pricing-header { position: relative; z-index: 40; }
   /* ── Geo-conditional content ── */
@@ -2328,10 +2328,27 @@
   .intl-modal-err { color:#ef4444; font-size:.85rem; margin-bottom:.5rem; display:none; }
   .plan-toggle-btn { padding: 8px 22px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; background: none; color: var(--muted); font-family: var(--font-body); transition: all .2s; }
   .plan-toggle-btn.active { background: var(--navy); color: #fff; border-radius: 999px; }
-  .plan-seats-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: -28px; margin-bottom: 20px; }
-  .plan-team-note { display: none; }
-  .plan-team-note.show { display: block; }
   .plan-card.featured { position: relative; }
+  /* ── Plan tabs (Sign only / Sign + Toolbox / Enterprise) ── */
+  .plan-toggle-btn:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+  .plan-panel:focus-visible { outline: 2px solid var(--green); outline-offset: 8px; border-radius: var(--r); }
+  .plan-panel[hidden] { display: none; }
+  .plan-tier-note { text-align: center; font-size: 14px; color: var(--muted); max-width: 720px; margin: -16px auto 36px; line-height: 1.6; }
+  .pricing-grid.cols-2 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
+  .pricing-grid.cols-1 { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  .plan-next { font-size: 13px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
+  .plan-card.featured .plan-next { color: rgba(255,255,255,0.75); }
+  .plan-req { font-size: 12px; font-weight: 600; color: var(--navy); text-align: center; margin: -12px 0 12px; }
+  .plan-card.featured .plan-req { color: rgba(255,255,255,0.85); }
+  .plan-status { display: block; text-align: center; padding: 12px; border-radius: var(--r); border: 1.5px dashed var(--gray-200); font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+  .plan-card.featured .plan-status { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.85); }
+  @media (max-width: 900px) {
+    .pricing-grid.cols-2, .pricing-grid.cols-1 { grid-template-columns: 1fr; max-width: 440px; }
+  }
+  @media (max-width: 480px) {
+    .plan-toggle-btn { padding: 8px 12px; font-size: 13px; }
+    .plan-card { padding: 28px 22px; }
+  }
 
 
 /* ─── LIVE STATS STRIP ─── */
@@ -2348,7 +2365,7 @@
 .stats-totals { font-size:12px; color:#475569; text-align:center; }
 .stats-totals strong { color:#94A3B8; }
 @media(max-width:480px){ .stats-counters{gap:24px} .stats-counter-val{font-size:2rem} .stats-divider{display:none} }</style>
-<script type="application/ld+json">
+<script type="application/ld+json" id="ldSoftware">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -2365,44 +2382,89 @@
     "RFC 3161 trusted timestamp",
     "100% offline — no cloud upload",
     "Adobe detached PKCS#7 signatures, SHA-256",
-    "Signed files verified on GeM, July 2026",
-    "Team licence (5 seats)"
+    "Signed files verified on GeM, July 2026"
   ],
   "offers": [
     {
       "@type": "Offer",
-      "name": "Monthly Solo Plan",
+      "name": "Sign + Toolbox — Monthly",
       "price": "99",
       "priceCurrency": "INR",
-      "description": "Monthly solo subscription — 1 Windows device"
+      "description": "Sign + Toolbox, Monthly plan, 1 Windows device",
+      "priceValidUntil": "2026-12-31",
+      "url": "https://pdfsign.in/#pricing"
     },
     {
       "@type": "Offer",
-      "name": "Annual Solo Plan",
+      "name": "Sign + Toolbox — Annual",
       "price": "999",
       "priceCurrency": "INR",
-      "description": "Annual solo subscription — 1 Windows device"
+      "description": "Sign + Toolbox, Annual plan, 1 Windows device",
+      "priceValidUntil": "2026-12-31",
+      "url": "https://pdfsign.in/#pricing"
     },
     {
       "@type": "Offer",
-      "name": "Annual Team Plan",
-      "price": "3499",
-      "priceCurrency": "INR",
-      "description": "Annual team plan — 5 Windows devices"
-    },
-    {
-      "@type": "Offer",
-      "name": "Perpetual Solo Licence",
+      "name": "Sign + Toolbox — Perpetual",
       "price": "4999",
       "priceCurrency": "INR",
-      "description": "Perpetual solo licence — 1 Windows device, free upgrades for 1 year"
+      "description": "Sign + Toolbox, Perpetual licence, 1 Windows device, free upgrades for 1 year",
+      "priceValidUntil": "2026-12-31",
+      "url": "https://pdfsign.in/#pricing"
     },
     {
       "@type": "Offer",
-      "name": "Perpetual Team Licence",
-      "price": "13999",
+      "name": "Enterprise — Annual",
+      "price": "3999",
       "priceCurrency": "INR",
-      "description": "Perpetual team licence — 5 Windows devices, free upgrades for 1 year"
+      "description": "Enterprise (Sign + Toolbox + AutoSign), Annual plan, 1 Windows device",
+      "priceValidUntil": "2026-12-31",
+      "url": "https://pdfsign.in/#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "Sign + Toolbox — Monthly",
+      "price": "299",
+      "priceCurrency": "INR",
+      "description": "Sign + Toolbox, Monthly plan, 1 Windows device",
+      "validFrom": "2027-01-01T00:00:00+05:30",
+      "url": "https://pdfsign.in/#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "Sign + Toolbox — Annual",
+      "price": "2499",
+      "priceCurrency": "INR",
+      "description": "Sign + Toolbox, Annual plan, 1 Windows device",
+      "validFrom": "2027-01-01T00:00:00+05:30",
+      "url": "https://pdfsign.in/#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "Sign + Toolbox — Perpetual",
+      "price": "5999",
+      "priceCurrency": "INR",
+      "description": "Sign + Toolbox, Perpetual licence, 1 Windows device, free upgrades for 1 year",
+      "validFrom": "2027-01-01T00:00:00+05:30",
+      "url": "https://pdfsign.in/#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "Enterprise — Annual",
+      "price": "4499",
+      "priceCurrency": "INR",
+      "description": "Enterprise (Sign + Toolbox + AutoSign), Annual plan, 1 Windows device",
+      "validFrom": "2027-01-01T00:00:00+05:30",
+      "url": "https://pdfsign.in/#pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "Enterprise — Perpetual",
+      "price": "11999",
+      "priceCurrency": "INR",
+      "description": "Enterprise (Sign + Toolbox + AutoSign), Perpetual licence, 1 Windows device, free upgrades for 1 year",
+      "validFrom": "2027-01-01T00:00:00+05:30",
+      "url": "https://pdfsign.in/#pricing"
     }
   ],
   "url": "https://pdfsign.in",
@@ -2438,7 +2500,7 @@
     {"@type":"Question","name":"Can I restrict printing, editing, or copying of the signed PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDFSign.in lets you set PDF permissions to restrict printing, editing, and content copying, with an optional document open password. Enforced by Adobe Acrobat and compatible viewers."}},
     {"@type":"Question","name":"What is RFC 3161 timestamp and why does it matter?","acceptedAnswer":{"@type":"Answer","text":"An optional RFC 3161 timestamp embeds cryptographic proof of when the document was signed, from a trusted Timestamp Authority server, so a reader can tell the signature was made while your certificate was still valid. It is not long-term validation (LTV): PDFSign does not embed revocation data (OCSP/CRL) in the file, so a verifier still checks revocation itself."}},
     {"@type":"Question","name":"Can I use PDFSign.in from outside India?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDFSign.in works on any Windows PC worldwide with no geo-restriction. Indian DSC token holders in UAE, UK, USA, Canada, Australia, or anywhere can sign Indian government documents remotely."}},
-    {"@type":"Question","name":"What is the team plan?","acceptedAnswer":{"@type":"Answer","text":"The team plan covers 5 Windows PCs under one shared licence key. Annual team plan is Rs. 3,499 per year; Perpetual team licence is Rs. 13,999 one-time. Ideal for CA firms, law offices, and tender-filing teams."}},
+    {"@type":"Question","name":"Can I still buy a Team licence for 5 PCs?","acceptedAnswer":{"@type":"Answer","text":"Team licences (one key for 5 Windows PCs) are no longer offered to new buyers. An existing Team licence keeps working on its 5 PCs: renew it from the link in your renewal reminder e-mail, or write to help@pdfsign.in. For several PCs, buy one licence for each PC."}},
     {"@type":"Question","name":"Is PDFSign free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every download includes a free evaluation. You can evaluate PDFSign for up to 30 days or 100 signed PDFs (whichever comes first) before choosing a subscription."}},
     {"@type":"Question","name":"Why is the evaluation limited?","acceptedAnswer":{"@type":"Answer","text":"The purpose of the free evaluation is to let you verify that PDFSign works perfectly with your USB DSC token, PDF documents and signing workflow. If you regularly sign large numbers of PDFs, you can continue without interruption by upgrading to a paid plan."}},
     {"@type":"Question","name":"What happens when my evaluation ends?","acceptedAnswer":{"@type":"Answer","text":"Your documents, settings, saved signatures and templates remain safely stored on your computer. Only new PDF signing requires an active subscription."}},
@@ -2463,7 +2525,6 @@
     "@type": "Country",
     "name": "India"
   },
-  "priceRange": "₹99 - ₹13,999",
   "sameAs": ["https://pdfsign.in"]
 }
 </script>
@@ -3081,13 +3142,6 @@
             <td><span class="cmp-yes">✓</span></td>
           </tr>
           <tr>
-            <td>Team licence (multi-seat)</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-          </tr>
-          <tr>
             <td>For GeM / CPPP / NIC filings</td>
             <td class="our-col"><span class="cmp-yes">✓</span></td>
             <td><span class="cmp-yes">✓</span></td>
@@ -3206,13 +3260,6 @@
             <td><span class="cmp-yes">✓</span></td>
           </tr>
           <tr>
-            <td>Team licence (multi-seat)</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-          </tr>
-          <tr>
             <td>No Java / no browser plugin</td>
             <td class="our-col"><span class="cmp-yes">✓</span></td>
             <td><span class="cmp-yes">✓</span></td>
@@ -3228,7 +3275,7 @@
           </tr>
           <tr>
             <td>Starting price</td>
-            <td class="our-col"><span class="cmp-yes">$2.99 / month</span></td>
+            <td class="our-col"><span class="cmp-yes" id="cmpStartPrice">Monthly, yearly or one-time</span></td>
             <td><span class="cmp-no">$15+ / month</span></td>
             <td><span class="cmp-no">$23+ / month</span></td>
             <td><span class="cmp-part">$12+ / month</span></td>
@@ -3241,6 +3288,9 @@
 </section>
 
 <!-- ─── PRICING ─── -->
+<!-- Three plans from 1 January 2027. The cards are drawn by the script at the end of the page from
+     GET https://api.pdfsign.in/api/pricing?view=all (js/pricing-plans.js holds the rules and the built-in
+     fallback list). Nothing here has a price in it, so nothing has to change at midnight on 31 December. -->
 <section class="pricing" id="pricing">
   <div class="container">
     <div class="pricing-header">
@@ -3248,81 +3298,31 @@
       <h2 class="section-title">Simple, honest pricing</h2>
       <p class="section-sub">Start free. Upgrade only if it works for you.</p>
       <p class="section-sub" style="margin-top:6px;color:#64748b;font-size:14px;">Used by professionals who can't afford signing failures. No per-signature fees. No hidden charges.</p>
-      <div class="plan-toggle-row" style="margin-top:28px;">
-      <button class="plan-toggle-btn active" id="btnSolo" onclick="setPlanMode('solo')">Solo</button>
-      <button class="plan-toggle-btn" id="btnTeam" onclick="setPlanMode('team')">Team (5 seats)</button>
-    </div>
-    <p class="plan-seats-note plan-team-note" id="teamNote">5-seat licence for your firm or office — one shared key, 5 Windows PCs</p>
+      <div class="plan-toggle-row plan-tabs" role="tablist" aria-label="Plans" style="margin-top:28px;">
+        <button type="button" class="plan-toggle-btn" role="tab" id="tab-sign-only" data-tier="sign-only" aria-selected="false" aria-controls="panel-sign-only" tabindex="-1">Sign only</button>
+        <button type="button" class="plan-toggle-btn active" role="tab" id="tab-sign-toolbox" data-tier="sign-toolbox" aria-selected="true" aria-controls="panel-sign-toolbox" tabindex="0">Sign + Toolbox</button>
+        <button type="button" class="plan-toggle-btn" role="tab" id="tab-enterprise" data-tier="enterprise" aria-selected="false" aria-controls="panel-enterprise" tabindex="-1">Enterprise</button>
+      </div>
     </div><!-- /pricing-header -->
 
-    <div class="pricing-grid" id="pricingGrid">
-
-      <!-- Monthly -->
-      <div class="plan-card" id="cardMonthly">
-        <div class="plan-name">Monthly</div>
-        <div class="plan-price">
-          <span class="plan-currency">₹</span>
-          <span class="plan-amount" id="priceMonthly">99</span>
-          <span class="plan-period">/month</span>
-        </div>
-        <p class="plan-desc">For occasional signers who need flexibility to start or stop any time.</p>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>Unlimited PDF signings</li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>All DSC tokens supported</li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>1 Windows device</li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>Email support</li>
-        </ul>
-        <a href="#pricing" class="plan-btn plan-btn-outline" id="btnMonthly" onclick="return handlePlanClick(event,'monthly')">Get Monthly Plan</a>
-        <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;" id="monthlyTeamNote" class="plan-team-note">Solo only — team not available monthly</p>
-      </div>
-
-      <!-- Annual (Featured) -->
-      <div class="plan-card featured">
-        <div class="plan-badge">🔥 Most Popular</div>
-        <div class="plan-name">Annual</div>
-        <div class="plan-price">
-          <span class="plan-currency">₹</span>
-          <span class="plan-amount" id="priceAnnual">999</span>
-          <span class="plan-period">/year</span>
-        </div>
-        <p class="plan-desc" id="descAnnual">Save ₹189 vs monthly. Best value for regular signers.</p>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>Unlimited PDF signings</li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>All DSC tokens supported</li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span><span id="devicesAnnual">1 Windows device</span></li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>Priority email support</li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>Free upgrades for 1 year</li>
-        </ul>
-        <a href="#pricing" class="plan-btn plan-btn-solid" id="btnAnnual" onclick="return handlePlanClick(event,'yearly')">Get Annual Plan</a>
-      </div>
-
-      <!-- Perpetual -->
-      <div class="plan-card">
-        <div class="plan-name">Perpetual</div>
-        <div class="plan-price">
-          <span class="plan-currency">₹</span>
-          <span class="plan-amount" id="priceLifetime">4,999</span>
-          <span class="plan-period">one-time</span>
-        </div>
-        <p class="plan-desc" id="descLifetime">Pay once, use forever. Ideal for firms and power users who sign daily.</p>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>Unlimited PDF signings</li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>All DSC tokens supported</li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span><span id="devicesLifetime">1 Windows device</span></li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>Free upgrades for 1 year</li>
-          <li><span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>Priority + WhatsApp support</li>
-        </ul>
-        <a href="#pricing" class="plan-btn plan-btn-outline" id="btnLifetime" onclick="return handlePlanClick(event,'lifetime')">Get Perpetual Licence</a>
-      </div>
-
+    <div class="plan-panel" id="panel-sign-only" role="tabpanel" aria-labelledby="tab-sign-only" tabindex="0" hidden>
+      <p class="plan-tier-note">Digital signing only: sign one PDF or many at once (bulk sign), sign &amp; stamp, bulk sign &amp; stamp, and signature verification. The PDF Toolbox and AutoSign are not included. Needs PDFSign 3.10 or later.</p>
+      <div class="pricing-grid" data-grid="sign-only"></div>
     </div>
+    <div class="plan-panel" id="panel-sign-toolbox" role="tabpanel" aria-labelledby="tab-sign-toolbox" tabindex="0">
+      <p class="plan-tier-note">Everything in Sign only, plus the PDF Toolbox: 33 PDF tools to convert, merge, split, compress, edit, OCR and more.</p>
+      <div class="pricing-grid" data-grid="sign-toolbox"></div>
+    </div>
+    <div class="plan-panel" id="panel-enterprise" role="tabpanel" aria-labelledby="tab-enterprise" tabindex="0" hidden>
+      <p class="plan-tier-note">Everything in Sign + Toolbox, plus AutoSign: it watches a folder and signs each new PDF at the place where it finds the words you choose (for example “Authorised Signatory”). A PDF where it does not find them waits, unsigned, for your review.</p>
+      <div class="pricing-grid" data-grid="enterprise"></div>
+    </div>
+    <noscript><p class="plan-tier-note">Turn on JavaScript to see today's prices, or write to <a href="mailto:help@pdfsign.in">help@pdfsign.in</a>.</p></noscript>
 
     <p class="pricing-note" id="pricingNote">
       All prices are inclusive of GST &nbsp;·&nbsp; Free evaluation included &nbsp;·&nbsp; Payments via Razorpay (UPI, Cards, Net Banking) &nbsp;·&nbsp; GST invoice sent automatically to your email
     </p>
+    <p class="pricing-note" style="margin-top:8px;">Have a Team licence? It keeps working. Renew it from the link in your renewal reminder e-mail, or write to <a href="mailto:help@pdfsign.in">help@pdfsign.in</a>.</p>
   </div>
 </section>
 
@@ -3628,16 +3628,16 @@
           <span class="faq-q-text">Is the licence tied to one computer?</span>
           <span class="faq-toggle-icon">+</span>
         </button>
-        <div class="faq-a-wrap"><p class="faq-a">Solo licences (Monthly, Annual, Perpetual) are for 1 Windows device. Team licences cover 5 PCs — ideal for CA firms, law offices, and corporate teams. You can transfer a solo licence to a new PC by contacting support.</p></div>
+        <div class="faq-a-wrap"><p class="faq-a">Every licence (Monthly, Annual or Perpetual, in every plan) is for 1 Windows device. You can transfer a licence to a new PC by contacting support.</p></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span class="faq-q-icon">Q</span>
-          <span class="faq-q-text">What is the team plan and how does it work?</span>
+          <span class="faq-q-text">Can I still buy a Team licence for 5 PCs?</span>
           <span class="faq-toggle-icon">+</span>
         </button>
-        <div class="faq-a-wrap"><p class="faq-a">The team plan (Annual ₹3,499/yr or Perpetual ₹13,999) covers 5 Windows PCs under one shared licence key. Each user in your firm gets their own copy of the app, activated with the same key. Ideal for CA firms, law offices, and tender-filing teams.</p></div>
+        <div class="faq-a-wrap"><p class="faq-a">Team licences (one key for 5 Windows PCs) are no longer offered to new buyers. An existing Team licence keeps working on its 5 PCs: renew it from the link in your renewal reminder e-mail, or write to help@pdfsign.in. For several PCs, buy one licence for each PC.</p></div>
       </div>
 
       <div class="faq-item">
@@ -3859,7 +3859,7 @@
         <p>Sign board resolutions, shareholder agreements, vendor contracts, and merger documents securely.</p>
         <ul>
           <li>Company stamp + signature in one step</li>
-          <li>Multi-signer team licences available</li>
+          <li>Enterprise plan adds AutoSign for PDFs dropped in a folder</li>
           <li>Works with PKI hardware tokens that install a Windows driver</li>
         </ul>
       </div>
@@ -3972,10 +3972,10 @@
 
       <div class="roadmap-item">
         <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">👥</div>
+        <div class="roadmap-icon-wrap">📂</div>
         <div class="roadmap-text">
-          <h4>Team Licences for Firms</h4>
-          <p>5-seat team licences available for CA firms, law offices, and tender-filing teams — Annual ₹3,499 or Perpetual ₹13,999.</p>
+          <h4>AutoSign (Enterprise plan)</h4>
+          <p>Watches a folder and signs each new PDF where it finds the words you choose. Anything else waits, unsigned, for your review.</p>
         </div>
       </div>
 
@@ -4059,10 +4059,10 @@
 
       <div class="roadmap-item">
         <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">👥</div>
+        <div class="roadmap-icon-wrap">📂</div>
         <div class="roadmap-text">
-          <h4>Team Licences for Firms</h4>
-          <p>5-seat team licences for law firms, accounting practices, and compliance teams — billed annually or as a one-time perpetual licence.</p>
+          <h4>AutoSign (Enterprise plan)</h4>
+          <p>Watches a folder and signs each new PDF where it finds the words you choose. Anything else waits, unsigned, for your review.</p>
         </div>
       </div>
 
@@ -4344,6 +4344,7 @@
 <div class="chat-tooltip">Chat with us on WhatsApp</div>
 
 
+<script src="/js/pricing-plans.js"></script>
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 // ── FAQ accordion ──
 function toggleFaq(btn) {
@@ -4366,44 +4367,39 @@ function toggleNav() {
 }
 
 // ── Pricing & geo state ────────────────────────────────────────────────────
-var _planMode   = 'solo';
+// Three plans from 1 January 2027 (Sign only, Sign + Toolbox, Enterprise), each a tab. The rules
+// (tabs, on-sale state, Save N%, price lines, dates, the built-in fallback list) are in
+// /js/pricing-plans.js (window.PDFSignPricing), tested on their own. The page shows what
+// GET /api/pricing?view=all says: a plan with on_sale false is never buyable here, and nothing
+// changes in this file at midnight on 31 December.
 var _currency   = 'INR';   // set by geo detection on load
 var _isIndia    = true;    // default to India until geo resolves
 var _intlPlan   = null;    // plan selected for international checkout modal
-var _livePrices = null;    // keyed by plan, set after /api/pricing responds
-
-// Button href fallbacks. These used to be static Razorpay Payment-Page links
-// (rzp.io/rzp/…), but those bypass create-link.js — they carry no plan/machineId
-// notes and fire only `payment.captured`, so a payment through them could be
-// taken with NO license/email issued. Every purchase now goes through the
-// dynamic create-link path in handlePlanClick(); these hrefs are just a safe
-// no-JS fallback that keeps the user on the pricing section (never an untracked
-// Razorpay page).
-var INR_LINKS = {
-  monthly:         '#pricing',
-  yearly:          '#pricing',
-  'team-yearly':   '#pricing',
-  lifetime:        '#pricing',
-  'team-lifetime': '#pricing',
-};
-
-// Fallback prices in paise (INR) and cents (USD) — used until API responds
-var FALLBACK_INR = { monthly: 9900, yearly: 99900, 'team-yearly': 349900, lifetime: 499900, 'team-lifetime': 1399900 };
-var FALLBACK_USD = { monthly: 199,  yearly: 1199,  'team-yearly': 3999,   lifetime: 5999,   'team-lifetime': 15999  };
+var _priceRows  = (window.PDFSignPricing ? PDFSignPricing.fallbackRows(Date.now()) : []); // live once /api/pricing answers
+var _livePrices = null;    // keyed by plan: the rows drawn now (live, or the fallback until the API answers)
+var _planTier   = null;    // the open tab; null = the recommended plan (Sign + Toolbox)
 
 // ── Price helpers ─────────────────────────────────────────────────────────
-function getInr(plan) { return (_livePrices && _livePrices[plan]) ? _livePrices[plan].price_inr : (FALLBACK_INR[plan] || 0); }
-function getUsd(plan) { return (_livePrices && _livePrices[plan]) ? _livePrices[plan].price_usd : (FALLBACK_USD[plan] || 0); }
-function fmtInr(paise) { return Math.round(paise / 100).toLocaleString('en-IN'); }
-function fmtUsd(cents) { return (cents / 100).toFixed(2); }
+function setPriceRows(rows) {
+  _priceRows  = rows;
+  _livePrices = {};
+  rows.forEach(function(p) { _livePrices[p.plan] = p; });
+}
+setPriceRows(_priceRows);
+function getUsd(plan) { return (_livePrices && _livePrices[plan]) ? _livePrices[plan].price_usd : 0; }
 // Returns "$X.XX" string for modal button labels
-function dispUsd(plan) { return '$' + fmtUsd(getUsd(plan)); }
+function dispUsd(plan) { return window.PDFSignPricing ? PDFSignPricing.money(getUsd(plan), 'USD') : ''; }
 
 // ── Boot: geo and pricing run in parallel but are applied independently ────
 // KEY PERF RULE: geo content visibility must NEVER wait for the pricing API.
 // Pricing is applied in a separate .then() so a slow Vercel cold-start
 // (~3s) cannot push LCP past 2.5s.
 (function boot() {
+  // Draw the plans at once from the built-in list (the API's own fallback catalogue,
+  // evaluated at the visitor's clock); the live answer below replaces it.
+  renderPricing();
+  wirePlanTabs();
+
   // ── Fast-path: Cloudflare Worker injects window.__GEO_COUNTRY__ into HTML.
   //    Apply geo IMMEDIATELY — zero async work — before body finishes parsing.
   if (window.__GEO_COUNTRY__ !== undefined) {
@@ -4425,9 +4421,7 @@ function dispUsd(plan) { return '$' + fmtUsd(getUsd(plan)); }
 
   // ── Pricing promise: runs in parallel, applied separately ──
   //    A slow cold-start here CANNOT delay geo content display.
-  var pricingPromise = fetch('https://api.pdfsign.in/api/pricing', { cache: 'no-store' })
-    .then(function(r) { return r.ok ? r.json() : null; })
-    .catch(function()  { return null; });
+  var pricingPromise = fetchPricing();
 
   // Apply geo content as soon as the country is known — never blocked by pricing
   geoPromise.then(function(geo) {
@@ -4436,15 +4430,47 @@ function dispUsd(plan) { return '$' + fmtUsd(getUsd(plan)); }
     applyGeo();
   });
 
-  // Apply live prices separately — only updates price numbers, never hides/shows content
-  pricingPromise.then(function(prices) {
-    if (prices && Array.isArray(prices) && prices.length) {
-      _livePrices = {};
-      prices.forEach(function(p) { _livePrices[p.plan] = p; });
-      setPlanMode(_planMode, true); // re-render price display with live values
-    }
-  });
+  // Apply live prices separately — only updates the plans, never hides/shows content
+  pricingPromise.then(applyLivePricing);
 })();
+
+// ?view=all: every plan, with on_sale false for the ones a new buyer cannot buy yet.
+function fetchPricing() {
+  return fetch('https://api.pdfsign.in/api/pricing?view=all', { cache: 'no-store' })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .catch(function()  { return null; });
+}
+
+var _pricingTimer = null;
+function applyLivePricing(prices) {
+  var rows = window.PDFSignPricing ? PDFSignPricing.normaliseRows(prices) : null;
+  if (!rows) return; // unreachable or unusable: keep the built-in list (as before)
+  setPriceRows(rows);
+  renderPricing();
+  updatePricingJsonLd(rows);
+  // A page left open across a scheduled change (1 January 2027 00:00 India time) asks the
+  // API again just after it, so it never shows a price that is no longer charged.
+  if (_pricingTimer) clearTimeout(_pricingTimer);
+  var delay = PDFSignPricing.nextChangeDelay(rows, Date.now());
+  if (delay !== null) {
+    _pricingTimer = setTimeout(function() { fetchPricing().then(applyLivePricing); },
+      delay + 5000 + Math.floor(Math.random() * 55000));
+  }
+}
+
+// The structured data's offers follow the live price list (what is on sale now, in rupees).
+// The offers written in <head> are true on their own (each says when it applies).
+function updatePricingJsonLd(rows) {
+  var el = document.getElementById('ldSoftware');
+  if (!el) return;
+  try {
+    var offers = PDFSignPricing.jsonLdOffers(rows);
+    if (!offers.length) return;
+    var data = JSON.parse(el.textContent);
+    data.offers = offers;
+    el.textContent = JSON.stringify(data, null, 2);
+  } catch (e) { /* leave the written offers */ }
+}
 
 function applyGeo() {
   // Show/hide geo-conditional blocks
@@ -4476,28 +4502,9 @@ function applyGeo() {
       : 'Prices in USD &nbsp;·&nbsp; Free evaluation included &nbsp;·&nbsp; International card payments via Razorpay &nbsp;·&nbsp; Invoice sent to your email';
   }
 
-  // Re-render plan prices in correct currency
-  setPlanMode(_planMode, true);
-
-  // Wire hover-prefetch on plan buttons so Indian users get instant redirect on click
-  if (_isIndia) {
-    ['btnMonthly', 'btnAnnual', 'btnLifetime'].forEach(function(id) {
-      var btn = document.getElementById(id);
-      if (!btn) return;
-      btn.addEventListener('mouseenter', function() {
-        var planKey = id === 'btnMonthly' ? 'monthly' : id === 'btnAnnual' ? 'yearly' : 'lifetime';
-        prefetchINRLink(resolveActualPlan(planKey));
-      });
-    });
-  }
-}
-
-// ── Resolve actual plan key (solo/team) from the button's logical planKey ──
-function resolveActualPlan(planKey) {
-  if (_planMode === 'team' && planKey !== 'monthly') {
-    return planKey === 'yearly' ? 'team-yearly' : 'team-lifetime';
-  }
-  return planKey;
+  // Re-render plan prices in correct currency (renderPricing also wires the
+  // hover-prefetch on the Buy buttons for Indian visitors)
+  renderPricing();
 }
 
 // ── Plan click handler ─────────────────────────────────────────────────────
@@ -4507,14 +4514,16 @@ function resolveActualPlan(planKey) {
 // with "customer details are required, please fill them in to continue". Going
 // straight to Razorpay (the old generateIntlPaymentLink path) is exactly what
 // caused that wall, so international now always collects details via the modal.
-function handlePlanClick(e, planKey) {
+function handlePlanClick(e, plan) {
   e.preventDefault();
-  var actualPlan = resolveActualPlan(planKey);
-  var btnId = planKey === 'monthly' ? 'btnMonthly' : planKey === 'yearly' ? 'btnAnnual' : 'btnLifetime';
+  // Only a plan the price list says is on sale now has a button; check again anyway.
+  var row = _livePrices && _livePrices[plan];
+  if (!row || row.on_sale !== true) return false;
+  var btnId = 'buy-' + plan;
   if (!_isIndia) {
-    openIntlModal(actualPlan);
+    openIntlModal(plan);
   } else {
-    generateINRPaymentLink(actualPlan, btnId);
+    generateINRPaymentLink(plan, btnId);
   }
   return false;
 }
@@ -4584,84 +4593,124 @@ window.addEventListener('pageshow', function(e) {
   if (!e.persisted) return; // normal page load — do nothing
   _prefetchCache = {};      // discard any in-flight or resolved prefetch promise
   document.querySelectorAll('.plan-btn-loading').forEach(function(el) {
-    el.classList.remove('plan-btn-loading'); // restore button text via setPlanMode below
+    el.classList.remove('plan-btn-loading'); // restore button text via renderPricing below
   });
-  setPlanMode(_planMode, true); // redraw button labels to their correct text
+  renderPricing(); // redraw button labels to their correct text
 });
 
-// ── Solo/Team toggle ────────────────────────────────────────────────────────
-function setPlanMode(mode, forceRedraw) {
-  if (!forceRedraw) _planMode = mode;
-  else mode = _planMode;
-  var isSolo = mode === 'solo';
-  document.getElementById('btnSolo').classList.toggle('active', isSolo);
-  document.getElementById('btnTeam').classList.toggle('active', !isSolo);
+// ── Plan tabs and cards ─────────────────────────────────────────────────────
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+var CHECK_SVG = '<span class="check"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></span>';
 
-  var cardMonthly = document.getElementById('cardMonthly');
-  var pricingGrid = document.getElementById('pricingGrid');
-  if (cardMonthly) cardMonthly.style.display = isSolo ? '' : 'none';
-  if (pricingGrid) pricingGrid.style.gridTemplateColumns = isSolo ? '' : 'repeat(2, 1fr)';
-
-  var teamNote = document.getElementById('teamNote');
-  if (teamNote) teamNote.classList.toggle('show', !isSolo);
-  var monthlyTeamNote = document.getElementById('monthlyTeamNote');
-  if (monthlyTeamNote) monthlyTeamNote.classList.toggle('show', !isSolo);
-
-  var isUSD = (_currency === 'USD');
-
-  // ── Monthly (solo only) ────────────────────────────────────────────────
-  document.getElementById('priceMonthly').textContent =
-    isUSD ? fmtUsd(getUsd('monthly')) : fmtInr(getInr('monthly'));
-  document.querySelectorAll('#cardMonthly .plan-currency').forEach(function(el) { el.textContent = isUSD ? '$' : '₹'; });
-  var lnkMonthly = document.getElementById('btnMonthly');
-  if (lnkMonthly) { lnkMonthly.textContent = 'Get Monthly Plan'; lnkMonthly.href = INR_LINKS.monthly; }
-
-  // ── Annual ────────────────────────────────────────────────────────────
-  var annualPlan = isSolo ? 'yearly' : 'team-yearly';
-  document.getElementById('priceAnnual').textContent =
-    isUSD ? fmtUsd(getUsd(annualPlan)) : fmtInr(getInr(annualPlan));
-  document.querySelectorAll('.plan-card.featured .plan-currency').forEach(function(el) { el.textContent = isUSD ? '$' : '₹'; });
-
-  // Savings line — computed dynamically from live prices
-  if (isSolo) {
-    var savInr = Math.round((getInr('monthly') * 12 - getInr('yearly')) / 100);
-    var savUsd = fmtUsd(getUsd('monthly') * 12 - getUsd('yearly'));
-    document.getElementById('descAnnual').textContent = isUSD
-      ? 'Save $' + savUsd + ' vs monthly. Best value for regular signers.'
-      : 'Save ₹' + savInr.toLocaleString('en-IN') + ' vs monthly. Best value for regular signers.';
+function planCardHtml(v) {
+  var h = '<div class="plan-card' + (v.featured ? ' featured' : '') + '" data-plan="' + escHtml(v.plan) + '">';
+  if (v.badge) h += '<div class="plan-badge">' + escHtml(v.badge) + '</div>';
+  h += '<div class="plan-name">' + escHtml(v.name) + '</div>'
+     + '<div class="plan-price"><span class="plan-currency">' + escHtml(v.symbol) + '</span>'
+     + '<span class="plan-amount">' + escHtml(v.amount) + '</span>'
+     + '<span class="plan-period">' + escHtml(v.period) + '</span></div>';
+  if (v.nextLine) h += '<p class="plan-next">' + escHtml(v.nextLine) + '</p>';
+  h += '<p class="plan-desc">' + escHtml(v.desc) + '</p><div class="plan-divider"></div><ul class="plan-features">';
+  v.features.forEach(function(f) { h += '<li>' + CHECK_SVG + escHtml(f) + '</li>'; });
+  h += '</ul>';
+  if (v.requirement) h += '<p class="plan-req">' + escHtml(v.requirement) + '</p>';
+  if (v.buyable) {
+    h += '<button type="button" class="plan-btn ' + (v.featured ? 'plan-btn-solid' : 'plan-btn-outline')
+       + '" id="buy-' + escHtml(v.plan) + '" data-plan="' + escHtml(v.plan) + '" aria-label="'
+       + escHtml(v.buttonLabel) + '">' + escHtml(v.button) + '</button>';
   } else {
-    var perSeatInr = Math.round(getInr('team-yearly') / 100 / 5);
-    var perSeatUsd = fmtUsd(getUsd('team-yearly') / 5);
-    document.getElementById('descAnnual').textContent = isUSD
-      ? '5 seats · $' + perSeatUsd + '/seat per year. One key for your whole team.'
-      : '5 seats · ₹' + perSeatInr.toLocaleString('en-IN') + ' per seat per year. One key for your whole team.';
+    h += '<p class="plan-status">' + escHtml(v.status) + '</p>';
   }
-  document.getElementById('devicesAnnual').textContent = isSolo ? '1 Windows device' : '5 Windows devices';
-  var lnkAnnual = document.getElementById('btnAnnual');
-  lnkAnnual.textContent = isSolo ? 'Get Annual Plan' : 'Get Team Annual Plan';
-  lnkAnnual.href = INR_LINKS[annualPlan];
+  return h + '</div>';
+}
 
-  // ── Lifetime ──────────────────────────────────────────────────────────
-  var lifetimePlan = isSolo ? 'lifetime' : 'team-lifetime';
-  document.getElementById('priceLifetime').textContent =
-    isUSD ? fmtUsd(getUsd(lifetimePlan)) : fmtInr(getInr(lifetimePlan));
-  document.querySelectorAll('.plan-card:not(.featured) .plan-currency').forEach(function(el) { el.textContent = isUSD ? '$' : '₹'; });
+// Draws the three tab panels from _priceRows in _currency. Safe to call again at any time
+// (geo resolved, live prices arrived, back from Razorpay): it keeps the open tab and focus.
+function renderPricing() {
+  if (!window.PDFSignPricing) return;
+  var groups = PDFSignPricing.groupTiers(_priceRows);
+  if (!groups.length) return;
+  var focusedId = document.activeElement && document.activeElement.id;
+  var byTier = {};
+  groups.forEach(function(g) { byTier[g.tier] = g; });
 
-  if (isSolo) {
-    document.getElementById('descLifetime').textContent = isUSD
-      ? 'Pay once, use forever. One-time purchase, free upgrades for 1 year included.'
-      : 'Pay once, use forever. Ideal for firms and power users who sign daily.';
-  } else {
-    var ltSeatInr = Math.round(getInr('team-lifetime') / 100 / 5);
-    var ltSeatUsd = fmtUsd(getUsd('team-lifetime') / 5);
-    document.getElementById('descLifetime').textContent = isUSD
-      ? '5 seats · $' + ltSeatUsd + '/seat — pay once, own forever.'
-      : '5 seats · ₹' + ltSeatInr.toLocaleString('en-IN') + ' per seat — pay once, use forever for your entire team.';
+  PDFSignPricing.TIER_ORDER.forEach(function(tier) {
+    var g = byTier[tier];
+    var tab = document.getElementById('tab-' + tier);
+    var grid = document.querySelector('[data-grid="' + tier + '"]');
+    if (tab) tab.hidden = !g;              // a plan the API does not list has no tab
+    if (!grid) return;
+    if (!g) { grid.innerHTML = ''; return; }
+    grid.className = 'pricing-grid' + (g.plans.length === 2 ? ' cols-2' : g.plans.length === 1 ? ' cols-1' : '');
+    grid.innerHTML = g.plans.map(function(r) {
+      return planCardHtml(PDFSignPricing.cardView(r, _currency, g));
+    }).join('');
+  });
+
+  if (!_planTier || !byTier[_planTier]) _planTier = PDFSignPricing.defaultTier(groups);
+  selectPlanTier(_planTier, false);
+
+  // Buy buttons: click → payment (create-link, as before); India: hover-prefetch the link.
+  document.querySelectorAll('#pricing button[id^="buy-"]').forEach(function(btn) {
+    var plan = btn.getAttribute('data-plan');
+    btn.addEventListener('click', function(e) { handlePlanClick(e, plan); });
+    if (_isIndia) btn.addEventListener('mouseenter', function() { prefetchINRLink(plan); });
+  });
+
+  if (focusedId) {
+    var again = document.getElementById(focusedId);
+    if (again && again !== document.activeElement && again.closest('#pricing')) again.focus();
   }
-  document.getElementById('devicesLifetime').textContent = isSolo ? '1 Windows device' : '5 Windows devices';
-  var lnkLifetime = document.getElementById('btnLifetime');
-  lnkLifetime.textContent = isSolo ? 'Get Perpetual Licence' : 'Get Team Perpetual Licence';
-  lnkLifetime.href = INR_LINKS[lifetimePlan];
+
+  // Comparison table (international): the lowest monthly price on sale now.
+  var start = document.getElementById('cmpStartPrice');
+  var startText = PDFSignPricing.startingMonthly(_priceRows, _currency);
+  if (start && startText) start.textContent = startText;
+}
+
+// Opens one tab (ARIA tabs: roving tabindex, one panel shown).
+function selectPlanTier(tier, moveFocus) {
+  var tabs = document.querySelectorAll('#pricing [role="tab"]');
+  var found = false;
+  tabs.forEach(function(t) { if (t.getAttribute('data-tier') === tier && !t.hidden) found = true; });
+  if (!found) return;
+  _planTier = tier;
+  tabs.forEach(function(t) {
+    var on = t.getAttribute('data-tier') === tier;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+    var panel = document.getElementById(t.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !on;
+    if (on && moveFocus) t.focus();
+  });
+}
+
+function wirePlanTabs() {
+  var list = document.querySelector('#pricing [role="tablist"]');
+  if (!list) return;
+  list.addEventListener('click', function(e) {
+    var t = e.target.closest('[role="tab"]');
+    if (t) selectPlanTier(t.getAttribute('data-tier'), true);
+  });
+  // Left / Right move between tabs (wrapping), Home / End to the first / last.
+  list.addEventListener('keydown', function(e) {
+    var tabs = Array.prototype.filter.call(list.querySelectorAll('[role="tab"]'), function(t) { return !t.hidden; });
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = null;
+    if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = tabs.length - 1;
+    if (j === null) return;
+    e.preventDefault();
+    selectPlanTier(tabs[j].getAttribute('data-tier'), true);
+  });
 }
 
 // ── International checkout modal ───────────────────────────────────────────
