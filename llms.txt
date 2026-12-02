@@ -25,7 +25,7 @@ Three plans; each licence is for 1 Windows PC:
 - **Sign + Toolbox** — everything in Sign only, plus the PDF Toolbox (33 PDF tools).
 - **Enterprise** — everything in Sign + Toolbox, plus AutoSign (watches a folder and signs each new PDF where it finds the words you choose; others wait unsigned for review). No monthly plan.
 
-Each plan is sold monthly, yearly or as a one-time Perpetual licence (free upgrades for 1 year). Today's prices: https://pdfsign.in/#pricing (prices change on 1 January 2027). Team licences (5 PCs) are no longer offered to new buyers.
+Plans are sold monthly (not Enterprise), yearly or as a one-time Perpetual licence (free upgrades for 1 year). Today's prices: https://pdfsign.in/#pricing (prices change on 1 January 2027). Team licences (5 PCs) are no longer offered to new buyers.
 
 Free evaluation (up to 30 days or 100 signed PDFs) · Payments via Razorpay (UPI, Cards, Net Banking)
 

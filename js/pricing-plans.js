@@ -49,7 +49,7 @@
       'Signature verification', 'All DSC tokens supported'],
     'sign-toolbox': ['Everything in Sign only', 'PDF Toolbox: 33 PDF tools', 'Unlimited PDF signings',
       'All DSC tokens supported'],
-    enterprise: ['Everything in Sign + Toolbox', 'AutoSign: signs new PDFs in a folder it watches',
+    enterprise: ['Everything in Sign + Toolbox', 'AutoSign: watches a folder and signs new PDFs where it finds the words you choose; others wait unsigned for review',
       'Unlimited PDF signings', 'All DSC tokens supported'],
   };
   // A Sign only key is refused by PDFSign 3.9.1 and older (the API's version gate).
