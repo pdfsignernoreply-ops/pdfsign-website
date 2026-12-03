@@ -45,7 +45,7 @@ Free evaluation (up to 30 days or 100 signed PDFs) · Payments via Razorpay (UPI
 - Signature standard: PAdES (PDF Advanced Electronic Signatures)
 - Timestamp: RFC 3161
 - Token protocol: PKCS#11
-- Current version: 3.9.1
+- Current version: 3.9.2
 
 ## Legal
 
