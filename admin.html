@@ -109,6 +109,9 @@ tr:hover td{background:#1e293b33}
 .you-tag{font-size:9px;background:#16a34a22;color:#4ade80;border:1px solid #16a34a44;padding:1px 6px;border-radius:100px;margin-left:5px}
 /* Usage tab */
 .pb-trial{background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b44}
+.pb-renewal{background:#0d948822;color:#2dd4bf;border:1px solid #0d948844;margin-left:4px}
+.pb-upgrade{background:#db277722;color:#f472b6;border:1px solid #db277744;margin-left:4px}
+.sx{font-size:11px;color:#2dd4bf;margin-top:5px;font-weight:600}
 .pb-licensed{background:#16a34a22;color:#4ade80;border:1px solid #16a34a44}
 .pb-expired{background:#ef444422;color:#f87171;border:1px solid #ef444444}
 .pb-never-used{background:#ef444422;color:#f87171;border:1px solid #ef444444}
@@ -189,7 +192,7 @@ tr:hover td{background:#1e293b33}
       <!-- Funnel stat cards -->
       <div class="stats" id="dash-stats">
         <div class="stat"><div class="sv" id="d-installs">—</div><div class="sl">Trial Installs</div></div>
-        <div class="stat"><div class="sv" id="d-conv">—</div><div class="sl">Conversions</div></div>
+        <div class="stat" id="d-conv-stat"><div class="sv" id="d-conv">—</div><div class="sl">Conversions</div><div class="sx" id="d-conv-extra" title="Renewals and plan upgrades of existing licences: sales that are not new licences. Their money is in Revenue." style="display:none"></div></div>
         <div class="stat"><div class="sv" id="d-rev" style="color:#4ade80;">—</div><div class="sl">Revenue (₹)</div></div>
         <div class="stat"><div class="sv" id="d-rate" style="color:#38bdf8;">—</div><div class="sl">Conv. Rate</div></div>
         <div class="stat"><div class="sv" id="d-win-dl" style="color:#a78bfa;">—</div><div class="sl">Win Downloads</div></div>
@@ -256,7 +259,7 @@ tr:hover td{background:#1e293b33}
           </div>
         </div>
         <div>
-          <h2 style="margin-bottom:10px;">Recent Conversions</h2>
+          <h2 style="margin-bottom:10px;" title="New licences, renewals and plan upgrades, newest first">Recent Sales</h2>
           <div style="overflow-x:auto">
             <table id="dash-conv-tbl">
               <thead><tr><th>Customer</th><th>Plan</th><th>Amount</th><th>Date</th></tr></thead>
@@ -1056,7 +1059,7 @@ async function savePricing() {
 // ── DASHBOARD ────────────────────────────────────────────────────────────
 var DASH = null;
 // ── Revenue & Conversions chart ─────────────────────────────────────────
-// Server returns MONTHLY paid revenue + conversion counts (IST months);
+// Server returns MONTHLY paid revenue (renewals and paid upgrades included) + conversion, renewal and upgrade counts (IST months);
 // grouping into quarter / half-year / year happens here — one fetch.
 var revChart = null, revMonths = [], revPeriod = 'M';
 function setRevPeriod(p) {
@@ -1067,7 +1070,7 @@ function setRevPeriod(p) {
 }
 function groupRev(months, p) {
   if (p === 'M') return months.map(function(m){
-    return { label: m.ym, revenue: m.revenue, conversions: m.conversions };
+    return { label: m.ym, revenue: m.revenue, conversions: m.conversions, renewals: m.renewals || 0, upgrades: m.upgrades || 0 };
   });
   var out = [], map = {};
   months.forEach(function(m) {
@@ -1075,9 +1078,11 @@ function groupRev(months, p) {
     var key = p === 'Q' ? y + ' Q' + Math.ceil(mo / 3)
             : p === 'H' ? y + ' H' + (mo <= 6 ? 1 : 2)
             : y;
-    if (!map[key]) { map[key] = { label: key, revenue: 0, conversions: 0 }; out.push(map[key]); }
+    if (!map[key]) { map[key] = { label: key, revenue: 0, conversions: 0, renewals: 0, upgrades: 0 }; out.push(map[key]); }
     map[key].revenue     += m.revenue;
     map[key].conversions += m.conversions;
+    map[key].renewals    += m.renewals || 0;
+    map[key].upgrades    += m.upgrades || 0;
   });
   return out;
 }
@@ -1109,6 +1114,12 @@ function renderRevChart() {
                     return ctx.dataset.label === 'Revenue (₹)'
                       ? ' Revenue: ₹' + (ctx.parsed.y||0).toLocaleString('en-IN')
                       : ' Conversions: ' + ctx.parsed.y;
+                  }, afterBody:function(items){
+                    // Renewals and paid upgrades: in the revenue bar, not in the conversions line.
+                    var r = rows[items[0].dataIndex] || {}, out = [];
+                    if (r.renewals) out.push(' Renewals: ' + r.renewals);
+                    if (r.upgrades) out.push(' Upgrades: ' + r.upgrades);
+                    return out;
                   } } }
       },
       scales:{
@@ -1261,16 +1272,11 @@ async function loadDashboard() {
             +'<td style="color:#64748b;font-size:11px;">'+fmtDate(m.created_at)+'</td>'
             +'</tr>';
         }).join('');
-    // Recent conversions
+    // Recent sales: new licences, renewals and plan upgrades (kind), newest first
     var cb = document.getElementById('dash-conv-body');
     cb.innerHTML = (j.recentConversions||[]).length === 0
-      ? '<tr><td colspan="4" style="color:#475569;text-align:center;">No conversions yet</td></tr>'
-      : (j.recentConversions||[]).map(function(l){
-          return '<tr><td><div>'+esc(l.customer_name||'—')+'</div><div class="uemail">'+esc(l.customer_email||'')+'</div></td>'
-            +'<td><span class="pb pb-'+esc(l.plan)+'">'+esc(l.plan)+'</span></td>'
-            +'<td style="color:#4ade80;font-weight:700;">₹'+(l.amount_paid_rupees||0).toLocaleString('en-IN')+'</td>'
-            +'<td style="color:#64748b;font-size:11px;">'+fmtDate(l.created_at)+'</td></tr>';
-        }).join('');
+      ? '<tr><td colspan="4" style="color:#475569;text-align:center;">No sales yet</td></tr>'
+      : (j.recentConversions||[]).map(saleRowHtml).join('');
     // Plan breakdown
     var pb = document.getElementById('dash-plan-body');
     pb.innerHTML = (j.planBreakdown||[]).length === 0
@@ -1283,11 +1289,36 @@ async function loadDashboard() {
     // Platform breakdown rendered by renderDashPeriod() on period change
   } catch(e) { console.error('Dashboard load error', e); }
 }
+// The Conversions card counts new licences; renewals and paid upgrades of existing licences (no new licence row)
+// are sales too, shown under it: "+3 renewals", "+3 renewals · +1 upgrade". Empty when there are none.
+function convExtraText(d, p) {
+  var parts = [];
+  var rn = d.renewals ? (d.renewals[p] || 0) : 0, up = d.upgrades ? (d.upgrades[p] || 0) : 0;
+  if (rn) parts.push('+' + rn + (rn === 1 ? ' renewal' : ' renewals'));
+  if (up) parts.push('+' + up + (up === 1 ? ' upgrade' : ' upgrades'));
+  return parts.join(' · ');
+}
+// One row of Recent Sales. kind: 'new' (a new licence), 'renewal' (extended a licence in place) or 'upgrade'
+// (paid to move a licence to a bigger plan); rows from an API without kind are new licences.
+function saleRowHtml(l) {
+  var kind = l.kind || 'new', pill = '';
+  var moved = l.plan_from && l.plan_from !== l.plan ? ' (from ' + l.plan_from + ')' : '';
+  if (kind === 'renewal') pill = '<span class="pb pb-renewal" role="note" title="Renewal of an existing licence'+esc(moved)+'" aria-label="Renewal of an existing licence'+esc(moved)+'">Renewal</span>';
+  if (kind === 'upgrade') pill = '<span class="pb pb-upgrade" role="note" title="Paid plan upgrade of an existing licence'+esc(moved)+'" aria-label="Paid plan upgrade of an existing licence'+esc(moved)+'">Upgrade</span>';
+  return '<tr><td><div>'+esc(l.customer_name||'—')+'</div><div class="uemail">'+esc(l.customer_email||'')+'</div></td>'
+    +'<td style="white-space:nowrap"><span class="pb pb-'+esc(l.plan)+'">'+esc(l.plan)+'</span>'+pill+'</td>'
+    +'<td style="color:#4ade80;font-weight:700;">₹'+(l.amount_paid_rupees||0).toLocaleString('en-IN')+'</td>'
+    +'<td style="color:#64748b;font-size:11px;">'+fmtDate(l.created_at)+'</td></tr>';
+}
 function renderDashPeriod() {
   if (!DASH) return;
   var p = document.getElementById('dash-period').value;
   document.getElementById('d-installs').textContent     = DASH.installs[p]    ?? '—';
   document.getElementById('d-conv').textContent         = DASH.conversions[p] ?? '—';
+  var convExtra = convExtraText(DASH, p), cx = document.getElementById('d-conv-extra');
+  cx.textContent = convExtra; cx.style.display = convExtra ? '' : 'none';
+  document.getElementById('d-conv-stat').setAttribute('aria-label',
+    'Conversions: ' + (DASH.conversions[p] ?? 'none') + ' new licences' + (convExtra ? ', ' + convExtra.replace(/\+/g, 'plus ') : ''));
   document.getElementById('d-rev').textContent          = '₹'+(DASH.revenue[p]||0).toLocaleString('en-IN');
   document.getElementById('d-rate').textContent         = (p==='today'||p==='yesterday') ? '—' : (DASH.conversionRate[p] || '—');
   document.getElementById('d-win-dl').textContent       = DASH.windowsDownloads ? (DASH.windowsDownloads[p] ?? '—') : '—';
