@@ -51,6 +51,8 @@ body.sc-page{background:#0B1220;color:#E2E8F0}
 .story-ring{position:absolute;border-radius:10px;opacity:0;transition:opacity .5s ease .35s;pointer-events:none;
   border:calc(2.5px / var(--s,1)) solid #22C55E;box-shadow:0 0 0 200vmax rgba(11,18,32,.42),0 0 calc(28px / var(--s,1)) rgba(34,197,94,.6)}
 .story-ring.on{opacity:1}
+.story-screen.html{max-height:calc(100svh - 280px)}
+.story-screen.html .story-layer{transition:transform .7s cubic-bezier(.65,0,.25,1)}
 .story-steps{list-style:none;position:relative;width:min(900px,90vw);text-align:center}
 .js .story-steps{height:118px}
 .story-steps .st{padding:12px 0}
@@ -134,7 +136,7 @@ body.sc-page{background:#0B1220;color:#E2E8F0}
 
 /* 6. Pricing: one clean row */
 .sc-price{padding:170px 0 40px}
-.plan-row{display:grid;grid-template-columns:repeat(3,1fr);max-width:980px;margin:56px auto 0;border:1px solid rgba(148,163,184,.18);border-radius:22px;overflow:hidden;background:rgba(15,23,42,.6)}
+.plan-row{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);max-width:calc(var(--cols,3) * 330px);margin:56px auto 0;border:1px solid rgba(148,163,184,.18);border-radius:22px;overflow:hidden;background:rgba(15,23,42,.6)}
 .plan-row .plan{background:none;border:0;border-radius:0;box-shadow:none;padding:38px 32px;text-align:center;color:#E2E8F0;transform:none;display:flex;flex-direction:column;align-items:center}
 .plan-row .plan+.plan{border-left:1px solid rgba(148,163,184,.14)}
 .plan-row .plan:hover{transform:none;box-shadow:none}
@@ -169,7 +171,7 @@ body.sc-page{background:#0B1220;color:#E2E8F0}
   .flow,.flow:nth-child(even){grid-template-columns:1fr;gap:30px;margin-bottom:110px}
   .flow:nth-child(even) .flow-copy{order:0}
   .tl-grid{grid-template-columns:1fr 1fr}
-  .plan-row{grid-template-columns:1fr}
+  .plan-row{grid-template-columns:1fr;max-width:480px}
   .plan-row .plan+.plan{border-left:0;border-top:1px solid rgba(148,163,184,.14)}
   .sites-field{height:420px}
   .site-tab{font-size:13px;padding:8px 12px}
@@ -192,3 +194,4 @@ body.sc-page{background:#0B1220;color:#E2E8F0}
   .priv.in .priv-doc,.priv.in .priv-ok,.priv.in .priv-screen{animation:none}
   .priv-ok{opacity:1;transform:translate(-50%,0)}
 }
+.plan-row .plan-status{margin-top:auto;color:#94A3B8;background:none;border:1px dashed rgba(148,163,184,.35);border-radius:12px;padding:10px 16px}

@@ -46,12 +46,45 @@
     return { root: root, steps: steps, layers: layers, dots: dotEls, cur: -1 };
   });
 
+  // Box of an element inside an HTML layer, in % of the layer (offsets ignore the zoom transform).
+  function boxOf(layer, el) {
+    if (!el) return null;
+    var x = 0, y = 0, e = el;
+    while (e && e !== layer) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+    if (e !== layer) return null;
+    var W = layer.offsetWidth, H = layer.offsetHeight;
+    return [x / W * 100, y / H * 100, el.offsetWidth / W * 100, el.offsetHeight / H * 100];
+  }
+
+  function placeRing(layer, b, sc) {
+    var ring = layer.querySelector('.story-ring');
+    layer.style.setProperty('--s', sc);
+    ring.style.left = b[0] + '%'; ring.style.top = b[1] + '%'; ring.style.width = b[2] + '%'; ring.style.height = b[3] + '%';
+    ring.classList.add('on');
+  }
+
   function show(s, k) {
     if (k === s.cur) return;
     s.cur = k;
     var st = s.steps[k];
     var src = st.getAttribute('data-screen');
     var box = (st.getAttribute('data-box') || '').split(',').map(parseFloat);
+    var target = st.getAttribute('data-target');
+    if (target && s.layers[src]) {
+      // An HTML layer is not zoomed; if it is taller than its window it slides so the target is in view.
+      var layer = s.layers[src], el = layer.querySelector(target), win = layer.parentNode;
+      var b = boxOf(layer, el);
+      if (b) {
+        var LH = layer.offsetHeight, WH = win.clientHeight;
+        var y = b[1] / 100 * LH, hh = b[3] / 100 * LH;
+        var dy = LH > WH ? clamp(WH / 2 - (y + hh / 2), WH - LH, 0) : 0;
+        layer.style.transform = 'translateY(' + dy + 'px)';
+        placeRing(layer, b, 1);
+      }
+      s.steps.forEach(function (x, i) { x.classList.toggle('on', i === k); });
+      s.dots.forEach(function (x, i) { x.classList.toggle('on', i === k); });
+      return;
+    }
     s.steps.forEach(function (x, i) { x.classList.toggle('on', i === k); });
     s.dots.forEach(function (x, i) { x.classList.toggle('on', i === k); });
     Object.keys(s.layers).forEach(function (key) {
@@ -104,7 +137,7 @@
     window.requestAnimationFrame(function () { ticking = false; frame(); });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', function () { stories.forEach(function (s) { s.cur = -1; }); onScroll(); });
   frame();
 
   /* ---- Privacy loop: run only while in view ---- */

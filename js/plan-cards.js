@@ -61,6 +61,7 @@
       }
       list.appendChild(card);
     });
+    if (row) list.style.setProperty('--cols', group.plans.length);
     box.textContent = '';
     box.appendChild(list);
     var foot = el('p', 'plan-foot', 'All prices include GST. Pay on the pricing page by UPI, card or net banking; ' +
