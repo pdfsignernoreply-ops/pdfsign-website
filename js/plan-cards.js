@@ -7,6 +7,7 @@
  * load at all, the static "See plans and prices" link in the HTML stays as it is.
  *
  * Markup: <div class="plan-cards" data-tier="sign-toolbox" aria-live="polite">…fallback link…</div>
+ * data-style="row" draws one compact row (name, price, button) without the feature lists.
  * Every Buy button goes to https://pdfsign.in/#pricing, where checkout already lives; this file never starts a payment.
  */
 (function () {
@@ -27,7 +28,8 @@
     var group = null;
     P.groupTiers(rows).forEach(function (g) { if (g.tier === tier) group = g; });
     if (!group) return; // keep the static link
-    var list = el('div', 'plan-grid');
+    var row = box.getAttribute('data-style') === 'row';
+    var list = el('div', row ? 'plan-row' : 'plan-grid');
     list.setAttribute('role', 'list');
     group.plans.forEach(function (row) {
       var v = P.cardView(row, 'INR', group);
@@ -40,11 +42,15 @@
       price.appendChild(el('span', 'plan-period', ' ' + v.period));
       card.appendChild(price);
       if (v.nextLine) card.appendChild(el('p', 'plan-next', v.nextLine));
-      if (v.desc) card.appendChild(el('p', 'plan-desc', v.desc));
-      var ul = el('ul', 'plan-features');
-      (box.getAttribute('data-lead') ? [box.getAttribute('data-lead')] : []).concat(P.DURATION_FEATURES[v.duration] || [])
-        .forEach(function (f) { ul.appendChild(el('li', null, f)); });
-      card.appendChild(ul);
+      if (row) {
+        if (!v.nextLine) card.appendChild(el('p', 'plan-next', ''));
+      } else {
+        if (v.desc) card.appendChild(el('p', 'plan-desc', v.desc));
+        var ul = el('ul', 'plan-features');
+        (box.getAttribute('data-lead') ? [box.getAttribute('data-lead')] : []).concat(P.DURATION_FEATURES[v.duration] || [])
+          .forEach(function (f) { ul.appendChild(el('li', null, f)); });
+        card.appendChild(ul);
+      }
       if (v.buyable) {
         var a = el('a', 'btn-green plan-btn', v.button);
         a.href = PRICING_URL;
