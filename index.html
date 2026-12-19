@@ -62,9 +62,6 @@
 <link rel="alternate" hreflang="en-ca" href="https://pdfsign.in/global" />
 <link rel="alternate" hreflang="en" href="https://pdfsign.in/global" />
 <link rel="alternate" hreflang="x-default" href="https://pdfsign.in/global" />
-<link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" /></noscript>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
@@ -88,15 +85,11 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#1b2a47" />
+<meta name="theme-color" content="#0B1220" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://www.google-analytics.com" />
 <link rel="preconnect" href="https://api.pdfsign.in" />
-<!-- Non-blocking font load: print→all swap prevents render-blocking on slow connections -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" />
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
 <!-- Geo class applied at <head> parse time — intl LCP element visible from first paint.
      Eliminates the ~2.8s render delay on slow 4G caused by waiting for bottom-of-body JS. -->
 <script>
@@ -106,2265 +99,199 @@
   }
 })();
 </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/product.css"/>
+<link rel="stylesheet" href="/css/showcase.css"/>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --navy: #1B2A47;
-    --navy-dark: #111C30;
-    --navy-light: #243558;
-    --green: #16A34A;
-    --green-light: #22C55E;
-    --green-pale: #DCFCE7;
-    --blue: #93C5FD;
-    --blue-pale: #EFF6FF;
-    --white: #FFFFFF;
-    --off-white: #F8FAFC;
-    --gray-50: #F8FAFC;
-    --gray-100: #F1F5F9;
-    --gray-200: #E2E8F0;
-    --gray-400: #94A3B8;
-    --gray-600: #475569;
-    --gray-800: #1E293B;
-    --text: #1E293B;
-    --muted: #64748B;
-    --font-display: 'DM Serif Display', serif;
-    --font-body: 'Outfit', sans-serif;
-    --max: 1140px;
-    --r: 10px;
-    --r-lg: 16px;
-    --r-xl: 24px;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--font-body);
-    font-size: 16px;
-    color: var(--text);
-    background: var(--white);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ─── NAV ─── */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(27, 42, 71, 0.97);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(147, 197, 253, 0.1);
-  }
-
-  .nav-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 24px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-  }
-
-  .logo-mark {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .logo-mark span {
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    line-height: 1.1;
-    color: var(--white);
-  }
-
-  .logo-mark .divider-line {
-    width: 22px;
-    height: 1.5px;
-    background: var(--green);
-    margin: 2px 0;
-  }
-
-  .logo-mark .sign-text {
-    color: var(--blue);
-  }
-
-  .logo-name {
-    font-family: var(--font-display);
-    font-size: 20px;
-    color: var(--white);
-    letter-spacing: -0.01em;
-  }
-
-  .logo-name em {
-    font-style: normal;
-    color: var(--green-light);
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    text-decoration: none;
-    color: rgba(255,255,255,0.75);
-    font-size: 14px;
-    font-weight: 400;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--white); }
-
-  .nav-cta {
-    background: var(--green);
-    color: var(--white) !important;
-    padding: 8px 20px;
-    border-radius: var(--r);
-    font-weight: 500 !important;
-    transition: background 0.2s !important;
-  }
-
-  .nav-cta:hover { background: var(--green-light) !important; }
-
-  /* ─── BURGER MENU ─── */
-  .nav-burger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 6px;
-    background: none;
-    border: none;
-  }
-  .nav-burger span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: rgba(255,255,255,0.8);
-    border-radius: 2px;
-    transition: all 0.25s;
-  }
-  .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-burger.open span:nth-child(2) { opacity: 0; }
-  .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  @media(max-width:768px) {
-    .nav-burger { display: flex; }
-    .made-in-india { display: none; }
-    .nav-links {
-      display: none;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0;
-      position: absolute;
-      top: 64px;
-      left: 0; right: 0;
-      background: rgba(17,28,48,0.98);
-      backdrop-filter: blur(12px);
-      padding: 16px 24px 24px;
-      border-bottom: 1px solid rgba(147,197,253,0.12);
-      z-index: 200;
-    }
-    .nav-links.open { display: flex; }
-    .nav-links li { width: 100%; }
-    .nav-links a { display: block; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 15px; }
-    .nav-links li:last-child a { border-bottom: none; }
-    .nav-cta { margin-top: 8px; display: inline-block; }
-  }
-
-
-  .hero-badges {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 14px;
-    margin-top: 22px;
-    margin-bottom: 20px;
-  }
-  .hero-badge-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    color: rgba(255,255,255,0.65);
-    white-space: nowrap;
-  }
-  .hero-badge-item svg { flex-shrink: 0; }
-  @media (max-width: 900px) {
-    .hero-badges { flex-wrap: wrap; }   /* single line on desktop only */
-  }
-
-  /* ─── HERO ─── */
-  .hero {
-    background: var(--navy-dark);
-    position: relative;
-    overflow: hidden;
-    padding: 96px 24px 80px;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  /* Subtle geometric grid */
-  .hero-bg::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(147,197,253,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(147,197,253,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  /* Glow orbs */
-  .hero-bg::after {
-    content: '';
-    position: absolute;
-    top: -120px;
-    right: -80px;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(22,163,74,0.12) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-
-  .hero-glow2 {
-    position: absolute;
-    bottom: -200px;
-    left: -100px;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(147,197,253,0.08) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-
-  .hero-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(22,163,74,0.15);
-    border: 1px solid rgba(22,163,74,0.35);
-    color: #4ADE80;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 5px 12px;
-    border-radius: 100px;
-    margin-bottom: 24px;
-  }
-
-  .hero-badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #4ADE80;
-    animation: pulse-dot 2s infinite;
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  .hero h1, .hero .hero-alt-h1 {
-    font-family: var(--font-display);
-    font-size: clamp(28px, 3.5vw, 44px);
-    line-height: 1.15;
-    color: var(--white);
-    letter-spacing: -0.02em;
-    margin-bottom: 20px;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--blue);
-  }
-
-  .hero-sub {
-    font-size: 17px;
-    color: rgba(255,255,255,0.65);
-    line-height: 1.7;
-    margin-bottom: 12px;
-    max-width: 480px;
-  }
-
-  .hero-urgency {
-    font-size: 15px;
-    color: #4ade80;
-    margin-bottom: 28px;
-    max-width: 480px;
-  }
-
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--green);
-    color: var(--white);
-    text-decoration: none;
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 600;
-    padding: 13px 28px;
-    border-radius: var(--r);
-    border: none;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.15s;
-  }
-
-  .btn-primary:hover { background: var(--green-light); transform: translateY(-1px); }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: rgba(255,255,255,0.75);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 400;
-    transition: color 0.2s;
-  }
-
-  .btn-ghost:hover { color: var(--white); }
-
-  .btn-ghost svg { opacity: 0.6; }
-
-  .hero-trust {
-    margin-top: 40px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .trust-avatars {
-    display: flex;
-  }
-
-  .trust-avatars span {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--navy-light);
-    border: 2px solid var(--navy-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--blue);
-    margin-left: -8px;
-  }
-
-  .trust-avatars span:first-child { margin-left: 0; }
-
-  .trust-text {
-    font-size: 13px;
-    color: rgba(255,255,255,0.5);
-  }
-
-  .trust-text strong { color: rgba(255,255,255,0.8); font-weight: 500; }
-
-  /* Hero visual — PDF mockup */
-  .hero-visual {
-    position: relative;
-    padding-top: 24px;
-  }
-
-  /* Layered hero proof — signed PDF (outcome) in front, app render behind */
-  .hero-stack { position: relative; padding: 12px 0 0 0; }
-
-  .hero-app-behind {
-    position: absolute;
-    top: 0;
-    right: -20px;
-    width: 74%;
-    overflow: hidden;
-    border-radius: var(--r-lg);
-    border: 1px solid rgba(147,197,253,0.18);
-    transform: rotate(2deg);
-    box-shadow: 0 24px 48px -24px rgba(0,0,0,0.5);
-    opacity: 0.92;
-    background: #1E2E4A;
-  }
-  .hero-app-behind img { display: block; width: 100%; height: auto; }
-
-  .pdf-proof {
-    position: relative;
-    z-index: 2;
-    width: 88%;
-    margin-top: 72px;
-    background: #fff;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 32px 64px -24px rgba(0,0,0,0.55), 0 10px 24px -12px rgba(0,0,0,0.35);
-  }
-  .pdf-proof-banner {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #E8F1FD;
-    color: #1E3A5F;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-bottom: 1px solid #D6E4F7;
-  }
-  .pdf-proof-page { padding: 26px 30px 30px; }
-  .pp-line {
-    height: 7px;
-    background: #E5E7EB;
-    border-radius: 4px;
-    margin-bottom: 8px;
-  }
-  .pp-line.full { width: 100%; }
-  .pp-line.med { width: 82%; }
-  .pp-line.short { width: 62%; }
-  .pp-line.xs { width: 40%; }
-  .pp-gap { height: 10px; }
-
-  .dsc-stamp {
-    position: relative;
-    margin: 18px 0 0 auto;
-    width: fit-content;
-    max-width: 100%;
-    background: #fff;
-    border: 1px solid #CBD5E1;
-    padding: 8px 12px;
-    text-align: left;
-  }
-  .dsc-stamp-title {
-    color: #16A34A;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .dsc-stamp-line {
-    font-size: 11.5px;
-    color: #1F2937;
-    line-height: 1.55;
-    white-space: nowrap;
-  }
-  .dsc-stamp-line strong { font-weight: 700; }
-  .dsc-stamp-check {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-46%);
-    pointer-events: none;
-  }
-  @media (max-width: 900px) {
-    .pdf-proof { width: 88%; }
-    .hero-app-behind { right: 0; width: 58%; }
-    /* Sit the token widget below the card so it never covers the stamp */
-    .token-widget { left: 0; bottom: -42px; }
-    .hero-stack { margin-bottom: 42px; }
-  }
-
-  /* Region spans inside the stamp are inline, not block (geo JS sets inline
-     styles — beat the intl 'block' with !important, scope-limited here). */
-  .dsc-stamp .india-only { display: inline; }
-  .dsc-stamp .intl-only  { display: none; }
-  html.intl-user .dsc-stamp .india-only { display: none !important; }
-  html.intl-user .dsc-stamp .intl-only  { display: inline !important; }
-
-  .pdf-card {
-    background: #1E2E4A;
-    border: 1px solid rgba(147,197,253,0.15);
-    border-radius: var(--r-xl);
-    padding: 28px;
-    position: relative;
-  }
-
-  .pdf-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-  }
-
-  .pdf-icon {
-    width: 36px;
-    height: 36px;
-    background: rgba(239,68,68,0.15);
-    border: 1px solid rgba(239,68,68,0.3);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    font-weight: 700;
-    color: #FCA5A5;
-    letter-spacing: -0.03em;
-  }
-
-  .pdf-name {
-    color: rgba(255,255,255,0.85);
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .pdf-size {
-    font-size: 12px;
-    color: rgba(255,255,255,0.35);
-  }
-
-  .pdf-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-
-  .pdf-line {
-    height: 8px;
-    background: rgba(255,255,255,0.06);
-    border-radius: 4px;
-  }
-
-  .pdf-line.short { width: 60%; }
-  .pdf-line.med { width: 80%; }
-  .pdf-line.full { width: 100%; }
-  .pdf-line.xs { width: 40%; }
-
-  .pdf-sig-area {
-    background: rgba(22,163,74,0.08);
-    border: 1.5px dashed rgba(22,163,74,0.4);
-    border-radius: var(--r);
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .sig-stamp {
-    width: 44px;
-    height: 44px;
-    background: rgba(22,163,74,0.15);
-    border: 1.5px solid rgba(22,163,74,0.5);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .sig-stamp svg { width: 22px; height: 22px; }
-
-  .sig-info { flex: 1; }
-  .sig-name { font-size: 13px; font-weight: 600; color: #4ADE80; }
-  .sig-meta { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
-
-  .sig-verified {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 500;
-    color: #4ADE80;
-    background: rgba(22,163,74,0.15);
-    padding: 4px 10px;
-    border-radius: 100px;
-    border: 1px solid rgba(22,163,74,0.3);
-  }
-
-  /* Token widget */
-  .token-widget {
-    position: absolute;
-    z-index: 3;
-    bottom: -24px;
-    left: -32px;
-    background: #243558;
-    border: 1px solid rgba(147,197,253,0.2);
-    border-radius: var(--r-lg);
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    min-width: 200px;
-  }
-
-  .token-icon {
-    width: 32px;
-    height: 32px;
-    background: rgba(147,197,253,0.12);
-    border: 1px solid rgba(147,197,253,0.25);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .token-label { font-size: 12px; color: rgba(255,255,255,0.5); }
-  .token-value { font-size: 13px; font-weight: 600; color: var(--blue); }
-
-  .step-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: var(--green);
-    color: white;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 100px;
-    margin-bottom: 12px;
-  }
-
-  /* ─── SECTION COMMON ─── */
-  section { padding: 88px 24px; }
-
-  .container { max-width: var(--max); margin: 0 auto; }
-
-  .section-tag {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(28px, 3.5vw, 40px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--navy);
-    margin-bottom: 16px;
-  }
-
-  .section-sub {
-    font-size: 17px;
-    color: var(--muted);
-    max-width: 640px;
-    line-height: 1.7;
-  }
-
-  /* ─── LOGOS STRIP ─── */
-  .logos-strip {
-    padding: 32px 24px;
-    background: var(--gray-50);
-    border-top: 1px solid var(--gray-200);
-    border-bottom: 1px solid var(--gray-200);
-  }
-
-  .logos-strip-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-
-  .logos-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--gray-400);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .logos-items {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    flex-wrap: wrap;
-  }
-
-  .logo-pill {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--gray-400);
-    letter-spacing: 0.02em;
-    padding: 6px 16px;
-    border: 1px solid var(--gray-200);
-    border-radius: 100px;
-    background: white;
-  }
-
-  /* ─── FEATURES ─── */
-  .features { background: var(--white); }
-
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    margin-top: 56px;
-  }
-
-  .feature-card {
-    padding: 28px;
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--r-lg);
-    transition: border-color 0.2s, transform 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .feature-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--green);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s;
-    border-radius: 0 0 4px 4px;
-  }
-
-  .feature-card:hover {
-    border-color: var(--gray-200);
-    transform: translateY(-2px);
-  }
-
-  .feature-card:hover::before { transform: scaleX(1); }
-
-  .feature-icon {
-    width: 44px;
-    height: 44px;
-    background: var(--green-pale);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-  }
-
-  .feature-icon svg { width: 22px; height: 22px; color: var(--green); }
-
-  .feature-card h3 {
-    font-family: var(--font-display);
-    font-size: 19px;
-    color: var(--navy);
-    margin-bottom: 8px;
-    font-weight: 400;
-  }
-
-  .feature-card p {
-    font-size: 14.5px;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-
-  /* ─── HOW IT WORKS ─── */
-  .how { background: var(--gray-50); }
-
-  .how-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px;
-    margin-top: 56px;
-    position: relative;
-  }
-
-  .how-steps::before {
-    content: '';
-    position: absolute;
-    top: 28px;
-    left: calc(12.5% + 20px);
-    right: calc(12.5% + 20px);
-    height: 1px;
-    background: linear-gradient(90deg, var(--green), rgba(22,163,74,0.2));
-    z-index: 0;
-  }
-
-  .how-step {
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
-
-  .step-num {
-    width: 56px;
-    height: 56px;
-    background: var(--white);
-    border: 2px solid var(--green);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-size: 22px;
-    color: var(--green);
-    margin: 0 auto 16px;
-  }
-
-  .how-step h4 {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--navy);
-    margin-bottom: 8px;
-  }
-
-  .how-step p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  /* ─── PRICING ─── */
-  .pricing { background: var(--white); }
-
-  .pricing-header {
-    text-align: center;
-    margin-bottom: 56px;
-  }
-
-  .pricing-header .section-sub {
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    align-items: start;
-  }
-
-  .plan-card {
-    padding: 32px;
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--r-xl);
-    position: relative;
-  }
-
-  .plan-card.featured {
-    background: var(--navy);
-    border-color: var(--navy);
-    box-shadow: 0 12px 40px rgba(27,42,71,0.30);
-  }
-
-  .plan-badge {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--green);
-    color: white;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 4px 14px;
-    border-radius: 100px;
-    white-space: nowrap;
-  }
-
-  .plan-name {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .plan-card.featured .plan-name { color: rgba(255,255,255,0.5); }
-
-  .plan-price {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    margin-bottom: 6px;
-  }
-
-  .plan-currency {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--navy);
-    font-family: var(--font-body);
-  }
-
-  .plan-card.featured .plan-currency { color: white; }
-
-  .plan-amount {
-    font-family: var(--font-display);
-    font-size: 48px;
-    line-height: 1;
-    color: var(--navy);
-    letter-spacing: -0.03em;
-  }
-
-  .plan-card.featured .plan-amount { color: white; }
-
-  .plan-period {
-    font-size: 14px;
-    color: var(--muted);
-    align-self: end;
-    padding-bottom: 4px;
-  }
-
-  .plan-card.featured .plan-period { color: rgba(255,255,255,0.5); }
-
-  .plan-desc {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 24px;
-    line-height: 1.5;
-  }
-
-  .plan-card.featured .plan-desc { color: rgba(255,255,255,0.5); }
-
-  .plan-divider {
-    height: 1px;
-    background: var(--gray-200);
-    margin-bottom: 24px;
-  }
-
-  .plan-card.featured .plan-divider { background: rgba(255,255,255,0.1); }
-
-  .plan-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 28px;
-  }
-
-  .plan-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--text);
-    line-height: 1.4;
-  }
-
-  .plan-card.featured .plan-features li { color: rgba(255,255,255,0.85); }
-
-  .check {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--green-pale);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-  .plan-card.featured .check { background: rgba(22,163,74,0.25); }
-
-  .check svg { width: 10px; height: 10px; color: var(--green); }
-
-  .plan-btn {
-    display: block;
-    text-align: center;
-    padding: 13px;
-    border-radius: var(--r);
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: none;
-    width: 100%;
-  }
-
-  .plan-btn-outline {
-    background: transparent;
-    border: 1.5px solid var(--gray-200);
-    color: var(--navy);
-  }
-
-  .plan-btn-outline:hover { border-color: var(--green); color: var(--green); }
-
-  .plan-btn-solid {
-    background: var(--green);
-    color: white;
-  }
-
-  .plan-btn-solid:hover { background: var(--green-light); }
-
-  .plan-btn-white {
-    background: white;
-    color: var(--navy);
-  }
-
-  .plan-btn-white:hover { background: var(--blue-pale); }
-
-  /* Payment link spinner — shown while generating link on click */
-  .plan-btn-loading { pointer-events: none !important; opacity: 0.85; }
-  .plan-btn-loading::after {
-    content: '';
-    display: inline-block;
-    width: 16px; height: 16px;
-    border: 2px solid rgba(255,255,255,0.45);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: btn-spin .65s linear infinite;
-    vertical-align: middle;
-  }
-  .plan-btn-outline.plan-btn-loading::after {
-    border-color: rgba(0,0,0,0.2);
-    border-top-color: currentColor;
-  }
-  @keyframes btn-spin { to { transform: rotate(360deg); } }
-
-  .pricing-note {
-    text-align: center;
-    margin-top: 32px;
-    font-size: 13px;
-    color: var(--gray-400);
-  }
-
-  .pricing-note a { color: var(--green); text-decoration: none; }
-
-  /* ─── TESTIMONIALS ─── */
-  .testimonials { background: var(--gray-50); }
-
-  .testimonials-header {
-    text-align: center;
-    margin-bottom: 48px;
-  }
-
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .testimonial {
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--r-lg);
-    padding: 28px;
-  }
-
-  .t-stars {
-    display: flex;
-    gap: 3px;
-    margin-bottom: 14px;
-  }
-
-  .t-star { width: 14px; height: 14px; color: #F59E0B; }
-
-  .t-quote {
-    font-size: 15px;
-    color: var(--text);
-    line-height: 1.65;
-    margin-bottom: 20px;
-    font-style: italic;
-  }
-
-  .t-author {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-top: 16px;
-    border-top: 1px solid var(--gray-100);
-  }
-
-  .t-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--navy);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--blue);
-    flex-shrink: 0;
-  }
-
-  .t-name { font-size: 13px; font-weight: 600; color: var(--navy); }
-  .t-role { font-size: 12px; color: var(--muted); }
-
-  /* ─── FAQ ACCORDION ─── */
-  .faq { background: var(--white); }
-
-  .faq-header { text-align: center; margin-bottom: 48px; }
-
-  .faq-grid {
-    max-width: 820px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 1px solid var(--gray-200);
-    border-radius: var(--r-lg);
-    overflow: hidden;
-  }
-
-  .faq-item {
-    border-bottom: 1px solid var(--gray-200);
-    background: var(--white);
-  }
-  .faq-item:last-child { border-bottom: none; }
-
-  .faq-q {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--navy);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 20px 24px;
-    cursor: pointer;
-    user-select: none;
-    background: none;
-    border: none;
-    width: 100%;
-    text-align: left;
-    transition: background 0.15s;
-  }
-  .faq-q:hover { background: var(--gray-50); }
-  .faq-item.open .faq-q { background: var(--gray-50); color: var(--green); }
-
-  .faq-q-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--green);
-    color: white;
-    font-size: 11px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .faq-item.open .faq-q-icon { background: var(--green); }
-
-  .faq-q-text { flex: 1; line-height: 1.4; }
-
-  .faq-toggle-icon {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--gray-100);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    color: var(--muted);
-    transition: transform 0.25s, background 0.2s;
-    line-height: 1;
-  }
-  .faq-item.open .faq-toggle-icon {
-    transform: rotate(45deg);
-    background: var(--green-pale);
-    color: var(--green);
-  }
-
-  .faq-a-wrap {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease, padding 0.3s ease;
-    padding: 0 24px 0 58px;
-  }
-  .faq-item.open .faq-a-wrap {
-    max-height: 600px;
-    padding: 0 24px 20px 58px;
-  }
-
-  .faq-a {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin: 0;
-  }
-
-  /* ─── CTA BAND ─── */
-  .cta-band {
-    background: var(--navy);
-    padding: 80px 24px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta-band::before {
-    content: '';
-    position: absolute;
-    top: -100px; right: -80px;
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(22,163,74,0.15) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-
-  .cta-band-inner {
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: center;
-    position: relative;
-  }
-
-  .cta-band h2 {
-    font-family: var(--font-display);
-    font-size: clamp(28px, 3.5vw, 42px);
-    color: var(--white);
-    margin-bottom: 16px;
-    letter-spacing: -0.02em;
-  }
-
-  .cta-band p {
-    font-size: 17px;
-    color: rgba(255,255,255,0.6);
-    margin-bottom: 36px;
-    line-height: 1.6;
-  }
-
-  .cta-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary-lg {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--green);
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 15px 32px;
-    border-radius: var(--r);
-    transition: all 0.2s;
-  }
-
-  .btn-primary-lg:hover { background: var(--green-light); transform: translateY(-1px); }
-
-  .btn-secondary-lg {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    color: rgba(255,255,255,0.75);
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 400;
-    padding: 15px 28px;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: var(--r);
-    transition: all 0.2s;
-  }
-
-  .btn-secondary-lg:hover { color: white; border-color: rgba(255,255,255,0.4); }
-
-  .cta-footnote {
-    margin-top: 20px;
-    font-size: 13px;
-    color: rgba(255,255,255,0.3);
-  }
-
-  /* ─── FEEDBACK STRIP ─── */
-  .feedback-strip {
-    background: #0F1E35;
-    border-top: 1px solid rgba(147,197,253,0.12);
-    padding: 48px 24px;
-    text-align: center;
-  }
-  .feedback-strip h3 {
-    font-family: var(--font-display);
-    font-size: clamp(20px, 2.5vw, 28px);
-    color: #fff;
-    margin: 0 0 8px;
-  }
-  .feedback-strip p {
-    font-size: 15px;
-    color: rgba(255,255,255,0.5);
-    margin: 0 0 28px;
-  }
-  .feedback-actions {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .btn-feedback-wa {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #25D366;
-    color: #fff;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 13px 24px;
-    border-radius: 10px;
-    text-decoration: none;
-    transition: opacity .18s;
-  }
-  .btn-feedback-wa:hover { opacity: .88; }
-  .btn-feedback-email {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255,255,255,0.07);
-    color: rgba(255,255,255,0.75);
-    font-size: 15px;
-    padding: 13px 24px;
-    border-radius: 10px;
-    text-decoration: none;
-    border: 1px solid rgba(255,255,255,0.12);
-    transition: background .18s;
-  }
-  .btn-feedback-email:hover { background: rgba(255,255,255,0.13); }
-
-  /* ─── FOOTER ─── */
-  footer {
-    background: var(--navy-dark);
-    padding: 64px 24px 32px;
-    color: rgba(255,255,255,0.5);
-    border-top: 1px solid rgba(255,255,255,0.07);
-  }
-
-  .footer-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-  }
-
-  .footer-top {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 48px;
-    margin-bottom: 48px;
-  }
-
-  .footer-brand p {
-    font-size: 14px;
-    line-height: 1.7;
-    margin-top: 12px;
-    max-width: 280px;
-  }
-
-  .footer-col h5 {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.85);
-    margin-bottom: 16px;
-  }
-
-  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-
-  .footer-col a {
-    color: rgba(255,255,255,0.45);
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.2s;
-  }
-
-  .footer-col a:hover { color: rgba(255,255,255,0.85); }
-
-  .footer-bottom {
-    padding-top: 24px;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .footer-bottom p { font-size: 13px; }
-
-  .footer-bottom-links {
-    display: flex;
-    gap: 24px;
-  }
-
-  .footer-bottom-links a {
-    font-size: 13px;
-    color: rgba(255,255,255,0.35);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
-
-
-  /* Made in India badge */
-  .made-in-india {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 100px;
-    background: rgba(255,255,255,0.05);
-  }
-  .made-in-india span {
-    font-size: 11px;
-    font-weight: 600;
-    color: rgba(255,255,255,0.75);
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-  }
-  .made-in-india svg {
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-  @media (max-width: 900px) {
-    .made-in-india { display: none; }
-  }
-
-
-  /* ─── WHO IS IT FOR ─── */
-  .who-for { background: var(--navy-dark); padding: 88px 24px; }
-  .who-for .section-tag { color: #4ADE80; }
-  .who-for .section-title { color: var(--white); }
-  .who-for .section-sub { color: rgba(255,255,255,0.55); }
-
-  .who-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 48px;
-  }
-
-  .who-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(147,197,253,0.12);
-    border-radius: var(--r-lg);
-    padding: 24px;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-
-  .who-card:hover {
-    border-color: rgba(22,163,74,0.4);
-    transform: translateY(-2px);
-  }
-
-  .who-icon {
-    font-size: 28px;
-    margin-bottom: 12px;
-    display: block;
-  }
-
-  .who-card h3 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 8px;
-  }
-
-  .who-card p {
-    font-size: 13px;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.65;
-  }
-
-  .who-card ul {
-    list-style: none;
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .who-card ul li {
-    font-size: 12px;
-    color: rgba(255,255,255,0.45);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .who-card ul li::before {
-    content: '';
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--green);
-    flex-shrink: 0;
-  }
-
-  /* ─── ROADMAP ─── */
-  /* ─── TUTORIALS ─── */
-  .tutorials { background: var(--gray-50); padding: 88px 24px; }
-  .tutorials-header { text-align: center; margin-bottom: 48px; }
-  .tutorials-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    max-width: var(--max);
-    margin: 0 auto;
-  }
-  @media (max-width: 700px) {
-    .tutorials-grid { grid-template-columns: 1fr; gap: 32px; }
-  }
-  .tutorial-card-wrap { display: flex; flex-direction: column; }
-  .tutorial-card {
-    background: var(--white);
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    text-decoration: none;
-    color: inherit;
-    transition: box-shadow 0.2s, transform 0.2s;
-    display: block;
-  }
-  .tutorial-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.10); transform: translateY(-2px); }
-  .tutorial-thumb {
-    background: linear-gradient(135deg, #1B2A47 0%, #2563EB 100%);
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .tutorial-thumb-dsc {
-    background: linear-gradient(135deg, #0F4C2A 0%, #16A34A 100%);
-  }
-  .tutorial-play {
-    width: 52px; height: 52px;
-    background: rgba(255,255,255,0.18);
-    border: 2px solid rgba(255,255,255,0.5);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; color: white;
-    padding-left: 4px;
-  }
-  .tutorial-tag {
-    position: absolute; bottom: 10px; left: 12px;
-    background: rgba(0,0,0,0.45);
-    color: white; font-size: 11px; font-weight: 600;
-    padding: 3px 8px; border-radius: 4px;
-    letter-spacing: 0.03em;
-  }
-  .tutorial-body { padding: 16px 18px 18px; }
-  .tutorial-title { font-weight: 600; font-size: 14px; color: var(--navy-dark); margin-bottom: 6px; }
-  .tutorial-meta { font-size: 12px; color: var(--text-muted); }
-
-  /* ── YouTube facade — zero YouTube JS until user clicks play ── */
-  .yt-facade {
-    position: absolute; inset: 0;
-    cursor: pointer;
-    background: #0e1828;
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  .yt-facade img {
-    width: 100%; height: 100%;
-    object-fit: cover; display: block;
-    transition: transform 0.3s;
-  }
-  .yt-facade:hover img { transform: scale(1.02); }
-  .yt-facade-play {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(10,18,35,0.45);
-    transition: background 0.2s;
-  }
-  .yt-facade:hover .yt-facade-play { background: rgba(10,18,35,0.25); }
-  .yt-facade-btn {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: #16A34A;
-    display: flex; align-items: center; justify-content: center;
-    padding-left: 5px;
-    box-shadow: 0 4px 24px rgba(22,163,74,0.5);
-    transition: transform 0.2s;
-  }
-  .yt-facade:hover .yt-facade-btn { transform: scale(1.12); }
-
-  .roadmap { background: var(--gray-50); padding: 88px 24px; }
-
-  .roadmap-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    margin-top: 48px;
-  }
-
-  .roadmap-item {
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--r-lg);
-    padding: 22px 24px;
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .roadmap-item::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px; height: 100%;
-    background: var(--green);
-  }
-
-  .roadmap-item.soon::before { background: var(--blue); }
-
-  .roadmap-icon-wrap {
-    width: 40px; height: 40px;
-    border-radius: 10px;
-    background: var(--green-pale);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 18px;
-  }
-
-  .roadmap-item.soon .roadmap-icon-wrap {
-    background: var(--blue-pale);
-  }
-
-  .roadmap-text h4 {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 4px;
-  }
-
-  .roadmap-text p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-
-  .roadmap-badge {
-    position: absolute;
-    top: 12px; right: 14px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 100px;
-  }
-
-  .badge-live {
-    background: var(--green-pale);
-    color: var(--green);
-  }
-
-  .badge-soon {
-    background: var(--blue-pale);
-    color: #2563EB;
-  }
-
-  @media (max-width: 900px) {
-    .who-grid { grid-template-columns: repeat(2, 1fr); }
-    .roadmap-grid { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 600px) {
-    .who-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 900px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
-    .features-grid { grid-template-columns: repeat(2, 1fr); }
-    .how-steps { grid-template-columns: repeat(2, 1fr); }
-    .how-steps::before { display: none; }
-    .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
-    .testimonials-grid { grid-template-columns: 1fr; }
-    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
-    .nav-links { display: none; }
-    .trust-grid { grid-template-columns: repeat(2, 1fr); }
-    .intl-grid  { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 600px) {
-    .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .intl-grid  { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .trust-card { padding: 16px 14px; gap: 12px; }
-    .trust-icon-wrap { width: 40px; height: 40px; font-size: 20px; border-radius: 10px; }
-  }
-
-  /* ─── VIDEO SECTION ─── */
-  .video-section {
-    background: var(--navy-dark);
-    padding: 88px 24px;
-  }
-
-  .video-section .section-tag { color: #4ADE80; }
-  .video-section .section-title { color: var(--white); text-align: center; }
-  .video-section-header { text-align: center; margin-bottom: 48px; }
-  .video-section .section-sub { color: rgba(255,255,255,0.55); }
-
-  .video-wrapper { max-width: 860px; margin: 0 auto; }
-
-  .video-frame {
-    width: 100%;
-    aspect-ratio: 16/9;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid rgba(147,197,253,0.15);
-    position: relative;
-    background: #0E1828;
-  }
-
-  .video-thumbnail {
-    width: 100%; height: 100%;
-    cursor: pointer;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.2s;
-  }
-
-  .video-thumbnail:hover .play-btn { transform: scale(1.1); }
-
-  /* App mockup inside thumbnail */
-  .video-app-mock {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    background: #1A2540;
-  }
-
-  .app-titlebar {
-    height: 36px;
-    background: #111C30;
-    display: flex;
-    align-items: center;
-    padding: 0 16px;
-    gap: 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-
-  .app-dots { display: flex; gap: 6px; }
-  .app-dots span {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: rgba(255,255,255,0.15);
-  }
-
-  .app-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.04em;
-    margin-left: 8px;
-  }
-
-  .app-body { flex: 1; display: flex; overflow: hidden; }
-
-  .app-sidebar {
-    width: 130px;
-    background: #111C30;
-    border-right: 1px solid rgba(255,255,255,0.06);
-    padding: 16px 0;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .app-sidebar-item {
-    padding: 8px 16px;
-    font-size: 12px;
-    color: rgba(255,255,255,0.4);
-    cursor: pointer;
-  }
-
-  .app-sidebar-item.active {
-    background: rgba(22,163,74,0.15);
-    color: #4ADE80;
-    border-left: 2px solid #16A34A;
-  }
-
-  .app-main {
-    flex: 1;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .app-dropzone {
-    flex: 1;
-    border: 1.5px dashed rgba(147,197,253,0.2);
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: rgba(147,197,253,0.04);
-  }
-
-  .app-dropzone span {
-    font-size: 12px;
-    color: rgba(147,197,253,0.6);
-    font-weight: 500;
-  }
-
-  .app-token-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    background: rgba(22,163,74,0.08);
-    border: 1px solid rgba(22,163,74,0.2);
-    border-radius: 8px;
-    font-size: 11px;
-    color: #4ADE80;
-  }
-
-  .app-token-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: #4ADE80;
-    flex-shrink: 0;
-    animation: pulse-dot 2s infinite;
-  }
-
-  .app-sign-btn {
-    background: #16A34A;
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-    padding: 10px;
-    border-radius: 8px;
-  }
-
-  .play-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(10,18,35,0.6);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    z-index: 2;
-  }
-
-  .play-btn {
-    width: 72px; height: 72px;
-    border-radius: 50%;
-    background: var(--green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s;
-    padding-left: 4px;
-  }
-
-  .play-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: rgba(255,255,255,0.75);
-    letter-spacing: 0.03em;
-  }
-
-  .video-stats {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    margin-top: 32px;
-    background: var(--navy-dark);
-    border: 1px solid rgba(147,197,253,0.1);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-
-  .video-stat {
-    flex: 1;
-    padding: 22px 24px;
-    text-align: center;
-  }
-
-  .vs-divider {
-    width: 1px;
-    height: 44px;
-    background: rgba(255,255,255,0.08);
-    flex-shrink: 0;
-  }
-
-  .vs-num {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 30px;
-    color: var(--white);
-    margin-bottom: 5px;
-    letter-spacing: -0.02em;
-  }
-
-  .vs-label {
-    font-size: 11px;
-    color: rgba(255,255,255,0.45);
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-  }
-
-  /* ─── LIVE CHAT WIDGET ─── */
-  .chat-fab {
-    position: fixed;
-    bottom: 28px;
-    right: 28px;
-    z-index: 999;
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    background: var(--green);
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 24px rgba(22,163,74,0.4);
-    transition: transform 0.2s, background 0.2s;
-    text-decoration: none;
-  }
-
-  .chat-fab:hover { transform: scale(1.08); background: var(--green-light); }
-
-  .chat-fab svg { width: 24px; height: 24px; }
-
-  .chat-tooltip {
-    position: fixed;
-    bottom: 96px;
-    right: 28px;
-    z-index: 998;
-    background: var(--navy);
-    color: white;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 8px 14px;
-    border-radius: 8px;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: all 0.2s;
-    pointer-events: none;
-    border: 1px solid rgba(147,197,253,0.15);
-  }
-
-  .chat-fab:hover + .chat-tooltip,
-  .chat-tooltip:hover {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (max-width: 600px) {
-    .app-sidebar { display: none; }
-    .video-stats { flex-wrap: wrap; }
-    .vs-divider { display: none; }
-    .video-stat { flex: 0 0 50%; }
-  }
-  /* ── INTERACTIVE DEMO ── */
-  .demo-wrap { position: relative; margin-bottom: 32px; }
-
-  .d-overlay {
-    position: absolute; inset: 0;
-    background: rgba(0,0,0,0.5);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 50;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.25s;
-    border-radius: 10px;
-  }
-  .d-overlay.show { opacity: 1; pointer-events: all; }
-
-  .d-pin-dialog {
-    background: white; border-radius: 10px; padding: 24px 28px;
-    width: 300px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
-  }
-  .d-overlay.show .d-pin-dialog, .d-overlay.show .d-success-dialog { transform: scale(1); }
-
-  .d-pin-title { font-size: 15px; font-weight: 700; color: #1E293B; margin-bottom: 3px; }
-  .d-pin-sub { font-size: 12px; color: #64748B; margin-bottom: 14px; }
-  .d-token-row {
-    display: flex; align-items: center; gap: 8px;
-    padding: 8px 10px; background: #F0FDF4;
-    border: 1px solid #BBF7D0; border-radius: 7px; margin-bottom: 14px;
-  }
-  .d-token-dot { width: 7px; height: 7px; border-radius: 50%; background: #16A34A; flex-shrink: 0; animation: dblink 1.5s infinite; }
-  @keyframes dblink { 0%,100%{opacity:1} 50%{opacity:0.4} }
-  .d-token-name { font-size: 12px; font-weight: 600; color: #15803D; }
-  .d-token-sub { font-size: 10px; color: #4ADE80; }
-  .d-pin-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8892A4; margin-bottom: 7px; }
-  .d-pin-dots-row { display: flex; gap: 7px; margin-bottom: 16px; }
-  .d-pdot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #DDE0E8; transition: all 0.15s; }
-  .d-pdot.filled { background: #1B2A47; border-color: #1B2A47; }
-  .d-pin-btns { display: flex; gap: 7px; }
-  .d-btn-cancel { flex: 1; height: 36px; background: #F1F5F9; border: 1px solid #DDE0E8; border-radius: 7px; font-size: 13px; font-weight: 600; color: #475569; cursor: pointer; font-family: var(--font-body); }
-  .d-btn-ok { flex: 1; height: 36px; background: #16A34A; border: none; border-radius: 7px; font-size: 13px; font-weight: 700; color: white; cursor: pointer; font-family: var(--font-body); display: flex; align-items: center; justify-content: center; gap: 5px; }
-  .d-btn-ok:hover { background: #15803D; }
-
-  .d-success-dialog {
-    background: white; border-radius: 12px; padding: 30px;
-    width: 360px; text-align: center; box-shadow: 0 24px 64px rgba(0,0,0,0.3);
-    transform: scale(0.85); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
-  }
-  .d-success-check { width: 64px; height: 64px; border-radius: 50%; background: #F0FDF4; border: 2px solid #16A34A; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
-  .d-success-title { font-size: 18px; font-weight: 800; color: #1E293B; margin-bottom: 6px; }
-  .d-success-p { font-size: 12px; color: #64748B; margin-bottom: 16px; line-height: 1.6; }
-  .d-success-file { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; text-align: left; margin-bottom: 16px; }
-  .d-sfi { width: 32px; height: 32px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 800; color: #EF4444; flex-shrink: 0; }
-  .d-sfn { font-size: 11px; font-weight: 600; color: #1E293B; }
-  .d-sfm { font-size: 10px; color: #16A34A; margin-top: 2px; }
-  .d-valid-badge { margin-left: auto; padding: 3px 8px; background: #16A34A; color: white; border-radius: 100px; font-size: 10px; font-weight: 700; flex-shrink: 0; }
-  .d-restart-btn { width: 100%; height: 40px; background: #1B2A47; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: var(--font-body); }
-  .d-restart-btn:hover { background: #243558; }
-
-  .d-window { background: #F0F2F5; border-radius: 10px; border: 1px solid #CDD0D8; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.12); }
-
-  .d-titlebar { height: 30px; background: #1B2A47; display: flex; align-items: center; padding: 0 12px; gap: 8px; }
-  .d-win-icon { width: 14px; height: 14px; background: rgba(255,255,255,0.1); border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
-  .d-wi-pdf, .d-wi-sign { font-size: 4px; font-weight: 800; color: white; line-height: 1; letter-spacing: 0.04em; }
-  .d-wi-sign { color: #93C5FD; }
-  .d-wi-div { width: 9px; height: 1px; background: #16A34A; margin: 1px 0; }
-  .d-win-title { font-size: 11px; color: rgba(255,255,255,0.6); flex: 1; }
-  .d-win-controls { display: flex; gap: 14px; font-size: 11px; color: rgba(255,255,255,0.4); }
-
-  .d-app-header { background: #1B2A47; padding: 0 16px; height: 48px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-  .d-header-logo { width: 32px; height: 32px; background: rgba(255,255,255,0.08); border: 1px solid rgba(147,197,253,0.2); border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
-  .d-header-logo span { font-size: 6px; font-weight: 800; color: white; line-height: 1.1; letter-spacing: 0.05em; }
-  .d-hl-div { width: 18px; height: 1.5px; background: #16A34A; margin: 1.5px 0; }
-  .d-hl-blue { color: #93C5FD !important; }
-  .d-header-titles { flex: 1; }
-  .d-header-name { font-size: 15px; font-weight: 700; color: white; line-height: 1; }
-  .d-header-sub { font-size: 10px; color: #16A34A; margin-top: 2px; }
-  .d-plan-badge { background: #16A34A; color: white; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 7px; white-space: nowrap; }
-
-  .d-grid { padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .d-card { background: white; border-radius: 8px; border: 1px solid #DDE0E8; padding: 14px; }
-  .d-card-label { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8892A4; margin-bottom: 10px; }
-
-  .d-cert-row { display: flex; gap: 6px; margin-bottom: 10px; }
-  .d-cert-dropdown { flex: 1; height: 32px; border: 1px solid #CDD0D8; border-radius: 6px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; transition: border-color 0.3s; }
-  .d-cert-dropdown.loaded { border-color: #16A34A; }
-  .d-cert-text { font-size: 11px; color: #94A3B8; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .d-cert-text.loaded { color: #1E293B; }
-  .d-cert-arrow { font-size: 9px; color: #94A3B8; }
-  .d-refresh-btn { height: 32px; padding: 0 12px; background: #2D3F5E; color: white; border-radius: 6px; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: default; white-space: nowrap; flex-shrink: 0; }
-  .d-cert-info { border: 1px solid #DDE0E8; border-radius: 6px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; opacity: 0; transform: translateY(4px); transition: all 0.4s; }
-  .d-cert-info.show { opacity: 1; transform: translateY(0); }
-  .d-cert-person { font-size: 13px; font-weight: 700; color: #1E293B; }
-  .d-cert-issuer-lbl { font-size: 9px; color: #94A3B8; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
-  .d-cert-issuer { font-size: 11px; color: #475569; margin-top: 2px; }
-  .d-cert-right { text-align: right; }
-  .d-cert-valid-lbl { font-size: 9px; color: #94A3B8; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-  .d-cert-valid-date { font-size: 13px; font-weight: 700; color: #16A34A; margin-top: 2px; }
-
-  .d-doc-tabs { display: flex; align-items: center; gap: 0; margin-bottom: 10px; }
-  .d-doc-tab-label { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8892A4; margin-right: 10px; }
-  .d-tab { padding: 5px 12px; font-size: 11px; font-weight: 600; border: 1px solid #DDE0E8; color: #475569; background: white; cursor: default; font-family: var(--font-body); }
-  .d-tab:first-of-type { border-radius: 5px 0 0 5px; border-right: none; }
-  .d-tab:last-of-type { border-radius: 0 5px 5px 0; }
-  .d-tab.active { background: #2563EB; color: white; border-color: #2563EB; }
-  .d-field-group { margin-bottom: 8px; }
-  .d-field-lbl { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8892A4; margin-bottom: 4px; }
-  .d-field-row { display: flex; gap: 5px; }
-  .d-field-input { flex: 1; height: 30px; border: 1px solid #DDE0E8; border-radius: 6px; padding: 0 8px; font-size: 11px; display: flex; align-items: center; transition: border-color 0.3s; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .d-field-input.filled { border-color: #16A34A; color: #1E293B !important; }
-  .d-browse-btn { height: 30px; padding: 0 10px; background: #F1F5F9; border: 1px solid #DDE0E8; border-radius: 6px; font-size: 11px; font-weight: 600; color: #475569; cursor: pointer; display: flex; align-items: center; white-space: nowrap; }
-  .d-browse-btn:hover { background: #E2E8F0; }
-  .d-checkbox-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
-  .d-checkbox { width: 12px; height: 12px; border: 1.5px solid #CDD0D8; border-radius: 2px; flex-shrink: 0; }
-  .d-checkbox-lbl { font-size: 11px; color: #475569; }
-
-  .d-sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .d-sig-input { height: 30px; border: 1px solid #DDE0E8; border-radius: 6px; padding: 0 8px; font-size: 11px; display: flex; align-items: center; }
-  .d-sig-select { height: 30px; border: 1px solid #DDE0E8; border-radius: 6px; padding: 0 8px; font-size: 11px; color: #1E293B; display: flex; align-items: center; justify-content: space-between; }
-
-  .d-pos-content { display: flex; gap: 16px; align-items: flex-start; }
-  .d-pos-grid { display: grid; grid-template-columns: repeat(3,30px); grid-template-rows: repeat(3,30px); gap: 3px; flex-shrink: 0; }
-  .d-pos-cell { border: 1.5px solid #DDE0E8; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #94A3B8; cursor: pointer; background: #F8FAFC; transition: all 0.15s; }
-  .d-pos-cell:hover { border-color: #94A3B8; }
-  .d-pos-cell.selected { background: #1B2A47; border-color: #1B2A47; color: white; }
-  .d-pos-info { flex: 1; }
-  .d-pos-lbl { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8892A4; margin-bottom: 3px; }
-  .d-pos-val { font-size: 13px; font-weight: 700; color: #1E293B; margin-bottom: 10px; }
-  .d-pos-field-row { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #475569; margin-bottom: 4px; }
-  .d-mini { width: 40px; height: 24px; border: 1px solid #DDE0E8; border-radius: 5px; font-size: 11px; font-weight: 600; color: #1E293B; background: white; display: flex; align-items: center; justify-content: center; }
-  .d-unit { font-size: 10px; color: #94A3B8; }
-
-  .d-footer { padding: 0 12px 12px; display: flex; justify-content: center; gap: 10px; }
-  .d-btn-sign { height: 44px; padding: 0 32px; background: #16A34A; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; font-family: var(--font-body); cursor: pointer; display: flex; align-items: center; gap: 7px; transition: background 0.2s; }
-  .d-btn-sign:hover { background: #15803D; }
-  .d-btn-verify { height: 44px; padding: 0 32px; background: #2563EB; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; font-family: var(--font-body); cursor: pointer; display: flex; align-items: center; gap: 7px; }
-  .d-btn-verify:hover { background: #1D4ED8; }
-
-  .d-status { padding: 7px 16px; background: #F8FAFC; border-top: 1px solid #DDE0E8; font-size: 11px; color: #475569; }
-  .d-status.success { color: #16A34A; }
-  .d-status.progress { color: #2563EB; }
-
-  /* ─── PAIN SECTION ─── */
-  .pain { background: var(--gray-50); padding: 60px 0; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
-  .pain-inner { display: grid; grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: center; max-width: 900px; margin: 0 auto; }
-  .pain-col-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
-  .pain-label-bad { color: #DC2626; }
-  .pain-label-good { color: var(--green); }
-  .pain-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .pain-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.5; color: var(--text); }
-  .pain-x { color: #DC2626; font-weight: 700; font-size: 15px; flex-shrink: 0; margin-top: 1px; }
-  .pain-check { color: var(--green); font-weight: 700; font-size: 15px; flex-shrink: 0; margin-top: 1px; }
-  .pain-divider { display: flex; align-items: center; justify-content: center; }
-  .pain-vs { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  @media(max-width:700px){ .pain-inner { grid-template-columns: 1fr; } .pain-divider { display: none; } }
-
-  /* ─── COMPARE TABLE ─── */
-  .compare { padding: 80px 0; background: var(--white); }
-  .compare-table-wrap { overflow-x: auto; margin-top: 40px; }
-  .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 600px; }
-  .compare-table th { padding: 12px 16px; text-align: center; font-weight: 600; font-size: 13px; border-bottom: 2px solid var(--gray-200); }
-  .compare-table th:first-child { text-align: left; }
-  .compare-table th.our-col { background: rgba(22,163,74,0.07); color: var(--green); border-bottom: 2px solid var(--green); }
-  .compare-table td { padding: 11px 16px; text-align: center; border-bottom: 1px solid var(--gray-100); vertical-align: middle; }
-  .compare-table td:first-child { text-align: left; font-weight: 500; color: var(--text); }
-  .compare-table tr:hover td { background: var(--gray-50); }
-  .compare-table .our-col { background: rgba(22,163,74,0.04); }
-  .cmp-yes { color: var(--green); font-size: 16px; font-weight: 700; }
-  .cmp-no { color: #CBD5E1; font-size: 16px; }
-  .cmp-part { color: #F59E0B; font-size: 13px; font-weight: 500; }
-  .cmp-price { font-size: 13px; font-weight: 600; color: var(--text); }
-
-  /* ─── INTERNATIONAL ─── */
-  .intl { padding: 80px 0; background: linear-gradient(135deg, #0F1E36 0%, #1B2A47 60%, #243558 100%); color: #fff; }
-  .intl .section-tag { color: var(--blue); border-color: rgba(147,197,253,0.3); }
-  .intl .section-title { color: #fff; }
-  .intl .section-sub { color: rgba(255,255,255,0.7); }
-  .intl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
-  .intl-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--r-lg); padding: 22px 20px; }
-  .intl-flag { margin-bottom: 14px; line-height: 1; }
-  .intl-flag .fi { width: 52px; height: 39px; border-radius: 5px; display: inline-block; background-size: cover; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
-  .intl-flag-globe { font-size: 38px; display: inline-block; line-height: 1; }
-  .intl-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: #fff; }
-  .intl-card p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.5; }
-  .intl-note { margin-top: 32px; text-align: center; font-size: 14px; color: rgba(255,255,255,0.6); }
-  .intl-note strong { color: var(--blue); }
-
-  /* ─── TRUST STRIP (replaces testimonials) ─── */
-  .trust-strip { padding: 72px 0; background: var(--off-white); }
-  .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
-  .trust-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--r-lg); padding: 24px 20px 22px; display: flex; align-items: flex-start; gap: 16px; transition: box-shadow .2s, transform .15s; }
-  .trust-card:hover { box-shadow: 0 6px 24px rgba(27,42,71,.08); transform: translateY(-2px); }
-  .trust-icon-wrap { flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-  .trust-card-body { flex: 1; min-width: 0; }
-  .trust-card h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 5px; line-height: 1.3; }
-  .trust-card p { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 0; }
-  .trust-capability { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .trust-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: var(--white); border: 1px solid var(--gray-200); border-radius: 999px; font-size: 13px; color: var(--text); font-weight: 500; }
-  .trust-pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-
-  /* ─── PLAN TABS (pill row) ─── */
-  .plan-toggle-row { display: flex; justify-content: center; gap: 0; margin: 0 auto 40px; width: fit-content; border: 1px solid var(--gray-200); border-radius: 999px; overflow: hidden; background: var(--gray-50); position: relative; z-index: 50; }
-  .pricing-header { position: relative; z-index: 40; }
-  /* ── Geo-conditional content ── */
-  .intl-only { display:none; }   /* shown only for non-India visitors via JS */
-  .india-only { display:block; } /* hidden for non-India visitors via JS — inline elements use display:inline */
-  /* Immediate geo switching — applied before body renders via inline <head> script.
-     Prevents 5.4s mobile LCP caused by intl content being hidden until JS runs at
-     the bottom of a 198KB page on slow 4G connections. */
-  html.intl-user .india-only  { display: none !important; }
-  html.intl-user .intl-only   { display: block; }
-  html.intl-user .intl-only.trust-grid        { display: grid !important; }
-  html.intl-user .intl-only.trust-capability  { display: flex !important; }
-  /* ── International checkout modal ── */
-  #intlCheckoutModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:9999; align-items:center; justify-content:center; padding:1rem; }
-  #intlCheckoutModal.open { display:flex; }
-  .intl-modal-box { background:#fff; border-radius:20px; padding:2.5rem 2rem; max-width:420px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.25); }
-  .intl-modal-box h3 { font-family:'DM Serif Display',serif; font-size:1.4rem; color:var(--navy); margin-bottom:.5rem; }
-  .intl-modal-box p  { color:#64748b; font-size:.9rem; line-height:1.6; margin-bottom:1.25rem; }
-  .intl-modal-box input { width:100%; padding:.7rem 1rem; border:1px solid var(--gray-200); border-radius:8px; font-size:.95rem; font-family:'Outfit',sans-serif; margin-bottom:.75rem; outline:none; }
-  .intl-modal-box input:focus { border-color:var(--green); }
-  .intl-modal-pay-btn { width:100%; background:var(--green); color:#fff; border:none; padding:.8rem; border-radius:8px; font-weight:700; font-size:1rem; cursor:pointer; font-family:'Outfit',sans-serif; }
-  .intl-modal-pay-btn:hover { background:var(--green-light); }
-  .intl-modal-pay-btn:disabled { opacity:.6; cursor:not-allowed; }
-  .intl-modal-close-link { display:block; margin-top:.75rem; font-size:.82rem; color:#94a3b8; cursor:pointer; }
-  .intl-modal-close-link:hover { color:var(--navy); }
-  .intl-modal-err { color:#ef4444; font-size:.85rem; margin-bottom:.5rem; display:none; }
-  .plan-toggle-btn { padding: 8px 22px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; background: none; color: var(--muted); font-family: var(--font-body); transition: all .2s; }
-  .plan-toggle-btn.active { background: var(--navy); color: #fff; border-radius: 999px; }
-  .plan-card.featured { position: relative; }
-  /* ── Plan tabs (Sign only / Sign + Toolbox / Enterprise) ── */
-  .plan-toggle-btn:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
-  .plan-panel:focus-visible { outline: 2px solid var(--green); outline-offset: 8px; border-radius: var(--r); }
-  .plan-panel[hidden] { display: none; }
-  .plan-tier-note { text-align: center; font-size: 14px; color: var(--muted); max-width: 720px; margin: -16px auto 36px; line-height: 1.6; }
-  .pricing-grid.cols-2 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
-  .pricing-grid.cols-1 { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
-  .plan-next { font-size: 13px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
-  .plan-card.featured .plan-next { color: rgba(255,255,255,0.75); }
-  .plan-req { font-size: 12px; font-weight: 600; color: var(--navy); text-align: center; margin: -12px 0 12px; }
-  .plan-card.featured .plan-req { color: rgba(255,255,255,0.85); }
-  .plan-status { display: block; text-align: center; padding: 12px; border-radius: var(--r); border: 1.5px dashed var(--gray-200); font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
-  .plan-card.featured .plan-status { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.85); }
-  @media (max-width: 900px) {
-    .pricing-grid.cols-2, .pricing-grid.cols-1 { grid-template-columns: 1fr; max-width: 440px; }
-  }
-  @media (max-width: 480px) {
-    .plan-toggle-btn { padding: 8px 12px; font-size: 13px; }
-    .plan-card { padding: 28px 22px; }
-  }
-
-
-/* ─── LIVE STATS STRIP ─── */
-.stats-strip { background:#0F172A; border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06); padding:28px 0; }
-.stats-strip-inner { max-width:900px; margin:0 auto; padding:0 24px; display:flex; flex-direction:column; align-items:center; gap:12px; }
-.stats-live-badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:#94A3B8; letter-spacing:0.06em; text-transform:uppercase; }
-.stats-live-dot { width:7px; height:7px; border-radius:50%; background:#22C55E; animation:pulse-dot 2s ease-in-out infinite; flex-shrink:0; }
-@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
-.stats-counters { display:flex; gap:48px; align-items:center; justify-content:center; flex-wrap:wrap; }
-.stats-counter { text-align:center; }
-.stats-counter-val { font-size:2.6rem; font-weight:800; color:#F1F5F9; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; min-width:80px; display:inline-block; }
-.stats-counter-label { font-size:12px; color:#64748B; margin-top:5px; font-weight:500; }
-.stats-divider { width:1px; height:48px; background:rgba(255,255,255,0.1); }
-.stats-totals { font-size:12px; color:#475569; text-align:center; }
-.stats-totals strong { color:#94A3B8; }
-@media(max-width:480px){ .stats-counters{gap:24px} .stats-counter-val{font-size:2rem} .stats-divider{display:none} }</style>
+/* pdfsign.in home (PDF Sign), direction D. Shared look in /css/showcase.css. */
+.intl-only{display:none}
+html.intl-user .intl-only{display:revert}
+html.intl-user .india-only{display:none}
+
+.sc-hero{padding-top:124px}
+.sc-display.as{font-size:clamp(44px,5.6vw,92px)}
+.sc-display.as .dim{display:block;background:linear-gradient(180deg,#64748B,#475569);-webkit-background-clip:text;background-clip:text;color:transparent}
+.as-stage{position:relative;width:min(1180px,94vw);margin:52px auto 0}
+.as-stage .demo-toggle{display:block;margin:20px auto 0;background:none;border:1px solid rgba(148,163,184,.3);color:#94A3B8;font:500 12.5px 'Inter',sans-serif;border-radius:999px;padding:6px 12px;cursor:pointer}
+.as-stage figcaption{text-align:center;color:#94A3B8;font-size:13.5px;margin-top:12px}
+
+/* The signing window (illustration of the Sign PDF tab) */
+.sw{position:relative;border-radius:16px;overflow:hidden;background:#F1F5F9;color:#0F172A;font-size:13px;
+  box-shadow:0 0 0 1px rgba(148,163,184,.2),0 60px 140px -20px rgba(0,0,0,.8)}
+.sw-top{display:flex;align-items:center;gap:18px;background:#16233D;color:#E2E8F0;padding:12px 18px}
+.sw-brand{font-weight:700;font-size:16px}.sw-brand em{font-style:normal;color:#4ADE80}
+.sw-tabs{display:flex;gap:6px}
+.sw-tabs b{font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.08);color:#CBD5E1}
+.sw-tabs b.on{background:#fff;color:#0F172A}
+.sw-tok{margin-left:auto;font-size:12px;color:#BBF7D0;display:flex;align-items:center;gap:7px}
+.sw-tok::before{content:"";width:8px;height:8px;border-radius:50%;background:#22C55E}
+.sw-body{display:grid;grid-template-columns:minmax(300px,.9fr) 1.1fr;gap:18px;padding:18px}
+.sw-form{display:grid;gap:10px;align-content:start}
+.sw-card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;transition:border-color .35s,box-shadow .35s}
+.sw-card h5{font-size:12px;font-weight:700;color:#334155;margin-bottom:8px}
+.sw-seg{display:inline-flex;gap:6px}.sw-seg span{font-size:12px;padding:6px 10px;border-radius:8px;background:#F1F5F9;color:#475569}
+.sw-seg span.on{background:#16233D;color:#fff}
+.sw-fld{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:6px 10px;font-weight:600;font-size:12.5px;margin-top:6px}
+.sw-fld small{display:block;font-weight:500;color:#64748B;font-size:10.5px}
+.sw-sel{position:relative;padding-right:28px}.sw-sel::after{content:"▾";position:absolute;right:10px;top:6px;color:#64748B}
+.sw-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw-go{display:flex;justify-content:flex-end}
+.sw-go span{background:#15803D;color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:10px 22px;transition:transform .2s,box-shadow .3s}
+.sw-view{background:#E2E8F0;border-radius:12px;display:flex;justify-content:center;align-items:center;padding:18px}
+.sw-page{position:relative;width:100%;max-width:380px;aspect-ratio:1/1.3;background:#fff;border-radius:6px;padding:22px 24px;box-shadow:0 16px 36px rgba(15,23,42,.18)}
+.sw-page .co{font-weight:800;font-size:14px}.sw-page .co small{display:block;font-weight:500;color:#64748B;font-size:10.5px}
+.sw-page .ln{height:6px;border-radius:3px;background:#E2E8F0;margin:9px 0}.sw-page .ln.m{width:78%}.sw-page .ln.s{width:52%}
+.sw-sig{position:absolute;right:22px;bottom:26px;width:200px;text-align:center}
+.sw-box{height:64px;border:1.5px dashed transparent;border-radius:6px;transition:all .4s}
+.sw-stamp{position:absolute;left:0;right:0;top:0;height:64px;text-align:left;font-size:9.5px;line-height:1.4;color:#0F172A;padding:6px 9px;
+  border-left:3px solid #15803D;background:#F0FDF4;border-radius:4px;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.sw-stamp b{display:block;font-size:10.5px}
+.sw-sig .for{font-size:11px;font-weight:700;margin-top:6px;border-top:1px solid #CBD5E1;padding-top:4px}
+.sw-status{display:flex;align-items:center;gap:10px;background:#fff;border-top:1px solid #E2E8F0;padding:9px 16px;font-size:12.5px;color:#334155;min-height:38px}
+.sw-status .msg{display:none}.sw-status .msg.m0{display:inline}
+.sw .prog{flex:1;max-width:180px;margin-left:auto;height:4px;border-radius:2px;background:#E2E8F0;overflow:hidden;opacity:0}
+.sw .prog i{display:block;height:100%;width:0;background:#3B82F6;transition:width 1.4s linear}
+/* steps */
+.sw.on-1:not(.on-2) #sw-cert,.sw.on-2:not(.on-3) #sw-det{border-color:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.16)}
+.sw.on-3 .sw-box{border-color:#3B82F6;background:rgba(59,130,246,.06)}
+.sw.on-4:not(.on-5) .sw-go span{transform:scale(.96);box-shadow:0 0 0 5px rgba(34,197,94,.25)}
+.sw.on-5 .prog{opacity:1}.sw.on-5 .prog i{width:100%}.sw.on-6 .prog{opacity:0}
+.sw.on-6 .sw-box{border-color:transparent;background:none}
+.sw.on-6 .sw-stamp{opacity:1;clip-path:inset(0 0 0 0)}
+.sw.on-1 .msg.m0{display:none}.sw.on-1 .msg.m1{display:inline}
+.sw.on-3 .msg.m1{display:none}.sw.on-3 .msg.m3{display:inline}
+.sw.on-5 .msg.m3{display:none}.sw.on-5 .msg.m5{display:inline}
+.sw.on-6 .msg.m5{display:none}.sw.on-6 .msg.m6{display:inline}
+@media(max-width:820px){.sw-body{grid-template-columns:1fr}.sw-tabs{display:none}}
+
+/* Bulk */
+.sc-bulk{padding:150px 0 0}
+.flow-h{font-size:clamp(30px,3.2vw,46px);line-height:1.06;font-weight:700;letter-spacing:-.04em;color:#F8FAFC}
+.flow .more,.more{color:#86EFAC;font-weight:600;text-decoration:none}
+.flow .more:hover,.more:hover{text-decoration:underline}
+.bulk{background:#0F172A;border:1px solid rgba(148,163,184,.18);border-radius:16px;overflow:hidden;box-shadow:0 50px 120px -20px rgba(0,0,0,.75)}
+.bulk-top{display:flex;justify-content:space-between;padding:14px 18px;background:#16233D;color:#CBD5E1;font-size:13.5px}
+.bulk-n b{color:#fff}
+.bulk ul{list-style:none;padding:12px}
+.bulk li{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;color:#E2E8F0;font-size:14.5px}
+.bulk li+li{border-top:1px solid rgba(148,163,184,.1)}
+.bs{display:inline-grid}
+.bs i{grid-area:1/1;font-style:normal;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 11px;text-align:center}
+.bs .w{background:rgba(148,163,184,.14);color:#94A3B8}
+.bs .d{opacity:0;background:rgba(34,197,94,.16);color:#BBF7D0}
+.bulk-bar{height:4px;background:rgba(148,163,184,.15)}
+.bulk-bar i{display:block;height:100%;width:0;background:#22C55E}
+.in .bulk li .w{animation:bw 7s infinite;animation-delay:calc(var(--i) * .8s)}
+.in .bulk li .d{animation:bd 7s infinite;animation-delay:calc(var(--i) * .8s)}
+.in .bulk-bar i{animation:bb 7s linear infinite}
+@keyframes bw{0%,8%{opacity:1}12%,88%{opacity:0}92%,100%{opacity:1}}
+@keyframes bd{0%,8%{opacity:0}12%,88%{opacity:1}92%,100%{opacity:0}}
+@keyframes bb{0%{width:0}70%,100%{width:100%}}
+@media (prefers-reduced-motion: reduce){.bs .w{opacity:0}.bs .d{opacity:1}.bulk-bar i{width:100%}}
+
+/* Trust facts */
+.sc-trust{padding:170px 0 40px}
+.facts3{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);max-width:1080px;margin:64px auto 30px;border-top:1px solid rgba(148,163,184,.16)}
+.facts3 li{padding:36px 32px 8px}
+.facts3 li+li{border-left:1px solid rgba(148,163,184,.16)}
+.facts3 b{display:block;font-size:clamp(26px,2.6vw,36px);font-weight:700;letter-spacing:-.03em;color:#F8FAFC}
+.facts3 span{display:block;color:#94A3B8;font-size:17px;margin-top:10px}
+.sc-trust .sc-fine a{color:#86EFAC}
+@media(max-width:800px){.facts3{grid-template-columns:1fr}.facts3 li+li{border-left:0;border-top:1px solid rgba(148,163,184,.16)}.facts3 li{padding:28px 4px 6px}}
+
+/* Family */
+.sc-family{padding:170px 0 0}
+.sc-family .flow:first-of-type{margin-top:90px}
+.as-mini{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;padding:44px;border-radius:18px;background:linear-gradient(180deg,#111C30,#0B1220);border:1px solid rgba(148,163,184,.16);box-shadow:0 50px 120px -20px rgba(0,0,0,.7)}
+.am-in{text-align:center;color:#F8FAFC;font-weight:600;font-size:20px}
+.am-in span{display:block;font-size:64px;margin-bottom:8px}
+.am-out{display:grid;gap:12px}
+.am-out div{padding:16px 18px;border-radius:12px;font-weight:700;font-size:19px;background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.14)}
+.am-out .ok{color:#86EFAC;border-color:rgba(74,222,128,.45);background:rgba(22,163,74,.1)}
+.am-out .rev{color:#FDE68A}.am-out .fail{color:#FCA5A5}
+
+/* Pricing: the existing section and its checkout script, in the dark look */
+.home-pricing .pricing{padding:170px 0 40px;background:none}
+.home-pricing .container{max-width:1180px;margin:0 auto;padding:0 24px}
+.home-pricing .pricing-header{text-align:center}
+.home-pricing .section-tag{font-size:14px;font-weight:600;color:#86EFAC;margin-bottom:12px}
+.home-pricing .section-title{font-size:clamp(38px,5.6vw,80px);line-height:1.02;font-weight:700;letter-spacing:-.045em;color:#F8FAFC}
+.home-pricing .section-sub{color:#94A3B8!important;font-size:18px;margin-top:14px}
+.plan-toggle-row{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,184,.18)}
+.plan-toggle-btn{font:600 15px 'Inter',sans-serif;color:#CBD5E1;background:none;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.plan-toggle-btn[aria-selected=true]{background:#fff;color:#0B1220}
+.plan-tier-note{max-width:760px;margin:26px auto 0;text-align:center;color:#94A3B8;font-size:16px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:1000px;margin:40px auto 0;border:1px solid rgba(148,163,184,.18);border-radius:22px;overflow:hidden;background:rgba(15,23,42,.6)}
+.pricing-grid.cols-2{grid-template-columns:repeat(2,1fr);max-width:700px}
+.pricing-grid.cols-1{grid-template-columns:1fr;max-width:380px}
+.plan-card{position:relative;padding:36px 30px;color:#E2E8F0;display:flex;flex-direction:column}
+.plan-card+.plan-card{border-left:1px solid rgba(148,163,184,.14)}
+.plan-card.featured{background:linear-gradient(180deg,rgba(22,163,74,.16),rgba(22,163,74,.04));box-shadow:inset 0 0 0 1.5px rgba(74,222,128,.55)}
+.home-pricing .plan-badge{position:static;align-self:flex-start;display:inline-block;margin-bottom:12px;background:#15803D;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.home-pricing .plan-name{font-size:18px;font-weight:700;color:#F8FAFC}
+.home-pricing .plan-price{margin-top:12px;color:#fff;display:flex;align-items:baseline;gap:2px}
+.home-pricing .plan-currency{font-size:24px;font-weight:700}
+.home-pricing .plan-amount{font-size:44px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.home-pricing .plan-period{color:#94A3B8;margin-left:6px}
+.home-pricing .plan-next{color:#FDE68A;font-size:13.5px;margin-top:6px}
+.home-pricing .plan-desc{color:#94A3B8;font-size:14.5px;margin-top:12px}
+.plan-divider{height:1px;background:rgba(148,163,184,.16);margin:18px 0}
+.home-pricing .plan-features{list-style:none;display:grid;gap:8px;margin-bottom:22px}
+.home-pricing .plan-features li{display:flex;gap:9px;font-size:14.5px;color:#CBD5E1}
+.home-pricing .plan-features li::before{content:none}
+.plan-card .check{flex:none;width:18px;height:18px;color:#4ADE80;margin-top:2px}
+.plan-card .check svg{width:18px;height:18px}
+.plan-req{font-size:12.5px;color:#94A3B8;margin-bottom:12px}
+.plan-btn{margin-top:auto;font:700 15px 'Inter',sans-serif;border-radius:12px;padding:13px 18px;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff}
+.plan-btn:hover{background:rgba(255,255,255,.12)}
+.plan-btn-solid{background:#15803D;border-color:#15803D}
+.plan-btn-solid:hover{background:#166534}
+.plan-btn-loading{opacity:.7;min-height:46px}
+.home-pricing .plan-status{margin-top:auto;color:#94A3B8;border:1px dashed rgba(148,163,184,.35);border-radius:12px;padding:10px 14px;text-align:center}
+.dyn-link-err{color:#FCA5A5;font-size:13px;margin-top:8px}
+.pricing-note{text-align:center;color:#94A3B8;font-size:14px;margin-top:20px}
+.pricing-note a,.plan-tier-note a{color:#86EFAC}
+@media(max-width:900px){.pricing-grid,.pricing-grid.cols-2{grid-template-columns:1fr;max-width:460px}.plan-card+.plan-card{border-left:0;border-top:1px solid rgba(148,163,184,.14)}}
+#intlCheckoutModal{display:none;position:fixed;inset:0;z-index:300;background:rgba(2,6,23,.72);align-items:center;justify-content:center;padding:20px}
+#intlCheckoutModal.open{display:flex}
+.intl-modal-box{background:#fff;color:#0F172A;border-radius:20px;padding:30px;max-width:420px;width:100%;text-align:center}
+.intl-modal-box h3{font-size:22px;margin-bottom:6px}
+.intl-modal-box p{color:#475569;font-size:15px;margin-bottom:14px}
+.intl-modal-box input{display:block;width:100%;font:15px 'Inter',sans-serif;padding:12px 14px;border:1px solid #CBD5E1;border-radius:10px;margin-bottom:10px}
+.intl-modal-err{color:#B91C1C;font-size:14px;min-height:0}
+.intl-modal-pay-btn{width:100%;font:700 16px 'Inter',sans-serif;background:#15803D;color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer;margin-top:4px}
+.intl-modal-close-link{display:inline-block;margin-top:12px;color:#475569;cursor:pointer}
+
+/* Guides */
+.sc-guides{padding:150px 0 20px}
+.guides{list-style:none;max-width:860px;margin:30px auto 0;border-top:1px solid rgba(148,163,184,.16)}
+.guides a{display:flex;justify-content:space-between;gap:20px;padding:20px 4px;border-bottom:1px solid rgba(148,163,184,.16);color:#E2E8F0;text-decoration:none;font-size:18px;font-weight:500}
+.guides a span{color:#64748B;transition:transform .2s}
+.guides a:hover{color:#fff}.guides a:hover span{transform:translateX(4px);color:#86EFAC}
+
+/* FAQ: the existing items, in the dark look */
+.home-faq .faq{padding:130px 0 40px;max-width:none;margin:0}
+.home-faq .container{max-width:900px;margin:0 auto;padding:0 24px}
+.home-faq .faq-header{text-align:center;margin-bottom:30px}
+.home-faq .section-tag{display:none}
+.home-faq .section-title{font-size:clamp(30px,3.4vw,44px);font-weight:700;letter-spacing:-.035em;color:#F8FAFC}
+.home-faq .section-sub{color:#94A3B8;margin-top:8px}
+.faq-grid{display:block}
+.faq-item{border-bottom:1px solid rgba(148,163,184,.16)}
+.faq-q{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#F8FAFC;font:600 17.5px 'Inter',sans-serif;padding:20px 4px;cursor:pointer}
+.faq-q-icon{display:none}
+.faq-q-text{flex:1}
+.faq-toggle-icon{font-size:24px;font-weight:400;color:#94A3B8;transition:transform .2s}
+.faq-item.open .faq-toggle-icon{transform:rotate(45deg)}
+.faq-a-wrap{display:none;padding:0 4px 20px}
+.faq-item.open .faq-a-wrap{display:block}
+.faq-a{color:#94A3B8;font-size:16px}
+.faq-a a{color:#86EFAC}
+
+.home .final h2{font-size:clamp(40px,6vw,84px)}
+.sc-guides .h2s{text-align:center}
+
+</style>
 <script type="application/ld+json" id="ldSoftware">
 {
   "@context": "https://schema.org",
@@ -2576,722 +503,164 @@
 }
 </script>
 </head>
-<body>
-
-<!-- ─── NAV ─── -->
-<nav>
-  <div class="nav-inner">
-    <a href="#" class="logo">
-      <svg class="logo-mark" width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#243558"/><text x="32" y="23" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">PDF</text><rect x="10" y="31" width="44" height="2.5" rx="1.25" fill="#16A34A"/><text x="32" y="46" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#93C5FD" text-anchor="middle" dominant-baseline="middle">SIGN</text></svg>
-      <span class="logo-name">PDF<em>Sign</em></span>
-    </a>
-    <div class="made-in-india">
-      <svg width="28" height="18" viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
-        <!-- Tricolour stripes -->
-        <rect width="280" height="60" fill="#FF9933"/>
-        <rect y="60" width="280" height="60" fill="#FFFFFF"/>
-        <rect y="120" width="280" height="60" fill="#138808"/>
-        <!-- Ashoka Chakra -->
-        <circle cx="140" cy="90" r="26" fill="none" stroke="#000080" stroke-width="4"/>
-        <circle cx="140" cy="90" r="3" fill="#000080"/>
-        <g stroke="#000080" stroke-width="1.2">
-          <line x1="140" y1="64" x2="140" y2="116"/>
-          <line x1="114" y1="90" x2="166" y2="90"/>
-          <line x1="121.6" y1="71.6" x2="158.4" y2="108.4"/>
-          <line x1="158.4" y1="71.6" x2="121.6" y2="108.4"/>
-          <line x1="114.4" y1="78" x2="165.6" y2="102"/>
-          <line x1="114.4" y1="102" x2="165.6" y2="78"/>
-          <line x1="128" y1="65.2" x2="152" y2="114.8"/>
-          <line x1="152" y1="65.2" x2="128" y2="114.8"/>
-        </g>
-        <g fill="#000080">
-          <circle cx="140" cy="64" r="2"/>
-          <circle cx="153.7" cy="67.3" r="2"/>
-          <circle cx="163.8" cy="76.2" r="2"/>
-          <circle cx="166.4" cy="90" r="2"/>
-          <circle cx="163.8" cy="103.8" r="2"/>
-          <circle cx="153.7" cy="112.7" r="2"/>
-          <circle cx="140" cy="116" r="2"/>
-          <circle cx="126.3" cy="112.7" r="2"/>
-          <circle cx="116.2" cy="103.8" r="2"/>
-          <circle cx="113.6" cy="90" r="2"/>
-          <circle cx="116.2" cy="76.2" r="2"/>
-          <circle cx="126.3" cy="67.3" r="2"/>
-        </g>
-        <!-- Lion silhouette (gear-style, simplified) -->
-        <g transform="translate(175,55) scale(0.42)">
-          <!-- Body -->
-          <ellipse cx="120" cy="110" rx="65" ry="40" fill="rgba(255,153,51,0.9)"/>
-          <!-- Head -->
-          <circle cx="195" cy="80" r="32" fill="rgba(255,153,51,0.9)"/>
-          <!-- Mane -->
-          <circle cx="195" cy="80" r="42" fill="none" stroke="rgba(180,80,0,0.8)" stroke-width="10" stroke-dasharray="8,6"/>
-          <!-- Legs -->
-          <rect x="80" y="138" width="14" height="32" rx="4" fill="rgba(255,153,51,0.9)"/>
-          <rect x="104" y="142" width="14" height="28" rx="4" fill="rgba(255,153,51,0.9)"/>
-          <rect x="148" y="138" width="14" height="32" rx="4" fill="rgba(255,153,51,0.9)"/>
-          <rect x="168" y="142" width="14" height="28" rx="4" fill="rgba(255,153,51,0.9)"/>
-          <!-- Tail -->
-          <path d="M 60 100 Q 30 80 40 60 Q 50 45 55 55" stroke="rgba(255,153,51,0.9)" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <circle cx="55" cy="55" r="7" fill="rgba(180,80,0,0.8)"/>
-          <!-- Gear overlays on body -->
-          <circle cx="120" cy="108" r="18" fill="none" stroke="rgba(100,50,0,0.5)" stroke-width="4" stroke-dasharray="6,4"/>
-          <circle cx="145" cy="118" r="12" fill="none" stroke="rgba(100,50,0,0.4)" stroke-width="3" stroke-dasharray="4,3"/>
-        </g>
-      </svg>
-      <span>Made in India</span>
-    </div>
-    <button class="nav-burger" id="navBurger" aria-label="Open menu" onclick="toggleNav()">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#compare">Compare</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li class="intl-only"><a href="/web">Sign Online — Free</a></li>
-      <li><a href="https://api.pdfsign.in/api/download" class="nav-cta">Download Now</a></li>
+<body class="sc-page home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/" aria-label="PDFSign home"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#243558"/><text x="32" y="23" font-family="system-ui,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#fff" text-anchor="middle" dominant-baseline="middle">PDF</text><rect x="10" y="31" width="44" height="2.5" rx="1.25" fill="#16A34A"/><text x="32" y="46" font-family="system-ui,sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#93C5FD" text-anchor="middle" dominant-baseline="middle">SIGN</text></svg><span>PDF<em>Sign</em></span></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <ul class="menu" id="menu">
+      <li><button type="button" aria-expanded="false" aria-controls="drop-products">Products <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="drop" id="drop-products">
+          <a href="/"><span class="di" aria-hidden="true">✍️</span><span><strong>PDF Sign</strong><small>Sign PDFs with your DSC token</small></span></a>
+          <a href="/pdf-toolbox"><span class="di" aria-hidden="true">🧰</span><span><strong>PDF Toolbox</strong><small>Convert, organise, edit and secure PDFs</small></span></a>
+          <a href="/autosign"><span class="di" aria-hidden="true">⚡</span><span><strong>AutoSign</strong><small>Sign PDFs that arrive in a folder</small></span></a>
+        </div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="drop-res">Resources <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="drop" id="drop-res">
+          <a href="/blog/"><span class="di" aria-hidden="true">📚</span><span><strong>Blog and guides</strong><small>Step-by-step how-tos</small></span></a>
+          <a href="/verify"><span class="di" aria-hidden="true">🔍</span><span><strong>Verify a signature</strong><small>Check the signatures in a PDF</small></span></a>
+          <a href="/changelog"><span class="di" aria-hidden="true">🆕</span><span><strong>What's new</strong><small>Changes in each version</small></span></a>
+        </div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="drop-sol">Solutions <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="drop" id="drop-sol">
+          <a href="/bulk-pdf-signing"><span class="di" aria-hidden="true">📚</span><span><strong>Bulk PDF signing</strong><small>Sign a folder of PDFs in one go</small></span></a>
+          <a href="/repair-pdf"><span class="di" aria-hidden="true">🩹</span><span><strong>Repair a PDF</strong><small>When a PDF will not open or upload</small></span></a>
+          <a href="/compress-pdf"><span class="di" aria-hidden="true">📦</span><span><strong>Compress a PDF</strong><small>Make a PDF smaller for e-mail and portals</small></span></a>
+        </div></li>
+      <li><a href="/#pricing">Pricing</a></li>
     </ul>
-  </div>
-</nav>
-
-<!-- ─── HERO ─── -->
-<section class="hero">
-  <div class="hero-bg">
-    <div class="hero-glow2"></div>
-  </div>
-  <div class="hero-inner">
-    <div class="hero-content">
-      <div class="hero-badge">For Windows · Free Evaluation · No Credit Card Required</div>
-
-      <!-- India hero -->
-      <h1 class="india-only">Sign any PDF in seconds.<br /><em>DSC token or stamp image.</em><br />100% offline.</h1>
-      <p class="hero-sub india-only">
-        Open the app, load your PDF, sign. Done in under 60 seconds. Works with your USB DSC token or a signature stamp image — no Java, no browser plugin, no cloud upload.
-      </p>
-      <p class="hero-urgency india-only"><em>Never miss a tender deadline again.</em></p>
-
-      <!-- International hero -->
-      <h2 class="intl-only hero-alt-h1">Sign PDFs with your USB token, signature, or company stamp.</h2>
-      <p class="hero-sub intl-only"><em>Fully offline. Nothing uploaded.</em></p>
-      <p class="hero-sub intl-only">
-        Add a digital signature, handwritten signature, or company stamp to any PDF in under 60 seconds. Works with SafeNet, Thales, HID, Gemalto and Feitian tokens — any DSC USB token whose Windows driver is installed. No Java. No browser plugins. No cloud.
-      </p>
-      <p class="hero-urgency intl-only"><em>Your documents stay on your device — always.</em></p>
-      <div class="hero-actions">
-        <a href="https://api.pdfsign.in/api/download" class="btn-primary">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download Free Evaluation
-        </a>
-        <!-- International: prominent secondary CTA to no-install web tool -->
-        <a href="/web" class="btn-ghost intl-only" style="font-size:14px;opacity:0.85;">
-          ✏️ Or sign free online
-        </a>
-      </div>
-      <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-top:10px;">
-        Verify that PDFSign works with your USB DSC token, PDFs and workflow before you buy.
-      </p>
-      <p style="font-size:11.5px;color:rgba(255,255,255,0.45);margin-top:4px;">
-        Includes up to 30 days or 100 signed PDFs (whichever comes first).
-      </p>
-      <div class="hero-badges">
-        <div class="hero-badge-item">
-          <svg width="14" height="14" fill="none" stroke="#4ADE80" stroke-width="2" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
-          Free evaluation
-        </div>
-        <div class="hero-badge-item">
-          <svg width="14" height="14" fill="none" stroke="#4ADE80" stroke-width="2" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
-          No credit card needed
-        </div>
-        <div class="hero-badge-item">
-          <svg width="14" height="14" fill="none" stroke="#4ADE80" stroke-width="2" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
-          Works offline
-        </div>
-        <div class="hero-badge-item india-only">
-          <svg width="14" height="14" fill="none" stroke="#4ADE80" stroke-width="2" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
-          Legal under IT Act 2000
-        </div>
-        <div class="hero-badge-item intl-only">
-          <svg width="14" height="14" fill="none" stroke="#4ADE80" stroke-width="2" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
-          SHA-256 PKI signature, verifiable in Adobe
-        </div>
-      </div>
-      <div class="hero-trust">
-        <div class="trust-avatars">
-          <span>CA</span><span>LW</span><span>GC</span><span>EX</span>
-        </div>
-        <p class="trust-text india-only">Trusted by <strong>procurement professionals, CA firms, and company secretaries</strong> across India</p>
-        <p class="trust-text intl-only">Trusted by <strong>lawyers, accountants, compliance teams, and procurement professionals</strong> worldwide</p>
-      </div>
+    <div class="head-cta">
+      <a class="link" href="https://wa.me/917057413999">Support</a>
+      <a class="btn btn-primary btn-sm" href="#download" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download</a>
     </div>
+  </div>
+</header>
 
-    <!-- Layered proof: signed PDF (outcome) in front, real app render behind -->
-    <div class="hero-visual">
-      <div class="step-badge">
-        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
-        Signed &amp; Verified
-      </div>
-      <div class="hero-stack">
-        <div class="hero-app-behind">
-          <img src="/img/hero-app.png" alt="The PDFSign desktop app signing a PDF with a digital certificate — fully offline on Windows" width="1272" height="1158" loading="eager" fetchpriority="high" />
+<main id="main" class="sc">
+
+<section class="sc-hero" aria-labelledby="hero-h">
+  <div class="sc-wrap center">
+    <p class="sc-kicker rv">PDF Sign · for Windows</p>
+    <h1 id="hero-h" class="sc-display as rv d1">Sign any PDF.<span class="dim">With your DSC token.</span></h1>
+    <p class="sc-sub rv d2">Standard Adobe PKCS#7 SHA-256 signatures that Adobe Acrobat can verify, from a Windows app that works with USB DSC tokens that have a Windows driver.</p>
+    <div class="sc-cta rv d3">
+      <a class="btn btn-primary btn-lg" href="#download" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download PDFSign</a>
+      <a class="btn btn-ghost btn-lg" href="#bulk">See what it does</a>
+    </div>
+  </div>
+  <figure class="as-stage rv-scale d2">
+    <div class="sc-glow" aria-hidden="true"></div>
+    <p class="sr-only">Animation: in the Sign PDF tab, the demo certificate of Asha Kumar is chosen, a signature box is placed above Authorised Signatory on page 4, and the PDF is signed with the DSC token.</p>
+    <div class="sw" data-demo data-steps="1500,1300,1500,1300,1700,2600" aria-hidden="true">
+      <div class="sw-top"><span class="sw-brand">PDF<em>Sign</em></span>
+        <span class="sw-tabs"><b class="on">Sign PDF</b><b>Toolbox</b><b>AutoSign</b></span>
+        <span class="sw-tok">Token connected</span></div>
+      <div class="sw-body">
+        <div class="sw-form">
+          <div class="sw-card" id="sw-mode"><h5>Signing mode</h5><div class="sw-seg"><span>Signature stamp image</span><span class="on">Digital signature (DSC)</span></div></div>
+          <div class="sw-card" id="sw-doc"><h5>Document</h5>
+            <div class="sw-fld"><small>Input PDF</small>Bid-Documents-Acme.pdf</div>
+            <div class="sw-fld"><small>Output PDF</small>Bid-Documents-Acme_signed.pdf</div></div>
+          <div class="sw-card" id="sw-cert"><h5>Certificate</h5>
+            <div class="sw-fld sw-sel">Asha Kumar · Demo CA · valid until 2028</div></div>
+          <div class="sw-card" id="sw-det"><h5>Signature details</h5>
+            <div class="sw-row"><div class="sw-fld"><small>Reason</small>Bid submission</div><div class="sw-fld"><small>Location</small>Pune</div></div></div>
+          <div class="sw-go" id="sw-go"><span>Sign PDF</span></div>
         </div>
-        <div class="pdf-proof" aria-label="A digitally signed PDF verified as valid">
-          <div class="pdf-proof-banner">
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16A34A"/><polyline points="17,9 10.5,15.5 7,12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Signed and all signatures are valid.
-          </div>
-          <div class="pdf-proof-page">
-            <div class="pp-line full"></div>
-            <div class="pp-line full"></div>
-            <div class="pp-line med"></div>
-            <div class="pp-gap"></div>
-            <div class="pp-line full"></div>
-            <div class="pp-line full"></div>
-            <div class="pp-line short"></div>
-            <div class="pp-gap"></div>
-            <div class="pp-line med"></div>
-            <div class="pp-line xs"></div>
-            <div class="dsc-stamp">
-              <div class="dsc-stamp-title">Signature valid</div>
-              <div class="dsc-stamp-line">Digitally signed by <strong class="india-only">RAJESH KUMAR</strong><strong class="intl-only">DAVID MILLER</strong></div>
-              <div class="dsc-stamp-line">Date: 2026.07.18 14:32 IST</div>
-              <div class="dsc-stamp-line">Designation: <span class="india-only">Proprietor</span><span class="intl-only">Authorised Signatory</span></div>
-              <div class="dsc-stamp-line">Reason: <span class="india-only">Tender</span><span class="intl-only">Contract</span></div>
-              <div class="dsc-stamp-line">Location: <span class="india-only">Pune</span><span class="intl-only">London</span></div>
-              <svg class="dsc-stamp-check" width="52" height="52" viewBox="0 0 24 24" fill="none">
-                <path d="M20 6 9 17l-5-5" stroke="#0F172A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M20 6 9 17l-5-5" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+        <div class="sw-view" id="sw-view">
+          <div class="sw-page">
+            <div class="co">Acme Ltd<small>Bid documents · Page 4 of 4</small></div>
+            <div class="ln"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div>
+            <div class="ln"></div><div class="ln m"></div>
+            <div class="sw-sig">
+              <div class="sw-box"></div>
+              <div class="sw-stamp"><b>Digitally signed by Asha Kumar</b>Date: 2026.12.18 11:42 IST<br/>Reason: Bid submission<br/>Location: Pune</div>
+              <div class="for">Authorised Signatory</div>
             </div>
           </div>
         </div>
       </div>
-      <div class="token-widget">
-        <div class="token-icon">
-          <svg width="18" height="18" fill="none" stroke="#93C5FD" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="11" width="20" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <div>
-          <div class="token-label">DSC Token Connected</div>
-          <div class="token-value">HyperPKI HYP2003 · Ready</div>
-        </div>
+      <div class="sw-status">
+        <span class="msg m0">Ready</span><span class="msg m1">Certificate: Asha Kumar (Demo CA)</span>
+        <span class="msg m3">Signature position set on page 4</span><span class="msg m5">Signing with your DSC token…</span>
+        <span class="msg m6">Signed. Saved as Bid-Documents-Acme_signed.pdf</span><span class="prog"><i></i></span>
       </div>
     </div>
+    <button class="demo-toggle" type="button" data-demo-toggle aria-pressed="false">Pause animation</button>
+    <figcaption>Illustration of the Sign PDF tab with demo data (Acme Ltd, Asha Kumar, a demo certificate).</figcaption>
+  </figure>
+</section>
+
+<section class="sc-bulk" id="bulk" aria-labelledby="bulk-h">
+  <div class="flow">
+    <div class="flow-copy rv">
+      <span class="flow-n">Bulk sign</span>
+      <h2 id="bulk-h">Sign one.<br/>Or a whole folder.</h2>
+      <p>Sign every PDF in a folder with the same certificate, reason and position.</p>
+      <p class="flow-tools">Sign PDF · Bulk sign · Sign &amp; stamp (an image, no DSC needed) · Verify signature</p>
+    </div>
+    <figure class="flow-shot rv-scale"><div class="bulk" aria-hidden="true">
+      <div class="bulk-top"><span>Bulk sign · D:\Invoices\December</span><span class="bulk-n"><b>6</b> PDFs</span></div>
+      <ul><li style="--i:0"><span class="bf">📄 Invoice-2201.pdf</span><span class="bs"><i class="w">Waiting</i><i class="d">Signed</i></span></li><li style="--i:1"><span class="bf">📄 Invoice-2202.pdf</span><span class="bs"><i class="w">Waiting</i><i class="d">Signed</i></span></li><li style="--i:2"><span class="bf">📄 Invoice-2203.pdf</span><span class="bs"><i class="w">Waiting</i><i class="d">Signed</i></span></li><li style="--i:3"><span class="bf">📄 Invoice-2204.pdf</span><span class="bs"><i class="w">Waiting</i><i class="d">Signed</i></span></li><li style="--i:4"><span class="bf">📄 Invoice-2205.pdf</span><span class="bs"><i class="w">Waiting</i><i class="d">Signed</i></span></li><li style="--i:5"><span class="bf">📄 Invoice-2206.pdf</span><span class="bs"><i class="w">Waiting</i><i class="d">Signed</i></span></li></ul>
+      <div class="bulk-bar"><i></i></div>
+    </div></figure>
   </div>
 </section>
 
-
-<!-- ─── LIVE STATS STRIP ─── -->
-<div class="stats-strip">
-  <div class="stats-strip-inner">
-    <div class="stats-live-badge"><span class="stats-live-dot"></span>Live &nbsp;·&nbsp; Updated in real time</div>
-    <div class="stats-counters">
-      <div class="stats-counter">
-        <div class="stats-counter-val" id="stat-dl-today">—</div>
-        <div class="stats-counter-label">📥 Downloads today</div>
-      </div>
-      <div class="stats-divider"></div>
-      <div class="stats-counter">
-        <div class="stats-counter-val" id="stat-dl-total">—</div>
-        <div class="stats-counter-label">🔢 Total downloads</div>
-      </div>
-    </div>
+<section class="sc-trust" aria-labelledby="trust-h">
+  <div class="sc-wrap center">
+    <h2 id="trust-h" class="sc-h2 rv">Signatures that<br/><span class="dim">others can check.</span></h2>
   </div>
-</div>
-<!-- ─── LOGOS STRIP ─── -->
-<div class="logos-strip">
-  <div class="logos-strip-inner">
-    <span class="logos-label">Trusted by</span>
-    <div class="logos-items">
-      <span class="logo-pill">CA Firms</span>
-      <span class="logo-pill">Law Offices</span>
-      <span class="logo-pill">Govt. Contractors</span>
-      <span class="logo-pill">MSME Exporters</span>
-      <span class="logo-pill">Tender Filers</span>
-      <span class="logo-pill">Chartered Engineers</span>
-    </div>
-  </div>
-</div>
-
-<!-- ─── HOW IT WORKS ─── -->
-<section class="how" id="how">
-  <div class="container">
-    <div style="text-align:center;">
-      <div class="section-tag">Simple Process</div>
-      <h2 class="section-title">From PDF to signed document in under 60 seconds</h2>
-      <p class="section-sub" style="margin:0 auto;">Designed to be as fast as possible, with no learning curve for existing DSC users.</p>
-    </div>
-
-    <div class="how-steps">
-      <div class="how-step">
-        <div class="step-num">1</div>
-        <h4>Open PDFSign</h4>
-        <p>Install and open PDFSign for Windows 10 or 11. No Java, no extra setup needed.</p>
-      </div>
-      <div class="how-step">
-        <div class="step-num">2</div>
-        <h4>Select your PDF</h4>
-        <p>Drag and drop a PDF or pick from file. For bulk signing, add an entire folder.</p>
-      </div>
-      <div class="how-step">
-        <div class="step-num">3</div>
-        <h4>Choose DSC token or stamp image</h4>
-        <p>Insert your USB DSC token or upload a signature/stamp image — whichever you have.</p>
-      </div>
-      <div class="how-step">
-        <div class="step-num">4</div>
-        <h4>Click Sign</h4>
-        <p>Enter your token PIN if using DSC, choose placement, and sign. Saved instantly.</p>
-      </div>
-    </div>
+  <div class="sc-wrap">
+    <ul class="facts3" role="list">
+      <li class="rv"><b>Adobe Acrobat</b><span>Standard Adobe PKCS#7 SHA-256 signatures that Adobe Acrobat can verify.</span></li>
+      <li class="rv d1"><b>GeM</b><span>Signed files were verified on GeM on 18 July 2026.</span></li>
+      <li class="rv d2"><b>Your token</b><span>Works with USB DSC tokens that have a Windows driver.</span></li>
+    </ul>
+    <p class="sc-fine center"><a href="/verify">Check the signatures in a PDF</a></p>
   </div>
 </section>
 
-<!-- ─── SEE IT IN ACTION ─── -->
-<section class="tutorials" id="demo">
-  <div class="container">
-    <div class="tutorials-header" style="text-align:center;">
-      <div class="section-tag">See It In Action</div>
-      <h2 class="section-title">See how you can sign any PDF in under 60 seconds</h2>
-      <p class="section-sub" style="margin:0 auto;">Step-by-step video walkthroughs showing exactly how PDFSign works</p>
+<section class="sc-family" aria-labelledby="fam-h">
+  <div class="sc-wrap center"><h2 id="fam-h" class="sc-h2 rv">One app.<br/><span class="dim">Three products.</span></h2></div>
+  <article class="flow" aria-labelledby="fam1-h">
+    <div class="flow-copy rv">
+      <span class="flow-n">PDF Toolbox</span>
+      <h3 id="fam1-h" class="flow-h">PDFs. Handled.</h3>
+      <p>Convert, merge, compress, edit, protect and repair PDFs in the same window.</p>
+      <p><a class="more" href="/pdf-toolbox">Explore the PDF Toolbox →</a></p>
     </div>
-    <div class="tutorials-grid">
-      <div class="tutorial-card-wrap">
-        <div class="tutorial-method-label" style="text-align:center;margin-bottom:18px;">
-          <span style="background:#1e293b;border:1px solid #334155;color:#94a3b8;padding:10px 28px;border-radius:100px;font-size:16px;font-weight:600;">No DSC? → Use stamp image</span>
-        </div>
-        <div class="tutorial-card" style="cursor:default;">
-          <div style="position:relative;width:100%;aspect-ratio:16/9;">
-            <div class="yt-facade" onclick="loadYT(this,'0wBNYxzgqWU','?si=Oa38T0DRhPwtSI1E')" role="button" aria-label="Play: How to sign PDF with stamp or signature image">
-              <img src="https://i.ytimg.com/vi/0wBNYxzgqWU/hqdefault.jpg" alt="How to sign PDF with stamp or signature image — PDFSign.in" loading="lazy" width="480" height="360" />
-              <div class="yt-facade-play">
-                <div class="yt-facade-btn">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="tutorial-body">
-            <div class="tutorial-title">How to sign PDF with a signature or stamp image</div>
-            <div class="tutorial-meta">YouTube · PDFSign</div>
-          </div>
-        </div>
-      </div>
-      <div class="tutorial-card-wrap">
-        <div class="tutorial-method-label" style="text-align:center;margin-bottom:18px;">
-          <span style="background:#16a34a22;border:1px solid #16a34a55;color:#4ade80;padding:10px 28px;border-radius:100px;font-size:16px;font-weight:600;">DSC token? → Do Digital Signature</span>
-        </div>
-        <div class="tutorial-card" style="cursor:default;">
-          <div style="position:relative;width:100%;aspect-ratio:16/9;">
-            <div class="yt-facade" onclick="loadYT(this,'_AdgghQ95M0','?si=ntz_9s8nFfSot-3H')" role="button" aria-label="Play: How to digitally sign PDF with USB DSC token">
-              <img src="https://i.ytimg.com/vi/_AdgghQ95M0/hqdefault.jpg" alt="How to digitally sign PDF with USB DSC token — PDFSign.in" loading="lazy" width="480" height="360" />
-              <div class="yt-facade-play">
-                <div class="yt-facade-btn">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="tutorial-body">
-            <div class="tutorial-title">How to digitally sign PDF with USB DSC token (HYP2003, ePass)</div>
-            <div class="tutorial-meta">YouTube · PDFSign</div>
-          </div>
-        </div>
-      </div>
+    <figure class="flow-shot rv-scale"><div class="sc-device"><img src="/img/toolbox/all-tools.webp" width="1918" height="1030" loading="lazy" decoding="async" alt="The PDFSign Toolbox on Windows with Merge PDFs, Split, Compress, PDF to Word, Protect PDF and Repair PDF"/></div></figure>
+  </article>
+  <article class="flow" aria-labelledby="fam2-h">
+    <div class="flow-copy rv">
+      <span class="flow-n">AutoSign · Enterprise</span>
+      <h3 id="fam2-h" class="flow-h">Your documents arrive.<br/>Your signatures are already there.</h3>
+      <p>PDFs saved into a folder are signed where your words appear. Anything unsure waits, unsigned, for review.</p>
+      <p><a class="more" href="/autosign">Explore AutoSign →</a></p>
     </div>
-    <!-- Stats strip below videos -->
-    <div class="video-stats" style="max-width:900px;margin:40px auto 0;">
-      <div class="video-stat"><span class="vs-num">&lt;60s</span><span class="vs-label">Sign in under 60 seconds</span></div>
-      <div class="vs-divider"></div>
-      <div class="video-stat"><span class="vs-num">100%</span><span class="vs-label">100% offline &amp; secure</span></div>
-      <div class="vs-divider"></div>
-      <div class="video-stat"><span class="vs-num">Zero</span><span class="vs-label">Zero Java or browser dependency</span></div>
-      <div class="vs-divider"></div>
-      <div class="video-stat"><span class="vs-num">All</span><span class="vs-label">Supports all PDF workflows</span></div>
+    <figure class="flow-shot rv-scale"><div class="as-mini" aria-hidden="true">
+      <div class="am-in"><span>📥</span>Incoming</div>
+      <div class="am-out"><div class="ok">Signed</div><div class="rev">Review</div><div class="fail">Failed</div></div>
+    </div></figure>
+  </article>
+</section>
+
+<section class="sc-private" aria-labelledby="priv-h">
+  <div class="sc-wrap center">
+    <h2 id="priv-h" class="sc-h2 rv">Your documents<br/>stay on your PC.</h2>
+    <div class="priv" aria-hidden="true">
+      <div class="priv-cloud"><svg viewBox="0 0 120 80" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round"><path d="M34 66h52a20 20 0 0 0 2-40 28 28 0 0 0-54 6 17 17 0 0 0 0 34z"/><path d="M18 8l84 66" stroke="#F87171"/></svg></div>
+      <div class="priv-doc">PDF</div>
+      <div class="priv-pc"><div class="priv-screen"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#243558"/><text x="32" y="23" font-family="system-ui,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#fff" text-anchor="middle" dominant-baseline="middle">PDF</text><rect x="10" y="31" width="44" height="2.5" rx="1.25" fill="#16A34A"/><text x="32" y="46" font-family="system-ui,sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#93C5FD" text-anchor="middle" dominant-baseline="middle">SIGN</text></svg></div><div class="priv-stand"></div></div>
+      <span class="priv-ok">Signed on your PC</span>
     </div>
+    <p class="sc-lead rv">No Java. No browser plugin. No upload.<br/>Documents are processed on your PC; they are not uploaded.</p>
   </div>
 </section>
 
-<!-- ─── PAIN SECTION ─── -->
-<section class="pain india-only" id="pain">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:32px;">
-      <p style="font-size:15px;color:#94a3b8;font-style:italic;margin-bottom:10px;">If you've ever struggled with DSC signing, this will feel familiar…</p>
-      <h2 class="section-title" style="font-size:clamp(20px,3vw,28px);">Why most DSC signing tools fail — and how PDFSign fixes it</h2>
-    </div>
-    <div class="pain-inner">
-      <div class="pain-col pain-old">
-        <div class="pain-col-label pain-label-bad">The old way</div>
-        <ul class="pain-list">
-          <li><span class="pain-x">✕</span> Install Java, fight with browser plugins</li>
-          <li><span class="pain-x">✕</span> Upload your confidential PDF to a stranger's server</li>
-          <li><span class="pain-x">✕</span> Error: "Token not detected" — restart, try again</li>
-          <li><span class="pain-x">✕</span> Different tool for every government portal</li>
-          <li><span class="pain-x">✕</span> Sign one file at a time — manually, every time</li>
-          <li><span class="pain-x">✕</span> Expired certificate? No warning — signing fails silently</li>
-        </ul>
-      </div>
-      <div class="pain-divider">
-        <div class="pain-vs">VS</div>
-      </div>
-      <div class="pain-col pain-new">
-        <div class="pain-col-label pain-label-good">The PDFSign way</div>
-        <ul class="pain-list">
-          <li><span class="pain-check">✓</span> Open app → load PDF → sign. Done in 10 seconds</li>
-          <li><span class="pain-check">✓</span> 100% offline — your files never leave your PC</li>
-          <li><span class="pain-check">✓</span> Auto-detects all major DSC tokens instantly</li>
-          <li><span class="pain-check">✓</span> One tool for GeM, CPPP, Income Tax and MCA21 filings</li>
-          <li><span class="pain-check">✓</span> Bulk sign hundreds of PDFs in one click</li>
-          <li><span class="pain-check">✓</span> Expired cert warning before you sign — no surprises</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── PAIN (INTL) ─── -->
-<section class="pain intl-only" id="pain-intl">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:32px;">
-      <p style="font-size:15px;color:#94a3b8;font-style:italic;margin-bottom:10px;">If you've ever worried about sending confidential documents to a cloud service, you're not alone…</p>
-      <h2 class="section-title" style="font-size:clamp(20px,3vw,28px);">Why cloud PDF signing tools put your documents at risk — and how PDFSign fixes it</h2>
-    </div>
-    <div class="pain-inner">
-      <div class="pain-col pain-old">
-        <div class="pain-col-label pain-label-bad">The cloud way</div>
-        <ul class="pain-list">
-          <li><span class="pain-x">✕</span> Upload confidential documents to unknown cloud servers</li>
-          <li><span class="pain-x">✕</span> No real PKI signature — just an image stamp, legally weak</li>
-          <li><span class="pain-x">✕</span> Per-document or per-seat pricing — costs spiral fast</li>
-          <li><span class="pain-x">✕</span> Session expires mid-signing — no offline fallback</li>
-          <li><span class="pain-x">✕</span> GDPR exposure: vendor stores your documents indefinitely</li>
-          <li><span class="pain-x">✕</span> Browser extension breaks after every update</li>
-        </ul>
-      </div>
-      <div class="pain-divider">
-        <div class="pain-vs">VS</div>
-      </div>
-      <div class="pain-col pain-new">
-        <div class="pain-col-label pain-label-good">The PDFSign way</div>
-        <ul class="pain-list">
-          <li><span class="pain-check">✓</span> 100% offline — your documents never leave your PC. Ever.</li>
-          <li><span class="pain-check">✓</span> Real PKI digital signature — cryptographically verifiable</li>
-          <li><span class="pain-check">✓</span> One-time purchase — no per-document fees, ever</li>
-          <li><span class="pain-check">✓</span> Works without internet — sign anywhere, anytime</li>
-          <li><span class="pain-check">✓</span> Air-gap secure — zero cloud exposure, GDPR-friendly</li>
-          <li><span class="pain-check">✓</span> Desktop app — stable, fast, no browser dependency</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── FEATURES ─── -->
-<section class="features" id="features">
-  <div class="container">
-    <div style="text-align:center;">
-      <div class="section-tag">Why PDFSign</div>
-      <h2 class="section-title">Built for real-world DSC signing<br />(not theory)</h2>
-      <p class="section-sub" style="margin:0 auto;">Built for Indian professionals — CA firms, lawyers, contractors, exporters, and businesses — who need fast, dependable DSC signing on any document.</p>
-    </div>
-
-    <div class="features-grid">
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="11" width="20" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <h3>All DSC Tokens Supported</h3>
-        <p>Works with HyperPKI HYP2003, ePass 2003/3003, Proxkey, WD Pro, Feitian, Watchdata — any token from a CCA-licensed CA whose Windows driver is installed.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="3"/></svg>
-        </div>
-        <h3>Sign without DSC using stamp image</h3>
-        <p>Upload your handwritten signature or company stamp as an image and embed it visually on any PDF — no DSC token required for this mode.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
-        </div>
-        <h3>Bulk PDF Signing</h3>
-        <p>Sign multiple PDFs at once — sign hundreds of PDFs in one click. Perfect for tender submissions, GST invoices, certificates, and bulk document workflows. <a href="/bulk-pdf-signing" style="color:#16A34A;font-weight:600;">Learn about bulk PDF signing →</a></p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-        </div>
-        <h3>PDF Security</h3>
-        <p>Restrict printing, editing, and copying of your signed PDF. Set a document open password or owner permissions — enforced by Adobe Acrobat.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="15,3 12,3 9,3"/><circle cx="12" cy="14" r="3"/><path d="M12 11V9"/></svg>
-        </div>
-        <h3>Click exactly where you want your signature</h3>
-        <p>Click anywhere on the PDF page preview to place your signature exactly where you want it — no guessing row/column positions.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
-        </div>
-        <h3>RFC 3161 Timestamp</h3>
-        <p>Embed a trusted timestamp from a government-recognised TSA server — proves the document was signed at a specific point in time, even after cert expiry.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-        </div>
-        <h3>Offline &amp; Private</h3>
-        <p>Your documents never leave your PC. Signing happens entirely on your machine — no uploads, no cloud, no third-party server sees your files.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3>Government Compliant</h3>
-        <p>Standard Adobe PKCS#7 signatures for GeM, CPPP, NIC e-Procurement, MCA21, Income Tax and DGFT filings. Signed files verified on GeM on 18 July 2026.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ─── COMPARE ─── -->
-<section class="compare india-only" id="compare">
-  <div class="container">
-    <div style="text-align:center;">
-      <div class="section-tag">How We Compare</div>
-      <h2 class="section-title">PDFSign vs other DSC signing tools</h2>
-      <p class="section-sub" style="margin:0 auto;">Not all PDF signing tools are equal — especially when your documents must be accepted on Indian government portals.</p>
-    </div>
-    <div class="compare-table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>Feature</th>
-            <th class="our-col">PDFSign</th>
-            <th>SignFiles.com</th>
-            <th>eMudhra SignX</th>
-            <th>Online tools<br/><small style="font-weight:400;font-size:11px;">(DocuSign, SmallPDF etc.)</small></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Works fully offline</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-part">Partial</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>USB DSC token signing</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>Signature &amp; stamp image mode</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-part">Limited</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-          </tr>
-          <tr>
-            <td>Bulk signing (folder)</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-part">Paid add-on</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>PDF security &amp; permissions</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-part">Paid plans</span></td>
-          </tr>
-          <tr>
-            <td>Pick position on PDF</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-part">Grid only</span></td>
-            <td><span class="cmp-part">Limited</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-          </tr>
-          <tr>
-            <td>RFC 3161 trusted timestamp</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-part">Some plans</span></td>
-          </tr>
-          <tr>
-            <td>No Java / no browser plugin</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-          </tr>
-          <tr>
-            <td>For GeM / CPPP / NIC filings</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>Expired cert warning</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>Indian payment (UPI / Razorpay)</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕ PayPal / card only</span></td>
-            <td><span class="cmp-part">Varies</span></td>
-            <td><span class="cmp-no">✕ USD only</span></td>
-          </tr>
-          <tr>
-            <td>Free evaluation</td>
-            <td class="our-col"><span class="cmp-yes">Yes</span></td>
-            <td><span class="cmp-yes">30 days</span></td>
-            <td><span class="cmp-part">Limited</span></td>
-            <td><span class="cmp-yes">Free tier</span></td>
-          </tr>
-          <tr>
-            <td>India-specific support &amp; onboarding</td>
-            <td class="our-col"><span class="cmp-yes">✓ WhatsApp + email</span></td>
-            <td><span class="cmp-no">✕ Email only · EU-based</span></td>
-            <td><span class="cmp-part">Varies</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:20px;">Comparison based on publicly available information. Features subject to change. Last updated April 2026.</p>
-  </div>
-</section>
-
-<!-- ─── COMPARE (INTL) ─── -->
-<section class="compare intl-only" id="compare-intl">
-  <div class="container">
-    <div style="text-align:center;">
-      <div class="section-tag">How We Compare</div>
-      <h2 class="section-title">PDFSign vs other PDF signing tools</h2>
-      <p class="section-sub" style="margin:0 auto;">Cloud tools upload your documents to their servers. We don't. Here's how PDFSign stacks up.</p>
-    </div>
-    <div class="compare-table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>Feature</th>
-            <th class="our-col">PDFSign</th>
-            <th>DocuSign</th>
-            <th>Adobe Acrobat</th>
-            <th>Smallpdf / Online tools</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Works fully offline</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-part">Partial</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>Documents never uploaded to cloud</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>USB hardware token (Windows driver)</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-part">Limited</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>Bulk signing (folder)</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-            <td><span class="cmp-part">Paid add-on</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>RFC 3161 trusted timestamp</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-part">Some plans</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>One-time purchase option</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-no">✕ Subscription only</span></td>
-            <td><span class="cmp-no">✕ Subscription only</span></td>
-            <td><span class="cmp-no">✕ Per-doc fees</span></td>
-          </tr>
-          <tr>
-            <td>GDPR-friendly (no data stored)</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-part">Partial</span></td>
-            <td><span class="cmp-part">Partial</span></td>
-            <td><span class="cmp-no">✕</span></td>
-          </tr>
-          <tr>
-            <td>Signature &amp; stamp image mode</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-          </tr>
-          <tr>
-            <td>No Java / no browser plugin</td>
-            <td class="our-col"><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-            <td><span class="cmp-yes">✓</span></td>
-          </tr>
-          <tr>
-            <td>Free evaluation</td>
-            <td class="our-col"><span class="cmp-yes">Yes</span></td>
-            <td><span class="cmp-yes">30 days</span></td>
-            <td><span class="cmp-yes">7 days</span></td>
-            <td><span class="cmp-yes">Free tier</span></td>
-          </tr>
-          <tr>
-            <td>Starting price</td>
-            <td class="our-col"><span class="cmp-yes" id="cmpStartPrice">Monthly, yearly or one-time</span></td>
-            <td><span class="cmp-no">$15+ / month</span></td>
-            <td><span class="cmp-no">$23+ / month</span></td>
-            <td><span class="cmp-part">$12+ / month</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:20px;">Comparison based on publicly available information. Features subject to change. Last updated May 2026.</p>
-  </div>
-</section>
-
-<!-- ─── PRICING ─── -->
-<!-- Three plans from 1 January 2027. The cards are drawn by the script at the end of the page from
-     GET https://api.pdfsign.in/api/pricing?view=all (js/pricing-plans.js holds the rules and the built-in
-     fallback list). Nothing here has a price in it, so nothing has to change at midnight on 31 December. -->
+<div class="home-pricing">
 <section class="pricing" id="pricing">
   <div class="container">
     <div class="pricing-header">
@@ -3343,139 +712,17 @@
     <a class="intl-modal-close-link" onclick="closeIntlModal()">Cancel</a>
   </div>
 </div>
+</div>
 
-<!-- ─── TRUST STRIP ─── -->
-<section class="trust-strip" id="trust">
-  <div class="container">
-    <!-- India header -->
-    <div style="text-align:center;" class="india-only">
-      <div class="section-tag">Built for Indian Professionals</div>
-      <h2 class="section-title">What PDFSign handles for you</h2>
-      <p class="section-sub" style="margin:0 auto;">Every feature is built around real signing workflows in India — tenders, audits, legal filings, GST, and export documents.</p>
-    </div>
-    <!-- International header -->
-    <div style="text-align:center;" class="intl-only">
-      <div class="section-tag">Built for Privacy-Conscious Professionals</div>
-      <h2 class="section-title">What PDFSign handles for you</h2>
-      <p class="section-sub" style="margin:0 auto;">Built for professionals who handle sensitive documents — contracts, NDAs, filings, audits — and need PKI signatures without trusting a cloud server.</p>
-    </div>
-
-    <!-- India trust cards -->
-    <div class="trust-grid india-only">
-      <div class="trust-card">
-        <div class="trust-icon-wrap">🏗️</div>
-        <div class="trust-card-body">
-          <h4>Tender Submissions</h4>
-          <p>Bulk sign all bid documents in one go — for GeM, CPPP and NIC e-Procurement submissions.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">📊</div>
-        <div class="trust-card-body">
-          <h4>CA &amp; Audit Work</h4>
-          <p>Sign audit reports, balance sheets, and ITR documents. Organisation DSC supported.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">⚖️</div>
-        <div class="trust-card-body">
-          <h4>Legal &amp; Court Filings</h4>
-          <p>Sign affidavits, plaints and agreements with your CCA-issued Class 3 DSC.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">🏭</div>
-        <div class="trust-card-body">
-          <h4>GST &amp; Export Docs</h4>
-          <p>Sign GST invoices, LC documents, and DGFT filings. Batch mode saves hours.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">🏢</div>
-        <div class="trust-card-body">
-          <h4>Corporate Agreements</h4>
-          <p>Sign NDAs, vendor contracts, offer letters, and MoUs with signature stamp or DSC.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">🏛️</div>
-        <div class="trust-card-body">
-          <h4>Government &amp; PSU</h4>
-          <p>Sign official orders and certificates. Fully offline — documents never leave your PC.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- International trust cards -->
-    <div class="trust-grid intl-only">
-      <div class="trust-card">
-        <div class="trust-icon-wrap">🔒</div>
-        <div class="trust-card-body">
-          <h4>Privacy &amp; GDPR Compliance</h4>
-          <p>Documents never leave your Windows PC. No cloud upload, no server — fully GDPR-safe for sensitive client files.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">⚖️</div>
-        <div class="trust-card-body">
-          <h4>Legal &amp; Compliance Filings</h4>
-          <p>Sign contracts, NDAs, court filings and affidavits with the PKI certificate on your own token. What legal weight a signature carries depends on your certificate and the rules where you file — not on the software.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">📊</div>
-        <div class="trust-card-body">
-          <h4>Accounting &amp; Audit Reports</h4>
-          <p>Sign financial statements, audit reports, and tax filings with your USB token. Bulk sign entire folders at once.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">🏢</div>
-        <div class="trust-card-body">
-          <h4>Corporate Agreements</h4>
-          <p>Sign NDAs, vendor contracts, offer letters, and MoUs. Use your USB PKI token or a signature stamp image.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">🛡️</div>
-        <div class="trust-card-body">
-          <h4>Document Protection</h4>
-          <p>Restrict printing, editing, and copying. Add open passwords. Lock down PDFs before sending to clients or courts.</p>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon-wrap">🌐</div>
-        <div class="trust-card-body">
-          <h4>Any PKI Token, Any Country</h4>
-          <p>Works with SafeNet iKey, Thales, HID ActivKey, Gemalto, WD Pro, Feitian, and any DSC USB token whose Windows driver is installed.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- India trust pills -->
-    <div class="trust-capability india-only">
-      <span class="trust-pill"><span class="trust-pill-dot"></span>Adobe PKCS#7 &middot; SHA-256</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>RFC 3161 trusted timestamp</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>Signs with your CCA-issued DSC</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>100% offline — no upload</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>All CCA-licensed DSC tokens</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>PDF security &amp; permissions</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>Free evaluation</span>
-    </div>
-    <!-- International trust pills -->
-    <div class="trust-capability intl-only">
-      <span class="trust-pill"><span class="trust-pill-dot"></span>Adobe PKCS#7 &middot; SHA-256</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>RFC 3161 trusted timestamp</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>SHA-256 PKI signature, verifiable in Adobe</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>100% offline — GDPR-safe</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>Any DSC USB token with a Windows driver</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>PDF security &amp; permissions</span>
-      <span class="trust-pill"><span class="trust-pill-dot"></span>Free evaluation</span>
-    </div>
+<section class="sc-guides" aria-labelledby="guides-h">
+  <div class="sc-wrap">
+    <h2 id="guides-h" class="h2s">Guides</h2>
+    <ul class="guides"><li><a href="/blog/digitally-sign-pdf-dsc-token-step-by-step">How to digitally sign a PDF with a DSC token<span aria-hidden="true">→</span></a></li><li><a href="/blog/dsc-token-not-detected-windows-11-fix">DSC token not detected on Windows 11: the fix<span aria-hidden="true">→</span></a></li><li><a href="/blog/how-to-sign-gem-portal-documents-dsc">How to sign GeM portal documents with a DSC<span aria-hidden="true">→</span></a></li><li><a href="/blog/bulk-sign-multiple-pdf-files-at-once">Bulk sign many PDF files at once<span aria-hidden="true">→</span></a></li><li><a href="/blog/digital-signature-valid-after-dsc-expiry">Is a digital signature valid after the DSC expires?<span aria-hidden="true">→</span></a></li></ul>
+    <p class="center" style="margin-top:22px"><a class="more" href="/blog/">All guides →</a></p>
   </div>
 </section>
 
-<!-- ─── FAQ ─── -->
+<div class="home-faq">
 <section class="faq" id="faq">
   <div class="container">
     <div class="faq-header">
@@ -3485,7 +732,7 @@
     </div>
     <div class="faq-grid">
 
-      <div class="faq-item open">
+      <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span class="faq-q-icon">Q</span>
           <span class="faq-q-text">Why does DSC fail in other tools but work in PDFSign?</span>
@@ -3494,7 +741,7 @@
         <div class="faq-a-wrap"><p class="faq-a">Most tools rely on Java applets, browser plugins, or cloud servers — all of which break with Windows updates, Chrome security changes, or internet issues. PDFSign reads your certificate straight from the Windows certificate store and signs through Windows' own crypto layer, with no browser or Java in the middle. That's why it works reliably.</p></div>
       </div>
 
-      <div class="faq-item open">
+      <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span class="faq-q-icon">Q</span>
           <span class="faq-q-text">Which Windows versions are supported?</span>
@@ -3503,7 +750,7 @@
         <div class="faq-a-wrap"><p class="faq-a">PDFSign runs on Windows 10 and Windows 11 (64-bit). It requires .NET 10 Runtime, which the installer downloads automatically if not already present on your machine.</p></div>
       </div>
 
-      <div class="faq-item open">
+      <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span class="faq-q-icon">Q</span>
           <span class="faq-q-text">Are my PDFs uploaded to your servers?</span>
@@ -3513,7 +760,7 @@
       </div>
 
       <!-- India-specific FAQ: government portal acceptance -->
-      <div class="faq-item open india-only">
+      <div class="faq-item india-only">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span class="faq-q-icon">Q</span>
           <span class="faq-q-text">Will my signed PDFs be accepted on government portals?</span>
@@ -3523,7 +770,7 @@
       </div>
 
       <!-- International FAQ: legal validity -->
-      <div class="faq-item open intl-only">
+      <div class="faq-item intl-only">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span class="faq-q-icon">Q</span>
           <span class="faq-q-text">Are the digital signatures legally valid outside India?</span>
@@ -3533,7 +780,7 @@
       </div>
 
       <!-- International FAQ: GDPR -->
-      <div class="faq-item open intl-only">
+      <div class="faq-item intl-only">
         <button class="faq-q" onclick="toggleFaq(this)">
           <span class="faq-q-icon">Q</span>
           <span class="faq-q-text">Is PDFSign GDPR-compliant? Does it upload my documents?</span>
@@ -3716,635 +963,61 @@
     </div>
   </div>
 </section>
+</div>
 
+</main>
 
-<!-- ─── WHO IS IT FOR ─── -->
-<section class="who-for india-only" id="who">
-  <div class="container">
-    <div style="text-align:center;">
-      <div class="section-tag">Made for Every Indian Professional</div>
-      <h2 class="section-title">What can you use PDFSign for?</h2>
-      <p class="section-sub" style="margin:0 auto;">From CA firms in Mumbai to contractors in Patna — anyone who needs to sign a PDF legally in India.</p>
+<section class="final" id="download" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h" class="rv">Your next signature<br/>starts here.</h2>
+    <p class="rv d1">Download PDFSign and try it with your own DSC token.</p>
+    <div class="rv d2" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="#download" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download for Windows</a>
+      <noscript><a class="btn btn-primary" href="https://api.pdfsign.in/api/download">Download for Windows</a></noscript>
+      <a class="btn btn-ghost" href="#pricing">See plans</a>
     </div>
-
-    <div class="who-grid">
-
-      <div class="who-card">
-        <span class="who-icon">📊</span>
-        <h3>CA Firms &amp; Accountants</h3>
-        <p>Sign audit reports, balance sheets, ITR acknowledgements, and client documents daily.</p>
-        <ul>
-          <li>Bulk sign 100s of client PDFs</li>
-          <li>Organisation certificate support</li>
-          <li>Income Tax &amp; MCA21 compliant</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">⚖️</span>
-        <h3>Lawyers &amp; Law Firms</h3>
-        <p>Sign affidavits, plaints, legal notices, power of attorney, court filings, and contracts.</p>
-        <ul>
-          <li>Signs with your CCA-issued DSC</li>
-          <li>Optional timestamp on the filing date</li>
-          <li>Client agreement signing</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">🏗️</span>
-        <h3>Contractors &amp; Tender Filers</h3>
-        <p>Sign tender documents, bid submissions, and project reports for GeM, CPPP, and state portals.</p>
-        <ul>
-          <li>Signed files verified on GeM</li>
-          <li>Batch tender signing</li>
-          <li>Classic PDF output portals can read</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">🏭</span>
-        <h3>MSMEs &amp; Exporters</h3>
-        <p>Sign GST invoices, export documents, LC documents, and compliance certificates.</p>
-        <ul>
-          <li>GST invoice signing</li>
-          <li>Export documentation</li>
-          <li>Bank &amp; DGFT filings</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">🏢</span>
-        <h3>Corporate &amp; HR Teams</h3>
-        <p>Sign employment contracts, NDAs, vendor agreements, offer letters, and MoUs at scale.</p>
-        <ul>
-          <li>Contract &amp; NDA signing</li>
-          <li>Vendor onboarding docs</li>
-          <li>Company stamp + signature</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">🏛️</span>
-        <h3>Government &amp; PSU Staff</h3>
-        <p>Sign official documents, orders, certificates, and reports for ministry and departmental use.</p>
-        <ul>
-          <li>All government portals</li>
-          <li>NIC &amp; NICSI compatible</li>
-          <li>Offline — fully secure</li>
-        </ul>
-      </div>
-
-    </div>
+    <ul class="facts rv d3"><li>Windows 10 and 11</li><li>Free evaluation: up to 30 days or 100 signed PDFs</li><li>No credit card</li></ul>
   </div>
 </section>
 
-<!-- ─── WHO FOR (INTL) ─── -->
-<section class="who-for intl-only" id="who-intl">
-  <div class="container">
-    <div style="text-align:center;">
-      <div class="section-tag">For Professionals Worldwide</div>
-      <h2 class="section-title">What can you use PDFSign for?</h2>
-      <p class="section-sub" style="margin:0 auto;">From legal firms in London to accounting practices in Toronto — any professional who needs to sign PDFs with a hardware token, offline.</p>
-    </div>
-
-    <div class="who-grid">
-
-      <div class="who-card">
-        <span class="who-icon">⚖️</span>
-        <h3>Legal Professionals</h3>
-        <p>Sign contracts, affidavits, court filings, NDAs, and legal notices with a cryptographically verifiable digital signature.</p>
-        <ul>
-          <li>Standard PKI signature, verifiable in Adobe Acrobat</li>
-          <li>Optional RFC 3161 timestamp proving when you signed</li>
-          <li>Offline — client documents never leave your office</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">📊</span>
-        <h3>Accounting &amp; CPA Firms</h3>
-        <p>Bulk sign audit reports, financial statements, tax filings, and client documents at scale — without cloud upload.</p>
-        <ul>
-          <li>Sign hundreds of reports in one click</li>
-          <li>Any USB PKI token supported</li>
-          <li>100% offline — client data protected</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">🛡️</span>
-        <h3>Compliance &amp; Risk Teams</h3>
-        <p>Sign regulatory submissions, compliance certificates, and audit evidence without cloud exposure.</p>
-        <ul>
-          <li>Air-gap secure — no documents uploaded</li>
-          <li>GDPR-friendly by design</li>
-          <li>Full audit trail via PKI signature</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">🏥</span>
-        <h3>Healthcare &amp; Pharma</h3>
-        <p>Sign patient consent forms, clinical trial documents, and regulatory submissions with a privacy-first approach.</p>
-        <ul>
-          <li>HIPAA-friendly — fully air-gapped</li>
-          <li>No patient data ever leaves your network</li>
-          <li>Bulk sign clinical documents instantly</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">🏢</span>
-        <h3>Corporate &amp; M&amp;A Teams</h3>
-        <p>Sign board resolutions, shareholder agreements, vendor contracts, and merger documents securely.</p>
-        <ul>
-          <li>Company stamp + signature in one step</li>
-          <li>Enterprise plan adds AutoSign for PDFs dropped in a folder</li>
-          <li>Works with PKI hardware tokens that install a Windows driver</li>
-        </ul>
-      </div>
-
-      <div class="who-card">
-        <span class="who-icon">🔐</span>
-        <h3>IT &amp; Security Professionals</h3>
-        <p>Roll out token-based signing across your organisation with no cloud dependency and no browser plugins.</p>
-        <ul>
-          <li>Any DSC token with a Windows driver</li>
-          <li>Zero cloud dependency</li>
-          <li>Silent install for enterprise deployment</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ─── INTERNATIONAL / DIASPORA ─── -->
-<section class="intl india-only" id="international">
-  <div class="container">
-    <div style="text-align:center;">
-      <div class="section-tag">For Indians Abroad</div>
-      <h2 class="section-title">Sign Indian documents from anywhere in the world</h2>
-      <p class="section-sub" style="margin:0 auto;">If you hold an Indian DSC token, PDFSign works on your Windows PC — no matter which country you're in. Sign tender submissions, legal agreements, CA filings, and government documents from your office abroad.</p>
-    </div>
-    <div class="intl-grid">
-      <div class="intl-card">
-        <div class="intl-flag"><span class="fi fi-ae"></span></div>
-        <h4>UAE &amp; Gulf Region</h4>
-        <p>NRI professionals filing documents for Indian property, business, or government portals.</p>
-      </div>
-      <div class="intl-card">
-        <div class="intl-flag"><span class="fi fi-gb"></span></div>
-        <h4>United Kingdom</h4>
-        <p>Indian diaspora submitting GeM bids, MCA filings, or legal documents back home.</p>
-      </div>
-      <div class="intl-card">
-        <div class="intl-flag"><span class="fi fi-us"></span></div>
-        <h4>United States</h4>
-        <p>Indian business owners and CA firms managing Indian corporate filings remotely.</p>
-      </div>
-      <div class="intl-card">
-        <div class="intl-flag"><span class="fi fi-ca"></span></div>
-        <h4>Canada</h4>
-        <p>NRI entrepreneurs and exporters who need to sign Indian trade and compliance documents.</p>
-      </div>
-      <div class="intl-card">
-        <div class="intl-flag"><span class="fi fi-au"></span></div>
-        <h4>Australia</h4>
-        <p>Indian professionals signing property, income tax, and business documents for India.</p>
-      </div>
-      <div class="intl-card">
-        <div class="intl-flag"><span class="intl-flag-globe">🌍</span></div>
-        <h4>Anywhere Else</h4>
-        <p>PDFSign has no geo-restriction. If Windows runs on your PC, it works — fully offline.</p>
-      </div>
-    </div>
-    <p class="intl-note">Your DSC token was issued in India — <strong>PDFSign makes it work wherever you are.</strong></p>
-  </div>
-</section>
-
-<!-- ─── ROADMAP ─── -->
-<section class="roadmap india-only" id="roadmap">
-  <div class="container">
-    <div style="text-align:center; margin-bottom: 48px;">
-      <div class="section-tag">What's Coming</div>
-      <h2 class="section-title">Built for India. Growing with India.</h2>
-      <p class="section-sub" style="margin: 0 auto; text-align: center;">We're on a mission to make digital signing accessible to every Indian professional. Here's what's live and what's coming.</p>
-    </div>
-
-    <div class="roadmap-grid">
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">🔏</div>
-        <div class="roadmap-text">
-          <h4>Single &amp; Batch PDF Signing</h4>
-          <p>Sign one PDF or hundreds in a single click. Fully offline, standard Adobe PKCS#7 signature.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">🔌</div>
-        <div class="roadmap-text">
-          <h4>All Major DSC Tokens Supported</h4>
-          <p>HyperPKI, ePass, Proxkey, Feitian, WD Pro, Watchdata — plug in and sign instantly.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item soon">
-        <span class="roadmap-badge badge-soon">Coming Soon</span>
-        <div class="roadmap-icon-wrap">🇮🇳</div>
-        <div class="roadmap-text">
-          <h4>Hindi &amp; Regional Language UI</h4>
-          <p>Full Hindi interface for tier-2 and tier-3 city users. Marathi, Bengali, Tamil support planned.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">🖼️</div>
-        <div class="roadmap-text">
-          <h4>Signature &amp; Stamp Image</h4>
-          <p>Upload your handwritten signature or company rubber stamp image — embedded directly on any PDF page without a DSC token.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">📂</div>
-        <div class="roadmap-text">
-          <h4>AutoSign (Enterprise plan)</h4>
-          <p>Watches a folder and signs each new PDF where it finds the words you choose. Anything else waits, unsigned, for your review.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item soon">
-        <span class="roadmap-badge badge-soon">Coming Soon</span>
-        <div class="roadmap-icon-wrap">💬</div>
-        <div class="roadmap-text">
-          <h4>WhatsApp Licence Delivery</h4>
-          <p>Get your licence key and renewal reminders directly on WhatsApp — no email needed.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">📦</div>
-        <div class="roadmap-text">
-          <h4>One-Click Install from Microsoft Store</h4>
-          <p>Install in one click from the Microsoft Store — verified publisher, automatic updates. Once installed, signing runs entirely offline on your own PC. <a href="https://api.pdfsign.in/api/download" style="color:var(--green);text-decoration:underline;">Download now →</a></p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">🤝</div>
-        <div class="roadmap-text">
-          <h4>DSC Reseller &amp; Affiliate Programme</h4>
-          <p>DSC token sellers, CA consultants, and IT professionals — partner with PDFSign and earn on every licence you refer. <a href="/reseller-portal" style="color:var(--green);text-decoration:underline;">Enquire now →</a></p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ─── ROADMAP (INTL) ─── -->
-<section class="roadmap intl-only" id="roadmap-intl">
-  <div class="container">
-    <div style="text-align:center; margin-bottom: 48px;">
-      <div class="section-tag">What's Coming</div>
-      <h2 class="section-title">Built for privacy. Growing globally.</h2>
-      <p class="section-sub" style="margin: 0 auto; text-align: center;">We're on a mission to make offline digital signing accessible to every professional worldwide. Here's what's live and what's coming.</p>
-    </div>
-
-    <div class="roadmap-grid">
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">🔏</div>
-        <div class="roadmap-text">
-          <h4>Single &amp; Batch PDF Signing</h4>
-          <p>Sign one PDF or hundreds in a single click. Fully offline, standard Adobe PKCS#7 signature.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">🔌</div>
-        <div class="roadmap-text">
-          <h4>Any DSC USB Token With a Windows Driver</h4>
-          <p>HyperPKI, ePass, Feitian, SafeNet, Gemalto, Yubikey — plug in any hardware token and sign instantly.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item soon">
-        <span class="roadmap-badge badge-soon">Coming Soon</span>
-        <div class="roadmap-icon-wrap">🌍</div>
-        <div class="roadmap-text">
-          <h4>Multi-language UI</h4>
-          <p>German, French, Spanish, and Portuguese interface planned. Localised for European and global markets.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">🖼️</div>
-        <div class="roadmap-text">
-          <h4>Signature &amp; Stamp Image</h4>
-          <p>Upload your handwritten signature or company seal image — embedded directly on any PDF page without a hardware token.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">📂</div>
-        <div class="roadmap-text">
-          <h4>AutoSign (Enterprise plan)</h4>
-          <p>Watches a folder and signs each new PDF where it finds the words you choose. Anything else waits, unsigned, for your review.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item soon">
-        <span class="roadmap-badge badge-soon">Coming Soon</span>
-        <div class="roadmap-icon-wrap">🍎</div>
-        <div class="roadmap-text">
-          <h4>macOS Support</h4>
-          <p>Native macOS app in development. Sign PDFs with your hardware token on Mac — fully offline, no cloud.</p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">📦</div>
-        <div class="roadmap-text">
-          <h4>One-Click Install from Microsoft Store</h4>
-          <p>Install in one click from the Microsoft Store — Microsoft-verified publisher, automatic updates. Once installed, signing runs entirely offline; your documents never leave your computer. <a href="https://api.pdfsign.in/api/download" style="color:var(--green);text-decoration:underline;">Download now →</a></p>
-        </div>
-      </div>
-
-      <div class="roadmap-item">
-        <span class="roadmap-badge badge-live">Live Now</span>
-        <div class="roadmap-icon-wrap">🤝</div>
-        <div class="roadmap-text">
-          <h4>Global Reseller Programme</h4>
-          <p>Token resellers and IT consultants worldwide — partner with PDFSign and earn on every licence you refer. <a href="/reseller-portal" style="color:var(--green);text-decoration:underline;">Enquire now →</a></p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ─── CTA BAND ─── -->
-<section class="cta-band india-only">
-  <div class="cta-band-inner">
-    <h2>Stop struggling with DSC errors.<br>Start signing in seconds.</h2>
-    <p>Download now and sign your first PDF in under 1 minute. No credit card required. Works with the DSC token you already have.</p>
-    <div class="cta-actions">
-      <a href="https://api.pdfsign.in/api/download" class="btn-primary-lg">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Now
-      </a>
-      <a href="/cdn-cgi/l/email-protection#e38b868f93a3938785908a848dcd8a8d" style="color:#ffffff;font-size:15px;font-weight:500;text-decoration:underline;opacity:0.9;"><span class="__cf_email__" data-cfemail="95fdf0f9e5d5e5f1f3e6fcf2fbbbfcfb">[email&#160;protected]</span></a>
-    </div>
-    <p class="cta-footnote">For Windows 10 &amp; 11 · Free evaluation — up to 30 days or 100 signed PDFs · No credit card needed</p>
-  </div>
-</section>
-
-<!-- ─── CTA BAND (INTL) ─── -->
-<section class="cta-band intl-only">
-  <div class="cta-band-inner">
-    <h2>Stop uploading confidential documents<br>to cloud servers.</h2>
-    <p>Sign any PDF offline, in seconds. Your documents never leave your computer. Works with any USB security token worldwide.</p>
-    <div class="cta-actions">
-      <a href="https://api.pdfsign.in/api/download" class="btn-primary-lg">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Free Evaluation
-      </a>
-      <a href="mailto:support@pdfsign.in" style="color:#ffffff;font-size:15px;font-weight:500;text-decoration:underline;opacity:0.9;">support@pdfsign.in</a>
-    </div>
-    <p class="cta-footnote">For Windows 10 &amp; 11 · Free evaluation — up to 30 days or 100 signed PDFs · No credit card needed</p>
-  </div>
-</section>
-
-<!-- ─── FEEDBACK STRIP ─── -->
-<section class="feedback-strip">
-  <div style="max-width:600px;margin:0 auto;">
-    <h3>How is PDFSign working for you?</h3>
-    <p>Your feedback helps us improve. Takes less than 1 minute.</p>
-    <div class="feedback-actions">
-      <!-- Primary: WhatsApp (works today, no setup needed) -->
-      <!-- Replace the wa.me link below with a Google Form URL when ready -->
-      <a href="https://wa.me/917057413999?text=Feedback%20for%20PDFSign%3A%20" target="_blank" rel="noopener" class="btn-feedback-wa">
-        <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.413A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill="none" stroke="white" stroke-width="1.5"/></svg>
-        Share Feedback on WhatsApp
-      </a>
-      <a href="mailto:help@pdfsign.in?subject=PDFSign%20Feedback" class="btn-feedback-email">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        Send an Email
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ─── BLOG ARTICLES ─── -->
-<section class="india-only" style="background:#f8fafc;padding:80px 0;">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:48px;">
-      <div class="section-tag">Guides &amp; Tutorials</div>
-      <h2 class="section-title">Learn PDF signing with your DSC token</h2>
-      <p class="section-sub" style="margin:0 auto;">Step-by-step guides covering every DSC token, portal, and signing scenario.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:40px;">
-
-      <a href="/blog/digitally-sign-pdf-dsc-token-step-by-step.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#16A34A;text-transform:uppercase;letter-spacing:.5px;">Step-by-step Guide</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">How to Digitally Sign a PDF with DSC Token</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">Complete walkthrough — select certificate, place signature, verify. Works with all Indian DSC tokens.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/dsc-token-not-detected-windows-11-fix.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#2563EB;text-transform:uppercase;letter-spacing:.5px;">Troubleshooting</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">DSC Token Not Detected on Windows 11 — Fix</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">Driver issues, USB port conflicts, PKCS#11 errors — solved step by step for Windows 11.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/how-to-sign-gem-portal-documents-dsc.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#7C3AED;text-transform:uppercase;letter-spacing:.5px;">Government Portal</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">How to Sign GeM Portal Documents with DSC</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">Sign GeM bids, purchase orders, and supplier agreements using your DSC token on Windows.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/bulk-sign-multiple-pdf-files-at-once.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#EA580C;text-transform:uppercase;letter-spacing:.5px;">Productivity</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">Bulk Sign Multiple PDF Files at Once</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">Sign 10, 50, or 500 PDFs in one batch — ideal for CA firms, legal teams, and exporters.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/best-pdf-signing-software-india-2026.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#0891B2;text-transform:uppercase;letter-spacing:.5px;">Comparison</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">Best PDF Signing Software in India 2026</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">Honest comparison of eMudhra Signer, Capricorn, Adobe, and PDFSign — features, cost, and compliance.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/digital-signature-valid-after-dsc-expiry.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#16A34A;text-transform:uppercase;letter-spacing:.5px;">Legal &amp; Compliance</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">Is a Digital Signature Valid After DSC Expiry?</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">What happens to documents signed before your certificate expired — legal status under IT Act 2000.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-    </div>
-    <div style="text-align:center;">
-      <a href="/blog/" style="display:inline-flex;align-items:center;gap:8px;background:#1B2A47;color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;">
-        View all articles &nbsp;→
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ─── LEARN (INTL) ─── -->
-<section class="intl-only" style="background:#f8fafc;padding:80px 0;">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:48px;">
-      <div class="section-tag">Guides &amp; Tutorials</div>
-      <h2 class="section-title">Learn offline PDF signing with a hardware token</h2>
-      <p class="section-sub" style="margin:0 auto;">Step-by-step guides for legal, compliance, and accounting professionals who sign with USB tokens.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:40px;">
-
-      <a href="/blog/digitally-sign-pdf-dsc-token-step-by-step.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#16A34A;text-transform:uppercase;letter-spacing:.5px;">Step-by-step Guide</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">How to Sign a PDF with a USB Hardware Token</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">Complete walkthrough — select certificate, place signature, verify. Works with DSC tokens worldwide once the Windows driver is installed.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/sign-pdf-offline-without-cloud.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#2563EB;text-transform:uppercase;letter-spacing:.5px;">Privacy &amp; Security</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">How to Sign PDFs Offline Without Cloud Upload</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">Keep confidential documents off cloud servers — how offline signing works and why it matters for compliance.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/bulk-sign-multiple-pdf-files-at-once.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#EA580C;text-transform:uppercase;letter-spacing:.5px;">Productivity</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">Bulk Sign Multiple PDF Files at Once</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">Sign 10, 50, or 500 PDFs in one batch — ideal for accounting firms, legal teams, and compliance departments.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/digital-signature-valid-after-dsc-expiry.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#16A34A;text-transform:uppercase;letter-spacing:.5px;">Legal &amp; Compliance</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">Is a Digital Signature Valid After Certificate Expiry?</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">How RFC 3161 timestamps preserve the legal validity of documents signed before your certificate expired.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/rfc-3161-timestamp-pdf-india.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#7C3AED;text-transform:uppercase;letter-spacing:.5px;">Technical</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">RFC 3161 Trusted Timestamps — What They Are &amp; Why They Matter</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">How timestamps prove your document was signed at a specific point in time — essential for legal and regulatory validity.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-      <a href="/blog/digital-signature-vs-electronic-signature.html" style="text-decoration:none;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s;" onmouseover="this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.boxShadow='none'">
-        <span style="font-size:11px;font-weight:700;color:#0891B2;text-transform:uppercase;letter-spacing:.5px;">Legal</span>
-        <span style="font-size:1rem;font-weight:700;color:#1B2A47;line-height:1.4;">Digital Signature vs Electronic Signature — What's the Difference?</span>
-        <span style="font-size:.875rem;color:#64748b;line-height:1.5;">A clear breakdown of PKI digital signatures vs simple e-signatures — legal weight, verification, and when you need each.</span>
-        <span style="font-size:.8rem;color:#16A34A;font-weight:600;margin-top:auto;">Read guide →</span>
-      </a>
-
-    </div>
-    <div style="text-align:center;">
-      <a href="/blog/" style="display:inline-flex;align-items:center;gap:8px;background:#1B2A47;color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;">
-        View all articles &nbsp;→
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ─── FOOTER ─── -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="#" class="logo">
-          <svg class="logo-mark" width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#243558"/><text x="32" y="23" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">PDF</text><rect x="10" y="31" width="44" height="2.5" rx="1.25" fill="#16A34A"/><text x="32" y="46" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#93C5FD" text-anchor="middle" dominant-baseline="middle">SIGN</text></svg>
-          <span class="logo-name">PDF<em>Sign</em></span>
-        </a>
-        <p>Sign PDFs with your DSC token. Offline, private, and built for Indian filings.</p>
-      </div>
-
-      <div class="footer-col">
-        <h5>Product</h5>
-        <ul>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="https://api.pdfsign.in/api/download">Download</a></li>
-          <li><a href="https://pdfsign.in/changelog">Changelog</a></li>
-          <li><a href="/reseller-portal">Reseller Programme</a></li>
-          <li><a href="/web">Sign Online — Free</a></li>
-          <li><a href="/bulk-pdf-signing">Bulk PDF Signing</a></li>
-          <li><a href="/repair-pdf">Repair PDF for GeM</a></li>
-        </ul>
-      </div>
-
-            <div class="footer-col">
-        <h5>Support</h5>
-        <ul>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="/cdn-cgi/l/email-protection#9df5f8f1edddedf9fbeef4faf3b3f4f3"><span class="__cf_email__" data-cfemail="82eae7eef2c2f2e6e4f1ebe5ecacebec">[email&#160;protected]</span></a></li>
-          <li><a href="https://wa.me/917057413999">WhatsApp Support</a></li>
-          <li><a href="https://wa.me/917057413999?text=Feedback%20for%20PDFSign%3A%20" target="_blank" rel="noopener">Share Feedback</a></li>
-          <li><a href="/verify">Verify PDF Signature</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h5>Legal</h5>
-        <ul>
-          <li><a href="/privacy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
-          <li><a href="/refund">Refund &amp; Cancellation</a></li>
-          <li><a href="/shipping">Shipping &amp; Delivery</a></li>
-          <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/eula">Software License Agreement</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2026 PDFSign by Oqentra Technologies Private Limited &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; 🦁 Made in India &nbsp;·&nbsp; 🇮🇳 Proud to be Indian</p>
-      <div class="footer-bottom-links">
-        <a href="/global">🌐 Global Site</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/cdn-cgi/l/email-protection#137b767f6353637775607a747d3d7a7d"><span class="__cf_email__" data-cfemail="c7afa2abb787b7a3a1b4aea0a9e9aea9">[email&#160;protected]</span></a>
-      </div>
-    </div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 PDFSign by Oqentra Technologies Private Limited · Made in India</p>
+    <nav aria-label="Footer">
+      <a href="/pdf-toolbox">PDF Toolbox</a><a href="/autosign">AutoSign</a><a href="/blog/">Blog</a><a href="/verify">Verify</a><a href="/changelog">What's new</a>
+      <a href="/global">Global site</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refund</a><a href="/shipping">Shipping</a><a href="/eula">Licence agreement</a><a href="/contact">Contact</a>
+      <a href="https://wa.me/917057413999">WhatsApp support</a><a href="mailto:help@pdfsign.in">help@pdfsign.in</a>
+    </nav>
   </div>
 </footer>
 
-<!-- Live Chat FAB -->
-<a href="https://wa.me/917057413999?text=Hi%21%20I%20have%20a%20question%20about%20PDFSign.in" target="_blank" rel="noopener" class="chat-fab" aria-label="Chat with support on WhatsApp">
-  <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-    <path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.413A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill="none" stroke="white" stroke-width="1.5"/>
-  </svg>
-</a>
-<div class="chat-tooltip">Chat with us on WhatsApp</div>
+<a class="btn btn-primary float-dl" href="#download" data-dl tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download free for Windows</a>
+<div class="dlg" id="dl-panel" role="dialog" aria-modal="true" aria-labelledby="dl-title" aria-hidden="true">
+  <div class="dlg-box">
+    <button class="dlg-x" data-close aria-label="Close">×</button>
+    <svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#243558"/><text x="32" y="23" font-family="system-ui,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#fff" text-anchor="middle" dominant-baseline="middle">PDF</text><rect x="10" y="31" width="44" height="2.5" rx="1.25" fill="#16A34A"/><text x="32" y="46" font-family="system-ui,sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#93C5FD" text-anchor="middle" dominant-baseline="middle">SIGN</text></svg>
+    <h2 id="dl-title">Get PDFSign for Windows</h2>
+    <p class="lede">One app with PDF Sign, the PDF Toolbox and AutoSign. Start with the free evaluation.</p>
+    <ul class="ticks">
+      <li>Windows 10 and Windows 11</li>
+      <li>Installs from the Microsoft Store; updates arrive through the Store</li>
+      <li>Free evaluation: up to 30 days or 100 signed PDFs</li>
+      <li>No credit card needed</li>
+    </ul>
+    <a class="btn btn-primary" href="https://api.pdfsign.in/api/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download for Windows</a>
+    <button class="dlg-more" type="button" aria-expanded="false" aria-controls="dl-steps">How to install</button>
+    <div class="dlg-steps" id="dl-steps" hidden>
+      <ol>
+        <li>Click <strong>Download for Windows</strong> on your Windows PC.</li>
+        <li>The Microsoft Store installer opens. Click <strong>Install</strong>.</li>
+        <li>Open PDFSign from the Start menu. The free evaluation starts on its own.</li>
+      </ol>
+    </div>
+  </div>
+</div>
 
-
+<script src="/js/product.js"></script>
+<script src="/js/showcase.js"></script>
 <script src="/js/pricing-plans.js"></script>
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 // ── FAQ accordion ──
