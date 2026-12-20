@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7E0J9Z32FK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7E0J9Z32FK');</script>
+<title>AutoSign: Sign PDFs Automatically with Your DSC Token, on Your PC | PDFSign</title>
+<meta name="description" content="AutoSign watches a folder and signs each new PDF with your DSC token where it finds the words you choose, such as Authorised Signatory. Unsure files wait for review. Windows."/>
+<meta name="keywords" content="auto sign PDF, automatic PDF signing, DSC auto sign, sign PDF in folder automatically, bulk DSC signing, Authorised Signatory signature, PDF signing software India"/>
+<meta name="author" content="PDFSign"/>
+<meta name="robots" content="index, follow"/>
+<meta name="geo.region" content="IN"/>
+<meta name="geo.country" content="India"/>
+<meta name="theme-color" content="#0B1220"/>
+<link rel="canonical" href="https://pdfsign.in/autosign"/>
+<meta property="og:title" content="AutoSign | Your documents arrive. Your signatures are already there."/>
+<meta property="og:description" content="Signed with your DSC where your words appear. The rest wait for review. A Windows app; documents are processed on your PC."/>
+<meta property="og:url" content="https://pdfsign.in/autosign"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="PDFSign"/>
+<meta property="og:locale" content="en_IN"/>
+<meta property="og:image" content="https://pdfsign.in/og-autosign.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="AutoSign: Your documents arrive. Your signatures are already there."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="AutoSign by PDFSign"/>
+<meta name="twitter:description" content="Signed with your DSC where your words appear. The rest wait for review."/>
+<meta name="twitter:image" content="https://pdfsign.in/og-autosign.png"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/product.css"/>
+<link rel="stylesheet" href="/css/showcase.css"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PDFSign AutoSign","operatingSystem":"Windows 10, Windows 11","applicationCategory":"BusinessApplication",
+"description":"AutoSign watches a folder and digitally signs each new PDF with your DSC token at the place where it finds the words you choose. A PDF where it does not find them waits, unsigned, for your review.",
+"url":"https://pdfsign.in/autosign","image":"https://pdfsign.in/og-autosign.png","downloadUrl":"https://apps.microsoft.com/detail/9PBCQ9ZM5G2X",
+"publisher":{"@type":"Organization","name":"Oqentra Technologies Private Limited","url":"https://pdfsign.in/"},
+"featureList":["Watch Folder: PDFs dropped into a folder are signed automatically","Batch Review: pick files, check the position, sign the approved ones","Finds the signing position from text you choose","Signed, Review, Failed and Archive folders","Saved profiles","History of every AutoSign run"],
+"offers":[{"@type":"Offer","name":"Enterprise — Annual","price":"3999","priceCurrency":"INR","priceValidUntil":"2026-12-31","url":"https://pdfsign.in/#pricing"},
+{"@type":"Offer","name":"Enterprise — Annual","price":"4499","priceCurrency":"INR","validFrom":"2027-01-01T00:00:00+05:30","url":"https://pdfsign.in/#pricing"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pdfsign.in/"},{"@type":"ListItem","position":2,"name":"AutoSign","item":"https://pdfsign.in/autosign"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does AutoSign know where to sign?","acceptedAnswer":{"@type":"Answer","text":"You type the words to look for, such as Authorised Signatory, and choose whether the signature goes above or below them. AutoSign finds those words on each PDF and places your signature there."}},
+{"@type":"Question","name":"What happens if AutoSign cannot find the words?","acceptedAnswer":{"@type":"Answer","text":"It does not guess. The PDF goes to the Review folder, unsigned, for you to look at. A file it cannot read goes to Failed."}},
+{"@type":"Question","name":"Do I need to type my DSC PIN for every file?","acceptedAnswer":{"@type":"Answer","text":"No. The token asks for its PIN when the first file signs, then stays unlocked while AutoSign is watching. Keep PDFSign open and the token plugged in."}},
+{"@type":"Question","name":"Which plan includes AutoSign?","acceptedAnswer":{"@type":"Answer","text":"AutoSign is in the Enterprise plan, which also includes Sign PDF and the PDF Toolbox. The free evaluation opens AutoSign too, for up to 30 days or 100 signed PDFs."}},
+{"@type":"Question","name":"Are my PDFs uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Documents are processed on your PC; they are not uploaded."}}]}
+</script>
+<style>
+
+/* AutoSign hero demo: a PDF arrives in Incoming, AutoSign finds the words, signs, and the file moves to Signed. */
+.demo-wrap{max-width:1080px;margin:56px auto 0;position:relative}
+.demo{position:relative;display:grid;grid-template-columns:200px 1fr 200px;gap:28px;align-items:center;padding:28px;border-radius:24px;background:linear-gradient(180deg,rgba(17,28,48,.9),rgba(11,18,32,.9));border:1px solid rgba(148,163,184,.16);box-shadow:0 40px 100px rgba(2,6,23,.55)}
+.fold{background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.16);border-radius:16px;padding:16px;min-height:210px;position:relative;transition:border-color .4s,box-shadow .4s}
+.fold h4{font-size:13px;font-weight:600;color:#CBD5E1;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.fold h4 em{font-style:normal;margin-left:auto;font-size:12px;background:rgba(34,197,94,.16);color:#BBF7D0;border-radius:999px;padding:2px 9px}
+.frow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#94A3B8;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.03);margin-bottom:6px}
+.frow b{font-size:14px}
+.frow.new{opacity:0;transform:translateY(-8px);transition:all .5s var(--ease);color:#fff;background:rgba(59,130,246,.16);border:1px solid rgba(147,197,253,.35)}
+.demo.on-1 .in-fold .frow.new{opacity:1;transform:none}
+.demo.on-2 .in-fold .frow.new{opacity:0;transform:translateX(30px)}
+.demo.on-1:not(.on-2) .in-fold{border-color:rgba(147,197,253,.5);box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+.out-fold .frow.new{background:rgba(34,197,94,.14);border-color:rgba(74,222,128,.4)}
+.demo.on-7 .out-fold .frow.new{opacity:1;transform:none}
+.demo.on-7 .out-fold{border-color:rgba(74,222,128,.5);box-shadow:0 0 0 4px rgba(34,197,94,.12)}
+.app{background:#0F172A;border:1px solid rgba(148,163,184,.2);border-radius:16px;overflow:hidden}
+.app-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#0B1220;border-bottom:1px solid rgba(148,163,184,.14);font-size:12px;color:#94A3B8}
+.app-bar .live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:#BBF7D0}
+.app-bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.app-body{padding:20px;display:flex;justify-content:center;background:radial-gradient(400px 200px at 50% 0,rgba(59,130,246,.08),transparent)}
+.page{width:100%;max-width:330px;aspect-ratio:1/1.18;background:#fff;border-radius:6px;padding:18px 20px;color:#111827;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:.12;transform:scale(.94);transition:all .6s var(--ease)}
+.demo.on-2 .page{opacity:1;transform:none}
+.demo.on-7 .page{opacity:.12;transform:scale(.94) translateX(40px)}
+.page .co{font-weight:800;font-size:13px}.page .co small{display:block;font-weight:500;color:#64748B;font-size:9.5px}
+.page .ttl{font-size:10px;letter-spacing:.12em;font-weight:700;color:#16A34A;margin:10px 0 8px}
+.ln{height:6px;border-radius:3px;background:#E2E8F0;margin:6px 0}.ln.s{width:60%}.ln.m{width:80%}
+.tbl{display:grid;grid-template-columns:3fr 1fr 1fr;gap:4px;margin:12px 0}.tbl i{height:7px;background:#F1F5F9;border-radius:2px}.tbl i:nth-child(-n+3){background:#CBD5E1}
+.sigzone{position:absolute;right:20px;bottom:18px;width:160px;text-align:center}
+.sigzone .for{font-size:9.5px;color:#475569;margin-bottom:4px}
+.sigbox{height:54px;border:1.5px dashed transparent;border-radius:6px;position:relative;transition:all .4s}
+.demo.on-4 .sigbox{border-color:#3B82F6;background:rgba(59,130,246,.06)}
+.demo.on-6 .sigbox{border-color:transparent;background:none}
+.stamp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4px 8px;font-size:8.5px;line-height:1.35;color:#0F172A;text-align:left;border-left:3px solid #16A34A;background:#F0FDF4;border-radius:4px;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease),opacity .2s}
+.stamp b{font-size:10px}
+.demo.on-6 .stamp{opacity:1;clip-path:inset(0 0 0 0)}
+.words{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 4px;border-radius:3px;margin-top:4px;position:relative;transition:background .4s,box-shadow .4s}
+.demo.on-3 .words{background:#FEF08A;box-shadow:0 0 0 2px #FACC15}
+.demo.on-6 .words{background:none;box-shadow:none}
+.tag{position:absolute;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:all .35s var(--ease);pointer-events:none}
+.tag-find{right:-6px;bottom:-26px;background:#FACC15;color:#422006}
+.demo.on-3:not(.on-5) .tag-find{opacity:1;transform:none}
+.tag-sign{right:calc(100% + 8px);top:50%;margin-top:-13px;background:#3B82F6;color:#fff}
+.demo.on-5:not(.on-6) .tag-sign{opacity:1;transform:none}
+.tag-ok{right:calc(100% + 8px);top:50%;margin-top:-13px;background:#16A34A;color:#fff}
+.demo.on-6:not(.on-7) .tag-ok{opacity:1;transform:none}
+.status{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid rgba(148,163,184,.14);font-size:12.5px;color:#CBD5E1;min-height:42px}
+.status .msg{display:none}.status .msg.m0{display:inline}
+.demo.on-1 .status .m0{display:none}.demo.on-1 .status .m1{display:inline}
+.demo.on-3 .status .m1{display:none}.demo.on-3 .status .m3{display:inline}
+.demo.on-5 .status .m3{display:none}.demo.on-5 .status .m5{display:inline}
+.demo.on-6 .status .m5{display:none}.demo.on-6 .status .m6{display:inline}
+.demo.on-7 .status .m6{display:none}.demo.on-7 .status .m7{display:inline}
+.prog{flex:1;height:4px;border-radius:2px;background:rgba(148,163,184,.2);overflow:hidden;max-width:160px;margin-left:auto;opacity:0}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width 1.1s linear}
+.demo.on-5 .prog{opacity:1}.demo.on-5 .prog i{width:100%}.demo.on-6 .prog{opacity:0}
+.flow-arrow{position:absolute;top:50%;width:28px;height:2px;background:rgba(148,163,184,.35)}
+.flow-arrow.a1{left:228px}.flow-arrow.a2{right:228px}
+.demo-toggle{position:absolute;right:12px;bottom:-40px;background:none;border:1px solid rgba(148,163,184,.3);color:#94A3B8;font:500 12.5px 'Inter',sans-serif;border-radius:999px;padding:6px 12px;cursor:pointer}
+@media(max-width:900px){.demo{grid-template-columns:1fr;gap:16px}.fold{min-height:0}.flow-arrow{display:none}.page{max-width:300px}}
+
+@media (prefers-reduced-motion: reduce){.demo.on-7 .page{opacity:1;transform:none}.demo-toggle{display:none}}
+
+/* Settings illustration with callouts */
+.cfg{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px rgba(15,23,42,.12);overflow:hidden}
+.cfg .window-bar{background:#F8FAFC;border-color:var(--line);color:#475569}
+.cfg .window-bar i{background:#CBD5E1}
+.cfg-body{padding:20px;display:grid;gap:12px}
+.cfg-row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative;transition:border-color .3s,box-shadow .3s}
+.cfg-row label{display:block;font-size:12px;font-weight:600;color:#64748B;margin-bottom:6px}
+.cfg-row .v{display:flex;gap:8px;flex-wrap:wrap}
+.fake{font-size:13.5px;background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:#0F172A}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px}
+.seg span{padding:6px 12px;color:#64748B}.seg span.on{background:#0B1220;color:#fff}
+.cfg-go{display:flex;justify-content:flex-end}
+.cfg-go span{background:var(--green-ink);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px}
+.cfg-row.hl{border-color:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.12)}
+
+
+/* Direction D: the animation becomes the hero window, larger */
+.sc-hero{padding-top:124px}
+.as-stage{position:relative;width:min(1240px,94vw);margin:52px auto 0}
+.as-stage .demo{grid-template-columns:230px 1fr 230px;gap:34px;padding:34px;border-radius:22px;background:linear-gradient(180deg,rgba(17,28,48,.96),rgba(11,18,32,.96));
+  box-shadow:0 0 0 1px rgba(148,163,184,.16),0 60px 140px -20px rgba(0,0,0,.8)}
+.as-stage .flow-arrow.a1{left:258px}.as-stage .flow-arrow.a2{right:258px}
+.as-stage .page{max-width:350px;padding:20px 22px}
+.as-stage .page .co{font-size:15px}.as-stage .page .co small{font-size:11px}
+.as-stage .sigzone{width:190px}.as-stage .stamp{font-size:10px}.as-stage .stamp b{font-size:11.5px}.as-stage .words{font-size:12px}
+.as-stage .frow{font-size:13.5px;padding:10px 12px}
+.as-stage .fold h4{font-size:14.5px}
+.as-stage .status{font-size:13.5px}
+.as-stage .demo-toggle{position:static;display:block;margin:22px auto 0}
+.as-stage figcaption{text-align:center;color:#94A3B8;font-size:13.5px;margin-top:14px}
+@media(max-width:900px){.as-stage .demo{grid-template-columns:1fr;padding:18px}}
+.sc-display.as{font-size:clamp(40px,4.9vw,80px)}
+.sc-display.as .dim{display:block;background:linear-gradient(180deg,#64748B,#475569);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Settings story: an HTML window instead of a screenshot */
+.story-screen.html{aspect-ratio:auto;width:min(980px,92vw);background:#fff;border-radius:16px}
+.story-screen.html .story-layer{position:relative;opacity:1}
+.cfg{border:0;border-radius:0;box-shadow:none}
+.cfg .window-bar{font-size:13px}
+.cfg-row{padding:12px 16px}
+@media(max-height:860px){.story-screen.html{width:min(860px,92vw)}.cfg-body{gap:8px;padding:14px}.cfg-row{padding:7px 12px}.cfg-row label{margin-bottom:4px}.cfg .fake,.cfg .seg span{padding:4px 9px}.cfg .window-bar{padding:8px 12px}.cfg-go span{padding:8px 14px}}
+
+/* Outcomes: where each PDF ends up */
+.sc-outcomes{padding:170px 0 40px}
+.routes{display:grid;grid-template-columns:1fr 120px 1.3fr;align-items:center;max-width:1000px;margin:70px auto 0;gap:0}
+.route-in{justify-self:end;text-align:center}
+.route-in .big{font-size:76px;line-height:1}
+.route-in strong{display:block;font-size:22px;color:#F8FAFC;margin-top:10px}
+.route-in span{color:#94A3B8;font-size:15px}
+.route-lines{height:300px;width:100%}
+.route-out{display:grid;gap:18px}
+.rt{display:flex;align-items:baseline;gap:16px;padding:18px 22px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.14)}
+.rt b{font-size:24px;letter-spacing:-.02em;color:#F8FAFC;min-width:110px}
+.rt span{color:#94A3B8;font-size:16px}
+.rt.ok{border-color:rgba(74,222,128,.45);background:rgba(22,163,74,.1)}
+.rt.ok b{color:#86EFAC}
+.rt.rev b{color:#FDE68A}
+.rt.fail b{color:#FCA5A5}
+.routes-note{color:#94A3B8;text-align:center;margin-top:34px;font-size:16px}
+@media(max-width:800px){.routes{grid-template-columns:1fr}.route-in{justify-self:center}.route-lines{display:none}.route-out{margin-top:30px}}
+
+/* Two modes, as type */
+.sc-modes{padding:170px 0 40px}
+.modes{display:grid;grid-template-columns:1fr 1fr;max-width:1080px;margin:64px auto 0;border-top:1px solid rgba(148,163,184,.16)}
+.mode{padding:44px 40px 10px}
+.mode+.mode{border-left:1px solid rgba(148,163,184,.16)}
+.mode h3{font-size:clamp(32px,3.4vw,46px);font-weight:700;letter-spacing:-.04em;color:#F8FAFC}
+.mode p{color:#94A3B8;font-size:18px;margin-top:12px}
+@media(max-width:800px){.modes{grid-template-columns:1fr}.mode+.mode{border-left:0;border-top:1px solid rgba(148,163,184,.16)}.mode{padding:32px 4px 6px}}
+
+/* Token in the privacy picture */
+.priv-doc.tok{background:#0F172A;color:#86EFAC;border:1px solid rgba(74,222,128,.5)}
+
+</style>
+</head>
+<body class="sc-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/" aria-label="PDFSign home"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#243558"/><text x="32" y="23" font-family="system-ui,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#fff" text-anchor="middle" dominant-baseline="middle">PDF</text><rect x="10" y="31" width="44" height="2.5" rx="1.25" fill="#16A34A"/><text x="32" y="46" font-family="system-ui,sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#93C5FD" text-anchor="middle" dominant-baseline="middle">SIGN</text></svg><span>PDF<em>Sign</em></span></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <ul class="menu" id="menu">
+      <li><button type="button" aria-expanded="false" aria-controls="drop-products">Products <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="drop" id="drop-products">
+          <a href="/"><span class="di" aria-hidden="true">✍️</span><span><strong>PDF Sign</strong><small>Sign PDFs with your DSC token</small></span></a>
+          <a href="/pdf-toolbox"><span class="di" aria-hidden="true">🧰</span><span><strong>PDF Toolbox</strong><small>Convert, organise, edit and secure PDFs</small></span></a>
+          <a href="/autosign" aria-current="page"><span class="di" aria-hidden="true">⚡</span><span><strong>AutoSign</strong><small>Sign PDFs that arrive in a folder</small></span></a>
+        </div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="drop-res">Resources <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="drop" id="drop-res">
+          <a href="/blog/"><span class="di" aria-hidden="true">📚</span><span><strong>Blog and guides</strong><small>Step-by-step how-tos</small></span></a>
+          <a href="/verify"><span class="di" aria-hidden="true">🔍</span><span><strong>Verify a signature</strong><small>Check the signatures in a PDF</small></span></a>
+          <a href="/changelog"><span class="di" aria-hidden="true">🆕</span><span><strong>What's new</strong><small>Changes in each version</small></span></a>
+        </div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="drop-sol">Solutions <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="drop" id="drop-sol">
+          <a href="/bulk-pdf-signing"><span class="di" aria-hidden="true">📚</span><span><strong>Bulk PDF signing</strong><small>Sign a folder of PDFs in one go</small></span></a>
+          <a href="/repair-pdf"><span class="di" aria-hidden="true">🩹</span><span><strong>Repair a PDF</strong><small>When a PDF will not open or upload</small></span></a>
+          <a href="/compress-pdf"><span class="di" aria-hidden="true">📦</span><span><strong>Compress a PDF</strong><small>Make a PDF smaller for e-mail and portals</small></span></a>
+        </div></li>
+      <li><a href="/#pricing">Pricing</a></li>
+    </ul>
+    <div class="head-cta">
+      <a class="link" href="https://wa.me/917057413999">Support</a>
+      <a class="btn btn-primary btn-sm" href="#download" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="sc">
+
+<section class="sc-hero" aria-labelledby="hero-h">
+  <div class="sc-wrap center">
+    <p class="sc-kicker rv">AutoSign · Enterprise plan</p>
+    <h1 id="hero-h" class="sc-display as rv d1">Your documents arrive.<span class="dim">Your signatures are already there.</span></h1>
+    <p class="sc-sub rv d2">Drop PDFs in a folder. AutoSign finds “Authorised Signatory” and signs each one there with your DSC token.</p>
+    <div class="sc-cta rv d3">
+      <a class="btn btn-primary btn-lg" href="#download" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download PDFSign</a>
+      <a class="btn btn-ghost btn-lg" href="#setup">See how it works</a>
+    </div>
+  </div>
+  <figure class="as-stage rv-scale d2">
+    <div class="sc-glow" aria-hidden="true"></div>
+    <p class="sr-only">Animation: a PDF named Invoice-1047 arrives in the Incoming folder. AutoSign finds the words Authorised Signatory, places a signature box above them, signs with the DSC token, and moves the signed PDF to the Signed folder.</p>
+    <div class="demo" data-demo data-steps="1300,1300,1500,1100,1500,1700,1900" aria-hidden="true">
+        <div class="fold in-fold">
+          <h4>📥 Incoming</h4>
+          <div class="frow new"><b>📄</b>Invoice-1047.pdf</div>
+          <div class="frow"><b>📄</b>Invoice-1048.pdf</div>
+          <div class="frow"><b>📄</b>Invoice-1049.pdf</div>
+        </div>
+        <span class="flow-arrow a1"></span>
+        <div class="app">
+          <div class="app-bar"><span>PDFSign · AutoSign</span><span class="live">Watching</span></div>
+          <div class="app-body">
+            <div class="page">
+              <div class="co">Acme Ltd<small>Tax Invoice · Invoice-1047</small></div>
+              <div class="ttl">TAX INVOICE</div>
+              <div class="ln m"></div><div class="ln s"></div>
+              <div class="tbl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="ln s"></div>
+              <div class="sigzone">
+                <div class="for">For Acme Ltd</div>
+                <div class="sigbox"><div class="stamp"><b>Asha Kumar</b>Digitally signed · DSC<br/>Reason: Invoice approval</div><span class="tag tag-sign">Signing with your DSC…</span><span class="tag tag-ok">Signed</span></div>
+                <div class="words">Authorised Signatory<span class="tag tag-find">Position found</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="status">
+            <span class="msg m0">Watching the Incoming folder…</span>
+            <span class="msg m1">Invoice-1047.pdf arrived</span>
+            <span class="msg m3">Found “Authorised Signatory” on page 1</span>
+            <span class="msg m5">Signing with your DSC token…</span>
+            <span class="msg m6">Signed. Original kept in Archive.</span>
+            <span class="msg m7">Moved to Signed. Watching for the next PDF…</span>
+            <span class="prog"><i></i></span>
+          </div>
+        </div>
+        <span class="flow-arrow a2"></span>
+        <div class="fold out-fold">
+          <h4>✅ Signed <em data-count="24">24</em></h4>
+          <div class="frow new"><b>📄</b>Invoice-1047.pdf</div>
+          <div class="frow"><b>📄</b>Invoice-1046.pdf</div>
+          <div class="frow"><b>📄</b>Invoice-1045.pdf</div>
+        </div>
+      </div>
+    <button class="demo-toggle" type="button" data-demo-toggle aria-pressed="false">Pause animation</button>
+    <figcaption>Illustration of AutoSign at work, with demo data (Acme Ltd, Asha Kumar).</figcaption>
+  </figure>
+</section>
+
+<section class="sc-story" id="setup" aria-labelledby="story-h">
+  <div class="sc-wrap center"><h2 id="story-h" class="sc-h2 rv">Set it up once.<br/><span class="dim">Then let the folder fill.</span></h2></div>
+  <div class="story" data-story>
+    <div class="story-pin">
+      <div class="story-screen html" aria-hidden="true">
+        <div class="story-layer on" data-screen="cfg">
+          <div class="cfg">
+        <div class="window-bar"><i></i><i></i><i></i><span>AutoSign · Watch Folder · Profile: Invoices</span></div>
+        <div class="cfg-body">
+          <div class="cfg-row" id="cfg1"><label>📥 Incoming</label><div class="v"><span class="fake">D:\Invoices\Incoming</span></div></div>
+          <div class="cfg-row" id="cfg2"><label>Signing position — text to find</label><div class="v"><span class="fake">Authorised Signatory</span></div></div>
+          <div class="cfg-row" id="cfg3"><label>Signature goes · Look on page · If found more than once</label><div class="v"><span class="seg"><span class="on">Above</span><span>Below</span></span><span class="seg"><span class="on">All</span><span>Last</span></span><span class="seg"><span class="on">Send to review</span><span>Sign at last match</span></span></div></div>
+          <div class="cfg-row" id="cfg4"><label>Designation · Reason · Location</label><div class="v"><span class="fake">Director</span><span class="fake">Invoice approval</span><span class="fake">Pune</span></div></div>
+          <div class="cfg-row" id="cfg5"><label>Signed PDFs go to</label><div class="v"><span class="fake">D:\Invoices\Out</span><span class="fake">Signed · Review · Failed · Archive</span></div></div>
+          <div class="cfg-go" id="cfg6"><span>▶  Start watching</span></div>
+        </div>
+      </div>
+        </div>
+      </div>
+      <ol class="story-steps">
+        <li class="st" data-screen="cfg" data-target="#cfg1"><h3><span class="st-word">Pick a folder.</span></h3><p>Wherever PDFs are saved: by you, a colleague or your billing software.</p></li>
+        <li class="st" data-screen="cfg" data-target="#cfg2"><h3><span class="st-word">Type the words.</span></h3><p>For example “Authorised Signatory”. AutoSign looks for them on each PDF.</p></li>
+        <li class="st" data-screen="cfg" data-target="#cfg3"><h3><span class="st-word">Choose the place.</span></h3><p>Above or below the words, on every page or the last, and what to do if they appear twice.</p></li>
+        <li class="st" data-screen="cfg" data-target="#cfg4"><h3><span class="st-word">Add the details.</span></h3><p>Designation, reason and location, saved as a profile.</p></li>
+        <li class="st" data-screen="cfg" data-target="#cfg5"><h3><span class="st-word">Pick where files go.</span></h3><p>AutoSign makes Signed, Review, Failed and Archive folders there.</p></li>
+        <li class="st" data-screen="cfg" data-target="#cfg6 span:last-child"><h3><span class="st-word">Start watching.</span></h3><p>Your token asks for its PIN when the first file signs, then stays unlocked while watching.</p></li>
+      </ol>
+      <div class="story-dots" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="sc-fine center">Illustration with demo data. The AutoSign screen in the app uses the same names.</p>
+</section>
+
+<section class="sc-outcomes" id="how" aria-labelledby="out-h">
+  <div class="sc-wrap center">
+    <h2 id="out-h" class="sc-h2 rv">Found it? Signed.<br/><span class="dim">Not sure? It waits for you.</span></h2>
+  </div>
+  <div class="sc-wrap">
+    <div class="routes rv">
+      <div class="route-in"><div class="big" aria-hidden="true">📥</div><strong>Incoming</strong><span>A PDF is saved here</span></div>
+      <svg class="route-lines" viewBox="0 0 120 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="2"><path d="M0 150 C60 150 60 50 120 50" stroke="#22C55E"/><path d="M0 150 L120 150" stroke="#EAB308"/><path d="M0 150 C60 150 60 250 120 250" stroke="#EF4444"/></g></svg>
+      <ul class="route-out" role="list">
+        <li class="rt ok"><b>Signed</b><span>Your words were found. Signed with your DSC there.</span></li>
+        <li class="rt rev"><b>Review</b><span>Not found (or found twice, if you choose). Waits unsigned for you.</span></li>
+        <li class="rt fail"><b>Failed</b><span>A file AutoSign could not read.</span></li>
+      </ul>
+    </div>
+    <p class="routes-note">The original of every signed PDF is kept in Archive, and History lists every run.</p>
+  </div>
+</section>
+
+<section class="sc-modes" aria-labelledby="modes-h">
+  <div class="sc-wrap center"><h2 id="modes-h" class="sc-h2 rv">Two ways to work.</h2></div>
+  <div class="sc-wrap">
+    <div class="modes">
+      <div class="mode rv"><h3>Watch Folder.</h3><p>Leave it running. Every PDF that lands in the folder is handled the same way.</p></div>
+      <div class="mode rv d1"><h3>Batch Review.</h3><p>Pick the files, check where each signature will go, then sign the ones you approve.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sc-private" aria-labelledby="priv-h">
+  <div class="sc-wrap center">
+    <h2 id="priv-h" class="sc-h2 rv">Your token. Your PC.</h2>
+    <div class="priv" aria-hidden="true">
+      <div class="priv-cloud"><svg viewBox="0 0 120 80" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round"><path d="M34 66h52a20 20 0 0 0 2-40 28 28 0 0 0-54 6 17 17 0 0 0 0 34z"/><path d="M18 8l84 66" stroke="#F87171"/></svg></div>
+      <div class="priv-doc">PDF</div>
+      <div class="priv-pc"><div class="priv-screen"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#243558"/><text x="32" y="23" font-family="system-ui,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#fff" text-anchor="middle" dominant-baseline="middle">PDF</text><rect x="10" y="31" width="44" height="2.5" rx="1.25" fill="#16A34A"/><text x="32" y="46" font-family="system-ui,sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#93C5FD" text-anchor="middle" dominant-baseline="middle">SIGN</text></svg></div><div class="priv-stand"></div></div>
+      <span class="priv-ok">Signed on your PC</span>
+    </div>
+    <p class="sc-lead rv">AutoSign signs with the DSC token plugged into your PC.<br/>Documents are processed on your PC; they are not uploaded.</p>
+    <p class="sc-fine rv">Keep PDFSign open and the token plugged in while AutoSign is watching.</p>
+  </div>
+</section>
+
+<section class="sc-price" id="pricing" aria-labelledby="price-h">
+  <div class="sc-wrap center">
+    <h2 id="price-h" class="sc-h2 rv">Simple pricing.</h2>
+    <p class="sc-lead rv">AutoSign comes in Enterprise, with Sign PDF and the whole <a href="/pdf-toolbox" style="color:#86EFAC">PDF Toolbox</a>.</p>
+  </div>
+  <div class="sc-wrap">
+    <div class="plan-cards" data-tier="enterprise" data-style="row" aria-live="polite">
+      <p class="center" style="margin-top:40px"><a class="btn btn-primary" href="/#pricing">See plans and prices</a></p>
+    </div>
+    <p class="price-more">Every plan starts with the free evaluation, AutoSign included. Need more than one PC? <a href="mailto:help@pdfsign.in">Talk to us</a>.</p>
+  </div>
+</section>
+
+<section class="sc-faq" aria-labelledby="faq-h">
+  <div class="sc-wrap">
+    <h2 id="faq-h" class="h2s">Questions</h2>
+    <div class="faq">
+      <details><summary>How does AutoSign know where to sign?</summary><p>You type the words to look for, such as Authorised Signatory, and choose whether the signature goes above or below them. AutoSign finds those words on each PDF and places your signature there.</p></details>
+      <details><summary>What happens if AutoSign cannot find the words?</summary><p>It does not guess. The PDF goes to the Review folder, unsigned, for you to look at. A file it cannot read goes to Failed.</p></details>
+      <details><summary>Do I need to type my DSC PIN for every file?</summary><p>No. The token asks for its PIN when the first file signs, then stays unlocked while AutoSign is watching. Keep PDFSign open and the token plugged in.</p></details>
+      <details><summary>Which plan includes AutoSign?</summary><p>AutoSign is in the Enterprise plan, which also includes Sign PDF and the PDF Toolbox. The free evaluation opens AutoSign too, for up to 30 days or 100 signed PDFs.</p></details>
+      <details><summary>Are my PDFs uploaded?</summary><p>No. Documents are processed on your PC; they are not uploaded.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+<section class="final" id="download" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h" class="rv">Stop signing PDFs one by one.</h2>
+    <p class="rv d1">Download PDFSign and try AutoSign with your own DSC token.</p>
+    <div class="rv d2" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="#download" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download for Windows</a>
+      <noscript><a class="btn btn-primary" href="https://api.pdfsign.in/api/download">Download for Windows</a></noscript>
+      <a class="btn btn-ghost" href="/#pricing">See all plans</a>
+    </div>
+    <ul class="facts rv d3"><li>Windows 10 and 11</li><li>Free evaluation</li><li>No credit card</li></ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 PDFSign by Oqentra Technologies Private Limited</p>
+    <nav aria-label="Footer">
+      <a href="/">PDF Sign</a><a href="/pdf-toolbox">PDF Toolbox</a><a href="/autosign">AutoSign</a>
+      <a href="/blog/">Blog</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:help@pdfsign.in">help@pdfsign.in</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="btn btn-primary float-dl" href="#download" data-dl tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download free for Windows</a>
+<div class="dlg" id="dl-panel" role="dialog" aria-modal="true" aria-labelledby="dl-title" aria-hidden="true">
+  <div class="dlg-box">
+    <button class="dlg-x" data-close aria-label="Close">×</button>
+    <svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#243558"/><text x="32" y="23" font-family="system-ui,sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#fff" text-anchor="middle" dominant-baseline="middle">PDF</text><rect x="10" y="31" width="44" height="2.5" rx="1.25" fill="#16A34A"/><text x="32" y="46" font-family="system-ui,sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#93C5FD" text-anchor="middle" dominant-baseline="middle">SIGN</text></svg>
+    <h2 id="dl-title">Get PDFSign for Windows</h2>
+    <p class="lede">One app with PDF Sign, the PDF Toolbox and AutoSign. Start with the free evaluation.</p>
+    <ul class="ticks">
+      <li>Windows 10 and Windows 11</li>
+      <li>Installs from the Microsoft Store; updates arrive through the Store</li>
+      <li>Free evaluation: up to 30 days or 100 signed PDFs</li>
+      <li>No credit card needed</li>
+    </ul>
+    <a class="btn btn-primary" href="https://api.pdfsign.in/api/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download for Windows</a>
+    <button class="dlg-more" type="button" aria-expanded="false" aria-controls="dl-steps">How to install</button>
+    <div class="dlg-steps" id="dl-steps" hidden>
+      <ol>
+        <li>Click <strong>Download for Windows</strong> on your Windows PC.</li>
+        <li>The Microsoft Store installer opens. Click <strong>Install</strong>.</li>
+        <li>Open PDFSign from the Start menu. The free evaluation starts on its own.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script src="/js/pricing-plans.js"></script>
+<script src="/js/plan-cards.js"></script>
+<script src="/js/product.js"></script>
+<script src="/js/showcase.js"></script>
+<script src="/js/download-gate.js"></script>
+</body>
+</html>
