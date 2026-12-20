@@ -162,6 +162,7 @@ tr:hover td{background:#1e293b33}
     <div class="tab" onclick="showTab('lic',this)">Licenses</div>
     <div class="tab" onclick="showTab('usr',this)">Users</div>
     <div class="tab" onclick="showTab('res',this)">Resellers</div>
+    <div class="tab" onclick="showTab('app',this)">📝 Applications</div>
     <div class="tab" onclick="showTab('cou',this)">Coupons</div>
     <div class="tab" onclick="showTab('pri',this)">💰 Pricing</div>
     <div class="tab" onclick="showTab('leads',this)">📋 Leads</div>
@@ -356,6 +357,18 @@ tr:hover td{background:#1e293b33}
         <button class="btn-g" onclick="openAddReseller()">+ Add Reseller</button>
       </div>
       <div id="reslist"><div class="empty">Loading…</div></div>
+    </div>
+
+    <!-- Reseller applications (pdfsign.in/reseller-program) -->
+    <div id="papp" style="display:none">
+      <div class="section-hdr">
+        <h2>Reseller applications</h2>
+        <select id="appfilter" onchange="loadApplications()" aria-label="Show applications" style="background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 8px;font-size:12px">
+          <option value="pending">Waiting for review</option><option value="awaiting_document">Email confirmed, no document yet</option><option value="unverified">Email not confirmed</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="">All</option>
+        </select>
+      </div>
+      <p style="font-size:11px;color:#64748b;margin:-6px 0 14px">Applicants confirm their email with a code before they can upload. Approving creates a reseller (wholesale) account and emails the sign-in details; then set its prices in the Resellers tab. Rejecting deletes the uploaded document and emails the applicant.</p>
+      <div id="applist"><div class="empty">Loading…</div></div>
     </div>
 
     <!-- Coupons -->
@@ -943,6 +956,7 @@ function showTab(t, el) {
   document.getElementById('pusr').style.display  = t==='usr'  ? 'block' : 'none';
   document.getElementById('pres').style.display  = t==='res'  ? 'block' : 'none';
   document.getElementById('pcou').style.display  = t==='cou'  ? 'block' : 'none';
+  document.getElementById('papp').style.display  = t==='app'  ? 'block' : 'none';
   document.getElementById('ppri').style.display   = t==='pri'   ? 'block' : 'none';
   document.getElementById('pleads').style.display = t==='leads' ? 'block' : 'none';
   document.getElementById('puse').style.display   = t==='use'   ? 'block' : 'none';
@@ -954,6 +968,7 @@ function showTab(t, el) {
   if (t==='lic')  loadLicenses();
   if (t==='usr')  loadUsers();
   if (t==='res')  loadResellers();
+  if (t==='app')  loadApplications();
   if (t==='cou') { loadCoupons(); if(S&&S.role==='admin') document.getElementById('coupon-add-btn').style.display='inline-block'; }
   if (t==='pri')  loadPricing();
   if (t==='leads') loadLeads();
@@ -1905,6 +1920,83 @@ function renderResellers(resellers) {
       +'<button class="bsm b-danger" onclick="toggleResellerActive('+r.id+','+(!r.is_active)+')">'+(r.is_active?'Deactivate':'Activate')+'</button>'
       +'</div></div>';
   }).join('');
+}
+
+// ── Reseller applications ─────────────────────────────────────────────────
+var APP_LABEL = {
+  'business-registration':'Business registration certificate','incorporation':'Certificate of incorporation',
+  'tax-registration':'GST/VAT/tax registration','trade-licence':'Trade/shop licence','other':'Other registration document',
+  'dsc-dealer':'DSC dealer','ca-cs-firm':'Accounting firm','tender-consultant':'Tender consultant','it-reseller':'IT/software reseller',
+  'proprietorship':'Proprietorship','partnership':'Partnership','llp':'LLP','private-limited':'Private limited','public-limited':'Public limited'
+};
+function appLabel(k){ return APP_LABEL[k] || k || ''; }
+async function loadApplications() {
+  var st = document.getElementById('appfilter').value;
+  document.getElementById('applist').innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    var r = await apicall(API+'/reseller-applications'+(st?'?status='+st:''));
+    if (r.status===401) { logout(); return; }
+    var j = await r.json();
+    if (!r.ok) throw new Error(j.error||'Failed');
+    renderApplications(j.applications||[]);
+  } catch(e) { document.getElementById('applist').innerHTML = '<div class="empty">Error loading applications: '+esc(e.message)+'</div>'; }
+}
+function renderApplications(list) {
+  if (!list.length) { document.getElementById('applist').innerHTML = '<div class="empty">No applications here.</div>'; return; }
+  document.getElementById('applist').innerHTML = list.map(function(a) {
+    var where = [a.city, a.state, a.country].filter(Boolean).join(', ');
+    var tax = a.gstin ? 'GSTIN '+a.gstin : (a.tax_id ? 'Tax no. '+a.tax_id : 'No tax number');
+    var chip = { pending:['#f59e0b','Waiting for review'], awaiting_document:['#3b82f6','No document yet'], unverified:['#64748b','Email not confirmed'],
+                 approved:['#22c55e','Approved'], rejected:['#ef4444','Rejected'] }[a.status] || ['#64748b', a.status];
+    var id = esc(a.id);
+    var act = '';
+    if (a.has_document) act += '<button class="bsm b-outline" onclick="openAppDoc(\''+id+'\')">Open document</button>';
+    if (a.status==='pending')
+      act += '<button class="bsm b-outline" style="color:#4ade80;border-color:#16a34a88" onclick="decideApp(\''+id+'\',\'approve\')">Approve</button>';
+    if (['pending','awaiting_document','unverified'].indexOf(a.status) >= 0)
+      act += '<button class="bsm b-danger" onclick="decideApp(\''+id+'\',\'reject\')">Reject</button>';
+    return '<div class="urow" style="align-items:flex-start">'
+      + '<div class="uinfo">'
+      + '<div class="uname">'+esc(a.firm_name)+' <span style="color:#64748b;font-size:11px">— '+esc(appLabel(a.firm_type))+' · '+esc(appLabel(a.business_type))+'</span></div>'
+      + '<div class="uemail">'+esc(a.contact_name)+' · '+esc(a.email)+' · '+esc(a.phone)+'</div>'
+      + '<div class="umeta">'+esc(where)+' · '+esc(tax)+(a.pan?' · PAN '+esc(a.pan):'')+(a.website?' · '+esc(a.website):'')+'</div>'
+      + '<div class="umeta">'+(a.email_verified_at?'Email confirmed':'Email not confirmed')+(a.monthly_volume?' · Reach: '+esc(a.monthly_volume)+'/month':'')+(a.doc_kind?' · Document: '+esc(appLabel(a.doc_kind))+(a.doc_name?' ('+esc(a.doc_name)+')':''):' · No document yet')+'</div>'
+      + (a.message ? '<div class="umeta" style="white-space:pre-wrap;color:#94a3b8">“'+esc(a.message)+'”</div>' : '')
+      + '<div class="umeta">Started '+fmtDate(a.created_at)+(a.submitted_at?' · Sent '+fmtDate(a.submitted_at):'')+(a.reviewed_at?' · '+esc(a.status)+' '+fmtDate(a.reviewed_at)+' by '+esc(a.reviewed_by):'')+(a.review_note?' · Note: '+esc(a.review_note):'')+'</div>'
+      + '</div>'
+      + '<div class="uact" style="flex-wrap:wrap;justify-content:flex-end;gap:6px">'
+      + '<span class="role-chip" style="background:'+chip[0]+'22;color:'+chip[0]+';border:1px solid '+chip[0]+'44">'+chip[1]+'</span>'+act
+      + '</div></div>';
+  }).join('');
+}
+async function openAppDoc(id) {
+  var w = window.open('about:blank', '_blank');
+  try {
+    var r = await apicall(API+'/reseller-applications?id='+encodeURIComponent(id)+'&doc=1');
+    var j = await r.json();
+    if (!r.ok || !j.url) throw new Error(j.error||'Could not open the document');
+    if (w) w.location = j.url; else window.location = j.url;
+  } catch(e) { if (w) w.close(); alert(e.message); }
+}
+async function decideApp(id, action) {
+  var body = { id: id, action: action };
+  if (action === 'approve') {
+    if (!confirm('Approve this application? A reseller account will be created and the sign-in details emailed.')) return;
+  } else {
+    var reason = prompt('Reject this application? The document will be deleted and the applicant emailed.\n\nReason to include in the email (optional):', '');
+    if (reason === null) return;
+    body.reason = reason;
+  }
+  try {
+    var r = await apicall(API+'/reseller-applications', 'PATCH', body);
+    var j = await r.json();
+    if (!r.ok || !j.success) throw new Error(j.error||'Failed');
+    if (action === 'approve') {
+      if (j.emailed === false) alert('Account created, but the email could not be sent. Give the reseller this password yourself: '+j.password);
+      else alert('Account created and emailed. Set this reseller\'s prices in the Resellers tab.');
+    }
+    loadApplications();
+  } catch(e) { alert(e.message); }
 }
 
 function openAddReseller() {
